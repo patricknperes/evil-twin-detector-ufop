@@ -35,9 +35,9 @@ O ETD reúne informações observáveis de identidade, configuração de proteç
 A interface desktop dispõe de temas claro e escuro, navegação responsiva, componentes compartilhados e apresentação de estados de disponibilidade e análise.
 
 <details>
-  <summary><strong>Dashboard em modo escuro (tema Obsidiana)</strong></summary>
+  <summary><strong>Dashboard em modo escuro</strong></summary>
   <br />
-  <img src="docs/images/dashboard-dark.png" alt="Painel inicial em modo escuro Obsidiana" width="100%" />
+  <img src="docs/images/dashboard-dark.png" alt="Painel inicial em modo escuro" width="100%" />
   <p><sub>Figura 2 — Painel geral em modo escuro.</sub></p>
 </details>
 
