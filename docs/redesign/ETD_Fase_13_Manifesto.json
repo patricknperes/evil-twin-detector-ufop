@@ -1,0 +1,343 @@
+{
+  "base": "Fase 12 / v23.17",
+  "phase": "13",
+  "status": "LEGADO_REMOVIDO_NO_CODIGO_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/package.json",
+      "action": "modified",
+      "before_sha256": "27bb6d98e12cccc81551743aa10ce54ecd006ccea2e9d47bcb556e1945edf45b",
+      "after_sha256": "3145ddac365ba3ce4ddf281dbf054f6848ebd02bc39f5f3ed08c933f98c93a82"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/accessibility-v23.test.tsx",
+      "action": "modified",
+      "before_sha256": "d51f29c3c0ac0af12ef650acfaec92e947bb92feb7eb68ad6c3a1f9c4ee11ffb",
+      "after_sha256": "afcb82b4812ed50cdf4ced14a4f4f391a4f64899739edd5786cd2c403d4bb208"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/design-system-v23.test.tsx",
+      "action": "modified",
+      "before_sha256": "e2a12b11aac352c37e1c29e8d802a6ff939828a376ce5ddfff2ebb1586170e22",
+      "after_sha256": "f7f028bfe5b1ebf35d0a8bcee87eb50604fc909368c5f4db31676c6f48442242"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-tokens.test.tsx",
+      "action": "modified",
+      "before_sha256": "2212cf9dfed30957ef245b5f244bdbfff342dbbb9c3c172b135a7de0f33a8c2c",
+      "after_sha256": "2945083759fbf124570c932981d002395620e8d33491df5b95619b1a215bd3ab"
+    },
+    {
+      "path": "apps/desktop/renderer/src/app/AppProviders.tsx",
+      "action": "modified",
+      "before_sha256": "1dba104b913f4476c825455ef6e3aaf4907f09e418ac33fda1bf127eefba9c6c",
+      "after_sha256": "e0f97145696e12dcac73aa794b9a1581032885540cb80e235ee2f5cc1f64929f"
+    },
+    {
+      "path": "apps/desktop/renderer/src/styles.css",
+      "action": "modified",
+      "before_sha256": "e0f098e4b6da64cfed2da6eed4d5e8b3053c3063b5f9992be6bcd79ed6ff36c4",
+      "after_sha256": "90cd374c14a06f659ade1a35a57774084d6db4c13cd02ede831336d737a0d2aa"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/design-system.css",
+      "action": "modified",
+      "before_sha256": "33c0c937ce782fe8a4af3b30ec7bc57f12d3940c83c5573f5fb5ceebb1e1d276",
+      "after_sha256": "600a5d8ee7733736474223e0c3dae27fc34aa3c07b66530695e0838be07c1fd5"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/application-shell.css",
+      "action": "modified",
+      "before_sha256": "d85e5a619511b38e293b1c72e9c58ef613ff8e639c6c8291c745261e0097989e",
+      "after_sha256": "471d8ba6d529d37511188966186d475c8cac8fc343abb2f677316603669b32c4"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/tailwind.css",
+      "action": "modified",
+      "before_sha256": "129148587efe5e4648cfbfdcc515045a9f6cc461a13f92c2346eb3f3b80f87be",
+      "after_sha256": "b45d912a317504bf7d309e7bb98315916ea20078758257f34b52d4e4762163fb"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/tokens/theme.ts",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "fdd7b5178cc4c8ac1704dde34b08823381402afb7964fe2b8e0b773efa888d6f"
+    },
+    {
+      "path": "package.json",
+      "action": "modified",
+      "before_sha256": "0afefa122d9dbbe393a02182ed8d0da1e5e23dc9934681556d186fc8e1264396",
+      "after_sha256": "5fd79c420c8403264f348957ccc89f76b8ce764ee65c44c86f83462b48685f94"
+    },
+    {
+      "path": "scripts/cleanup-redesign-legacy.cjs",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "4cd31d3ace80a80a13ecc7745cc4e3e765eadbd2e0dc5c7cd86e8eb1f539e5df"
+    },
+    {
+      "path": "scripts/redesign-legacy-files.json",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "8807eb831088c58787d6dc2ec49a3fd23526e5f7755f9cab7afccd0aca1a2660"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/authentication/AuthenticationPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "26f2dffe17039fb66f01963005aa536be39d6e58e3b62b5cb4304d2aab8f10f9",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/dashboard/DashboardPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "d1c8e52ffa6dae55d162268cb700f762ee3a18900350989d5a1201ab924588d6",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/diagnostics/DiagnosticsPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "d4030ba5855ce7f1f15884d94192600fb436e0a30055017cf86b162a62dcfe80",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/historicalImports/HistoricalImportsPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "6dcee52e5da76fa40922b874d80087bfea757ab84af55d52ae29181c805057ee",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/history/HistoryPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "6731b63da8d870000fd62c26a2f35ff38099375c89a40d1b202b5d0a32c7426f",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/model/ModelPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "5c6a8337e33d298f58e05c103a7f695b8d95ba930a06d70afd0c4d029582d8e7",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/networks/NetworkPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "abe642d8ea075571b92fae09d9906a1ba57870c20c3706a1739816011b7cfc56",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/observability/ObservabilityPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "23ae150d8f465b903e6bb7b8604db18dc9b06ebb7cc3494c04d8a1cd413647b3",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scans/ScanPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "e5b45992b1b300a9808b54750fa3b062240a5c04fbbdfceeb26736a960788bf9",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/ScientificCollectionPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "65140f4a34b52dcfa77e38e7d021c96d041bc0232300fec13d3bbb587c15e995",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/SessionProgressStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "426f7df22398e93015eaa10b32bf14814fa42eff76912977f3b7f2a0f1c11e47",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/security/SecurityPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "2b9f6e972f1cf55638c0c17d063dde5bb4c9c0c696dfbc5a05f7ba60ffc8a826",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/settings/SettingsPageStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "cafc1e4f150efcd261f34ca677eab96a8bee08abf37957daf8c257dc6c76107b",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/CountChart/CountChartStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "ebcd24f47ac4cf0059d0426da316fd0aae3d56a28c34c4aa1cd2357d6be992c3",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/DataTable/DataTable.tsx",
+      "action": "deleted",
+      "before_sha256": "184d37d48fd0e7fefba3a83b674d64c1de6a0ccfad888a3548fce90816c0469c",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/DataTable/DataTableStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "7c2c83d658dee5689eef2c5f94b9b62f7e681297b8200fb5dcfbe861589b674c",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Empty/EmptyStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "08448ad332cb873df339f9801952cd9081a494c826b88ded47af381bae5c3427",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Labeled/LabeledStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "db51451d66f4cfaad2973c3b76cfd7837c4a7f3e85c9aff056c66996ff5c3243",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/LoadingState/LoadingStateStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "94d62fa996c424df3f0a3fe12aed2b2750b37b05190c8a7b338506dcf8f3e2da",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/MetricCard/MetricCardStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "17fed1882f84c80fec5ec1af13fd26e274df0034307e032416283a5f6a4da81e",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Notice/NoticeStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "cd9795c81b3ae11e71dcd9f62218ab96c36ee8199ab648eb540185991ddead28",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/PageHeader/PageHeaderStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "5e9f3e1b63bd50500363032fd56cb0af5b99c59dd3e8ca3749e2c81546b59f91",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Pagination/PaginationStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "abe3aa399be0f1b75bf37d276dd7494658a290df5e31b60ba513f4e62b24f352",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Section/SectionStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "36fd28775c5236e1eb49c8167602a39d518822adfc41e2c97bdc295470bd24e8",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/SignalStrength/SignalStrengthStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "ddf0758e8932353d4592c4d853d1ce699b21973b98b2489be15487ecb04c1ff3",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/StateTag/StateTagStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "02395d48b17caa5088fc2c011ca0c42bb9b564070feb91550180f621449fe632",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/TechnicalDetails/TechnicalDetailsStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "39dd1b0ffc69bb0c1b558902f14f31ecb361fb714d28dafb3151cc8cad601729",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/OperationalLayout/OperationalLayoutStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "e0d712bcd2ffa04cfe0a4b6d7400de0931a51b6de27589256fc17c30e87572c5",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Sidebar/SidebarStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "0890818fb943a1c75fef1a49b9b7220587f04a76542a62c934a0c5ae46b81a16",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Topbar/TopbarStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "d6f74503c00491a82167a8fa6791ce4c9b968654a33ce180e5701a9002578942",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/colors/sysColors.ts",
+      "action": "deleted",
+      "before_sha256": "6722935d81b2f889bce4afc949c9ab2769010a262862314ef68387f37d2e04d8",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/MuiButton.ts",
+      "action": "deleted",
+      "before_sha256": "8f3d79af329d60e7b26afaae62fc98d6ada0c7df2b335df7a573de55a1abfd11",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/MuiSurfaces.ts",
+      "action": "deleted",
+      "before_sha256": "ead9cb2d98cc9d808fc270e878cfd32418e910a865eaae6cd48d5d434552b592",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/MuiTextField.ts",
+      "action": "deleted",
+      "before_sha256": "da4f5f0579228515e07dfc63af7b06b0a09e18dd8bd98b33bf4ae704de052177",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/sysComponents.ts",
+      "action": "deleted",
+      "before_sha256": "fd55db613bad4454c5cf40ccd327c101e43299b0286a6dcc84fcd32405f880fb",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/fonts/sysFonts.ts",
+      "action": "deleted",
+      "before_sha256": "e2e8fc74b71aba6ef228b33e7335335b2b81ff114e8104b1b28232b19e330945",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/fonts/typography.ts",
+      "action": "deleted",
+      "before_sha256": "e62b0cdf77437383823b563f67e54296f9fd57bbe1d3c62c169b0aa81ce1ce4e",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/motion/sysTransitions.ts",
+      "action": "deleted",
+      "before_sha256": "de92029be4ba6aeea1b58a592483e196bbf00d842a57bafd72b2f6d79e52855a",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/sizing/sysSizes.ts",
+      "action": "deleted",
+      "before_sha256": "be59588702db9c7b6f05d68bb310a5b21752734b778dec73dd0ac81df8b2c6f5",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/styles.ts",
+      "action": "deleted",
+      "before_sha256": "d316a2563da1375cefdfc8d9b442b4d40f2a89753dbbe6fbf0a202ce0d7dfe20",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/theme.ts",
+      "action": "deleted",
+      "before_sha256": "12366eb0d218757c6dfb63f564abefe3c3deccd48d3bb7ce8d09a02a59f002d5",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/AuthTemplate/AuthTemplateStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "4cede6bd17bdb920056e8ce47cb8a535cf6c27b850fa677c8cbe5cec5d4a8740",
+      "after_sha256": null
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/DefaultTemplate/DefaultTemplateStyles.tsx",
+      "action": "deleted",
+      "before_sha256": "334b034ba302be4474076237a2d969c2e2a637b5154ffdf866c34709532412aa",
+      "after_sha256": null
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evil-twin-detector-local"
+version = "0.1.0"
+description = "Shared contracts and local-only FastAPI service"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
+    "SQLAlchemy>=2.0,<3",
+    "alembic>=1.13,<2",
+    "reportlab>=4.2,<5",
+]
+
+[project.optional-dependencies]
+science = [
+    "numpy==2.3.5",
+    "scipy==1.17.0",
+    "scikit-learn==1.8.0",
+    "joblib==1.5.3",
+    "jsonschema==4.26.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["packages/contracts/python", "services/local-api/app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "packages/contracts/python", "services/local-api/app", "tests/scientific"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

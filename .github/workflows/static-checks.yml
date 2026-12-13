@@ -1,0 +1,33 @@
+name: Static checks (phases 00-14)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install syntax validators and project interfaces (no app execution)
+        run: |
+          python -m pip install -e . 'jsonschema>=4,<5'
+          npm install --global typescript@5.8.3
+      - name: Verify cumulative structural and security invariants
+        run: |
+          python scripts/check_phase12_static.py
+          python scripts/check_phase13_static.py
+          python scripts/check_phase14_static.py
+      - name: Show status scope
+        run: echo 'Static checks only. No scanner, app, dataset training, Supabase E2E or integrated tests were executed.'

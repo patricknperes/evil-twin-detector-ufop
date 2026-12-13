@@ -1,0 +1,99 @@
+name: Manual integrated validation (Phase 15 ONLY)
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type RUN_PHASE_15 only after the complete final ZIP has been released and validation approved'
+        required: true
+        type: string
+      run_lab_e2e:
+        description: 'Enable real Wi-Fi desktop/Android lab E2E on a self-hosted runner with test tenant'
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  unit-and-integration:
+    if: ${{ inputs.confirmation == 'RUN_PHASE_15' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[science]' pytest pytest-asyncio httpx
+      - run: python -m pytest tests/unit tests/integration tests/scientific -q
+      - run: python scripts/phase15_smoke_local.py
+  desktop-build:
+    if: ${{ inputs.confirmation == 'RUN_PHASE_15' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore dependencies / attempt lockfile resolution
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck:contracts
+      - run: npm run typecheck:desktop
+      - run: npm run typecheck:android
+      - run: npm run build:desktop
+  android-debug:
+    if: ${{ inputs.confirmation == 'RUN_PHASE_15' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm --workspace @etd/android run sync:android
+      - run: gradle assembleDebug --no-daemon
+        working-directory: apps/android/android
+# Real Wi-Fi, Google OAuth, live Supabase RLS/MFA, Android Keystore, hardware E2E
+# and scientific parity require separately approved laboratory/device credentials.
+
+  lab-desktop-e2e:
+    if: ${{ inputs.confirmation == 'RUN_PHASE_15' && inputs.run_lab_e2e == true }}
+    runs-on: [self-hosted, windows, wifi-lab]
+    timeout-minutes: 50
+    env:
+      ETD_E2E_EMAIL: ${{ secrets.ETD_E2E_EMAIL }}
+      ETD_E2E_PASSWORD: ${{ secrets.ETD_E2E_PASSWORD }}
+      ETD_SUPABASE_URL: ${{ secrets.ETD_SUPABASE_URL }}
+      ETD_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.ETD_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e .
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund playwright @playwright/test
+      - run: npm run build:desktop
+      - run: npx playwright test tests/e2e/desktop.smoke.spec.ts

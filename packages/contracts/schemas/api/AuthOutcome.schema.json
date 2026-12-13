@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:etd:auth-outcome:1",
+  "title": "AuthOutcome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "message_code"
+  ],
+  "properties": {
+    "message_code": {
+      "enum": [
+        "EMAIL_VERIFICATION_SENT",
+        "PASSWORD_RESET_SENT",
+        "OAUTH_BROWSER_OPENED"
+      ]
+    }
+  }
+}

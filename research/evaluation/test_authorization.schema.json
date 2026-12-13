@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explicit release-specific authorization to open the independent normal test exactly once",
+  "type": "object", "additionalProperties": false,
+  "required": ["status", "release_manifest_sha256", "sealed_sha256", "reviewer", "reason", "authorized_at_utc"],
+  "properties": {
+    "status": {"const": "AUTHORIZED_SINGLE_FINAL_NORMAL_EVALUATION"},
+    "release_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sealed_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reviewer": {"type": "string", "minLength": 3},
+    "reason": {"type": "string", "minLength": 40},
+    "authorized_at_utc": {"type": "string", "format": "date-time"}
+  }
+}

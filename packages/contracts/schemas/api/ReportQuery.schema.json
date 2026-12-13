@@ -1,0 +1,78 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "enum": [
+        "SCANS",
+        "NETWORKS",
+        "ANALYSES",
+        "SCIENTIFIC"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "CSV",
+        "PDF"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "date_from": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Date From"
+    },
+    "date_to": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Date To"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "maxLength": 32,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "mask_identifiers": {
+      "default": true,
+      "title": "Mask Identifiers",
+      "type": "boolean"
+    },
+    "confirm_unmasked": {
+      "default": false,
+      "title": "Confirm Unmasked",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "source",
+    "format"
+  ],
+  "title": "ReportQuery",
+  "type": "object"
+}

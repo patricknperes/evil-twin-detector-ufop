@@ -1,0 +1,39 @@
+{
+  "phase": "01",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "static_validation": {
+    "python_ast": "VALIDADO",
+    "python_module_imports": "VALIDADO",
+    "fastapi_route_registration": "VALIDADO",
+    "contract_schemas": "VALIDADO",
+    "typescript_syntax_parse": "VALIDADO",
+    "typescript_typecheck": "BLOQUEADO",
+    "desktop_bundle": "BLOQUEADO",
+    "integrated_tests": "INCOMPLETO"
+  },
+  "dependency_resolution": {
+    "status": "BLOQUEADO",
+    "reason": "npm package registry DNS unavailable in build environment",
+    "lockfile": "Workspace dependency declarations present; transitive resolution pending; npm ci is not usable until npm install regenerates package-lock.json",
+    "recovery": "With access to registry, run python scripts/bootstrap.py (npm install and pip install -e .), then npm run typecheck:desktop and npm run build:desktop."
+  },
+  "scope": {
+    "present": [
+      "FastAPI internal and read endpoints",
+      "SQLite/Alembic schema",
+      "safe migration backup",
+      "Electron startup/shutdown",
+      "allowlisted IPC",
+      "React runtime status view",
+      "prepared repository/API tests"
+    ],
+    "not_present": [
+      "Real Wi-Fi collection",
+      "ML inference",
+      "Identity/OAuth",
+      "Android native runtime",
+      "Desktop installer"
+    ]
+  },
+  "integrated_execution_allowed_phase": "15"
+}

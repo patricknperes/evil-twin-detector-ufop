@@ -1,0 +1,43 @@
+{
+  "phase": "06",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "implemented": [
+    "Responsive plain React desktop shell with keyboard-focusable navigation and seven real views",
+    "Dashboard statistics exclusively aggregated from persisted scans, Wi-Fi observations and analyses",
+    "Manual and periodic scan controls, adapter choice, progress states and scan-scoped observations",
+    "Server-side SSID/BSSID, security, status, date, scan filters and pagination for observation records",
+    "Single-observation details with collection quality flags, ML evidence and other scans of the exact SSID/BSSID",
+    "Scans and analysis history with date/status filtering, navigation, pagination and full analysis details",
+    "Model manifest state and registered local reference list, with explicit scientific blocking messages",
+    "Diagnostics for Python local backend, SQLite schema revision, Wi-Fi collector, permissions and model",
+    "Persistent local UI preferences for refresh frequency and BSSID masking, and explicit confirmed manual retention cleanup",
+    "Protected Electron IPC allowlist and strict Zod validation of requests and backend responses",
+    "Pydantic response schemas and SQLite search indexes with Alembic migration 0003",
+    "Prepared Python integration and React component tests, without integrated execution"
+  ],
+  "not_in_phase06": [
+    "Authentication and Google OAuth are scheduled for Phase 08",
+    "Master Admin and administrative modules are scheduled for Phase 09+",
+    "Production alerts/notifications and exports are scheduled for Phase 11",
+    "No interactive local reference approval workflow without explicit account authorization"
+  ],
+  "blocked": [
+    "No approved external normal Wi-Fi dataset or trained/validated ML release, so real classification remains unavailable",
+    "No native Wi-Fi hardware access nor Electron desktop runtime execution was performed",
+    "npm dependencies and native Electron/React typecheck/bundling have not been independently validated; npm lockfile resolution is pending external registry access",
+    "Prepared automated API and UI tests are not executed until integrated validation after final ZIP"
+  ],
+  "gates": {
+    "desktop_ui_implementation": "IMPLEMENTADO_NAO_VALIDADO",
+    "dashboard_and_history_queries": "IMPLEMENTADO_NAO_VALIDADO",
+    "persistent_settings_and_cleanup": "IMPLEMENTADO_NAO_VALIDADO",
+    "ipc_response_validation": "IMPLEMENTADO_NAO_VALIDADO",
+    "native_desktop_execution": "BLOQUEADO",
+    "real_model_inference": "BLOQUEADO",
+    "integrated_test_execution": "INCOMPLETO"
+  },
+  "trained_model_generated": false,
+  "real_inference_scores_generated": false,
+  "integrated_tests_executed": false,
+  "next_phase": "07 - independent Android application (Capacitor, Kotlin WifiManager and offline local data/ML)"
+}

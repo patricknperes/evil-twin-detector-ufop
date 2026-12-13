@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "phase": "12",
+  "runtime": {
+    "local_api_host": "127.0.0.1",
+    "runtime_token": "ephemeral_generated_by_electron",
+    "max_json_request_bytes": 1048576,
+    "max_import_request_bytes": 8392704,
+    "reject_chunked_requests": true,
+    "csp": "deny_remote_renderer_resources",
+    "security_headers": [
+      "X-Content-Type-Options",
+      "Cache-Control",
+      "X-Frame-Options",
+      "Content-Security-Policy",
+      "Referrer-Policy",
+      "Permissions-Policy"
+    ]
+  },
+  "sessions": {
+    "offline_trust_hours": 12,
+    "master_admin_offline": false,
+    "native_android_trust": true,
+    "online_recheck_triggers": [
+      "startup",
+      "window_focus",
+      "app_visibility",
+      "connectivity_change",
+      "poll"
+    ]
+  },
+  "privacy": {
+    "upload_wifi_observations_automatically": false,
+    "raw_observation_export_masks_identifiers_by_default": true,
+    "retention_strategy": "manual_explicit_confirmation",
+    "sqlite_by_account": true,
+    "android_backup": false,
+    "logs_include_wifi_identifiers": false
+  },
+  "security_testing": {
+    "execute_full_suite_only_in_phase15": true,
+    "static_ci_on_push": true,
+    "integrated_ci_manual_gate": "RUN_PHASE_15",
+    "never_use_production_accounts_in_automated_tests": true
+  },
+  "limitations": [
+    "SQLite application files are isolated by account but not encrypted at rest by default on desktop.",
+    "OAuth/MFA/RLS policies still require deployment and real-device validation.",
+    "No scientific model or real Wi-Fi dataset has been certified."
+  ]
+}

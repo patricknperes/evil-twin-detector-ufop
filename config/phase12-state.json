@@ -1,0 +1,44 @@
+{
+  "phase": "12",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "implemented": [
+    "Private FastAPI request framing and body size policy with no credential/body logging and strict security response headers",
+    "SQLite integrity preflight before Alembic migrations with explicit failure rather than corrupt database overwrite",
+    "Electron production-only local renderer, blocked webview attachments and remote renderer HTTP(S) resource requests",
+    "Android WebView restrictive Content Security Policy and existing Android backup/cleartext restrictions",
+    "12-hour limited local trust with clock rollback guard; Android Keystore rebinding must succeed or offline status is revoked",
+    "Connectivity/focus/visibility-driven session reassessment on both platforms; no offline MASTER_ADMIN",
+    "Android native SQLite incremental v3 migration and per-user manual retention, deletion only after confirmation",
+    "Prepared HTTP policy/security regression tests, SQLite corruption tests, mobile Android retention instrumentation test",
+    "Prepared Electron Playwright smoke test requiring explicit external identity and real built desktop; no mock operational results",
+    "Static-only GitHub Actions workflow and phase-15 gated integrated validation workflow",
+    "Structured security policy and phase-15 test inventory without intermediate README",
+    "Updated legacy migration assertions in prepared tests to current revision 0005; hardware scanner capability asserted as boolean rather than fixed unavailable"
+  ],
+  "blocked": [
+    "No live Supabase/Google credentials, verified MFA or RLS deployment; real server authorization and authentication untested (No live security proof is claimed.)",
+    "npm dependencies and complete lockfile unresolved; React/Electron full typechecks/build not validated",
+    "Android SDK/Gradle/phone unavailable; native Kotlin migration, Keystore and Wi-Fi execution not validated",
+    "No approved real normal dataset or scientific model; legitimate scores, alert validation and mobile parity blocked",
+    "Desktop SQLite file isolation is per-account but not encrypted at rest by this implementation; OS file-system protection required",
+    "No live Wi-Fi, storage migration, full security suite, component/UI or end-to-end tests run before Phase 15"
+  ],
+  "gates": {
+    "private_api_request_hardening": "IMPLEMENTADO_NAO_VALIDADO",
+    "desktop_remote_resource_restrictions": "IMPLEMENTADO_NAO_VALIDADO",
+    "android_csp_and_keystore_gate": "IMPLEMENTADO_NAO_VALIDADO",
+    "offline_window_and_reconnect": "IMPLEMENTADO_NAO_VALIDADO",
+    "retention_and_deletion": "IMPLEMENTADO_NAO_VALIDADO",
+    "prepared_test_and_ci": "IMPLEMENTADO_NAO_VALIDADO",
+    "integrated_security_validation": "BLOQUEADO",
+    "real_supabase_identity_and_mfa": "BLOQUEADO",
+    "android_native_validation": "BLOQUEADO",
+    "scientific_model_release": "BLOQUEADO"
+  },
+  "tests_executed": false,
+  "integrated_app_executed": false,
+  "real_scans_executed": false,
+  "model_trained": false,
+  "ci_pipeline_executed": false,
+  "next_phase": "13 - Packaging and distribution for Windows, Linux and Android"
+}

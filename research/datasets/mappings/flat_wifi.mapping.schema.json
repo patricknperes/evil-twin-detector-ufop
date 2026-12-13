@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Explicit flat Wi-Fi mapping for a user-acquired source; no implicit guessing",
+  "type":"object","additionalProperties":false,
+  "required":["dataset_id","format","fields","time_zone","source_platform"],
+  "properties":{
+    "dataset_id":{"type":"string","minLength":1},
+    "format":{"enum":["csv","jsonl"]},
+    "fields":{"type":"object","additionalProperties":{"type":"string","minLength":1},"required":["observed_at","session_id","environment_id","source_ap_id"],"propertyNames":{"enum":["observed_at","session_id","environment_id","source_ap_id","ssid","bssid","rssi_dbm","channel","frequency_mhz","security_protocol","monitor_id"]}},
+    "time_zone":{"type":"string","description":"Only UTC, +HH:MM, -HH:MM; no guessed local timezone"},
+    "source_platform":{"enum":["WINDOWS","LINUX","ANDROID","UNKNOWN"]},
+    "normality_claim":{"const":"unverified"}
+  }
+}

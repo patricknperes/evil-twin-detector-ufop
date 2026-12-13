@@ -1,0 +1,33 @@
+{
+  "name": "@etd/android",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent Android Wi-Fi observation and local inference application",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "build:web": "vite build",
+    "typecheck": "tsc --project web/tsconfig.json --noEmit",
+    "test:web": "vitest run",
+    "sync:android": "npm run build:web && cap sync android",
+    "open:android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.4.0",
+    "@etd/contracts": "*",
+    "@supabase/supabase-js": "^2.57.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "5.1.2"
+  },
+  "license": "UNLICENSED"
+}

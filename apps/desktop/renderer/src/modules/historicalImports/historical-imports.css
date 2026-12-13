@@ -1,0 +1,18 @@
+/* ETD scientific files and historical analysis. No global reset. */
+.etd-import-status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-width:0}
+.etd-import-status>span:not(.etd-badge){font-size:.875rem;color:var(--etd-text-secondary);overflow-wrap:anywhere}
+.etd-import-counts,.etd-import-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--etd-spacing-xl,32px) var(--etd-spacing-md,16px);min-width:0}
+.etd-import-count{border:1px solid var(--etd-border);border-radius:8px;padding:12px;display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.etd-import-count span{font-size:.875rem;color:var(--etd-text-secondary)}.etd-import-count strong{font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.etd-import-details{min-width:0;overflow-wrap:anywhere}.etd-import-details:not(.etd-card){border:1px solid var(--etd-border);border-radius:8px;padding:14px}
+.etd-import-details summary{cursor:pointer;font-weight:600;line-height:1.5}.etd-import-details[open]>summary{margin-bottom:14px}
+.etd-imports .etd-field,.etd-imports .etd-control{min-width:0;width:100%;max-width:100%}
+.etd-imports .etd-table td:first-child{white-space:normal}.etd-imports .etd-table td:last-child{white-space:nowrap}
+.etd-export{display:grid;gap:12px;border-top:1px solid var(--etd-border);padding-top:16px;min-width:0}
+.etd-export h4{margin:0;font-size:1rem;font-weight:600}.etd-export>.etd-btn{justify-self:start}.etd-export .etd-monitor-details dd{overflow-wrap:anywhere;white-space:normal}
+.etd-research-steps{padding-inline-start:24px;list-style:decimal;line-height:1.6}.etd-research-steps li{margin-block:8px}
+@container(max-width:440px){.etd-import-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.etd-export>.etd-btn{justify-self:stretch}}
+
+.etd-import-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container(max-width:740px){.etd-import-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:440px){.etd-import-fields{grid-template-columns:minmax(0,1fr)}}

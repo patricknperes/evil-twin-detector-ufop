@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'br.ufop.eviltd'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'br.ufop.eviltd'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    // Signing credentials are external: never commit a signing key or password.
+    signingConfigs {
+        if (System.getenv('ETD_ANDROID_STORE_FILE')) {
+            release {
+                storeFile file(System.getenv('ETD_ANDROID_STORE_FILE'))
+                storePassword System.getenv('ETD_ANDROID_STORE_PASSWORD')
+                keyAlias System.getenv('ETD_ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ETD_ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (System.getenv('ETD_ANDROID_STORE_FILE')) signingConfig signingConfigs.release
+        }
+        debug { debuggable true }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    packaging { resources { excludes += ['META-INF/INDEX.LIST', 'META-INF/LICENSE.md', 'META-INF/NOTICE.md'] } }
+}
+dependencies {
+    implementation project(':capacitor-android')
+    implementation project(':capacitor-app')
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.25'
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.20.0'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}

@@ -1,0 +1,398 @@
+{
+  "$defs": {
+    "DetectionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "format": "uuid",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "observation_id": {
+          "format": "uuid",
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "reference_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference Id"
+        },
+        "analyzed_at_utc": {
+          "format": "date-time",
+          "title": "Analyzed At Utc",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "LIVE_SCAN",
+            "HISTORICAL_IMPORT",
+            "SCIENTIFIC_EVALUATION"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/DetectionStatus"
+        },
+        "eligibility": {
+          "$ref": "#/$defs/EligibilityStatus"
+        },
+        "anomaly_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Anomaly Score"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Threshold"
+        },
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Id"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Version"
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Artifact Sha256"
+        },
+        "feature_values": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Feature Values",
+          "type": "object"
+        },
+        "evidence_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Codes",
+          "type": "array"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "processing_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Processing Ms"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "observation_id",
+        "reference_id",
+        "analyzed_at_utc",
+        "origin",
+        "status",
+        "eligibility",
+        "anomaly_score",
+        "threshold",
+        "model_id",
+        "model_version",
+        "artifact_sha256",
+        "feature_values",
+        "evidence_codes",
+        "explanation",
+        "processing_ms"
+      ],
+      "title": "DetectionResult",
+      "type": "object"
+    },
+    "DetectionStatus": {
+      "enum": [
+        "SEM_ANOMALIA",
+        "SUSPEITA",
+        "CONTEXTO_INSUFICIENTE",
+        "ERRO"
+      ],
+      "title": "DetectionStatus",
+      "type": "string"
+    },
+    "EligibilityStatus": {
+      "enum": [
+        "ELIGIBLE",
+        "INSUFFICIENT_CONTEXT",
+        "INCOMPATIBLE_SCHEMA",
+        "MISSING_REQUIRED_FEATURE",
+        "COLLECTION_ERROR"
+      ],
+      "title": "EligibilityStatus",
+      "type": "string"
+    },
+    "Platform": {
+      "enum": [
+        "WINDOWS",
+        "LINUX",
+        "ANDROID"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "WifiObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "format": "uuid",
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "scan_id": {
+          "format": "uuid",
+          "title": "Scan Id",
+          "type": "string"
+        },
+        "captured_at_utc": {
+          "format": "date-time",
+          "title": "Captured At Utc",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/Platform"
+        },
+        "collector_version": {
+          "minLength": 1,
+          "title": "Collector Version",
+          "type": "string"
+        },
+        "interface_id": {
+          "minLength": 1,
+          "title": "Interface Id",
+          "type": "string"
+        },
+        "ssid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ssid"
+        },
+        "bssid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bssid"
+        },
+        "signal_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Signal Dbm"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Channel"
+        },
+        "frequency_mhz": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Frequency Mhz"
+        },
+        "security_protocol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Security Protocol"
+        },
+        "authentication_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Authentication Type"
+        },
+        "cipher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cipher"
+        },
+        "is_connected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Is Connected"
+        },
+        "raw_metadata": {
+          "additionalProperties": true,
+          "title": "Raw Metadata",
+          "type": "object"
+        },
+        "availability_flags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Availability Flags",
+          "type": "object"
+        },
+        "quality_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Quality Flags",
+          "type": "array"
+        },
+        "is_cached": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Cached"
+        }
+      },
+      "required": [
+        "observation_id",
+        "scan_id",
+        "captured_at_utc",
+        "platform",
+        "collector_version",
+        "interface_id",
+        "ssid",
+        "bssid",
+        "signal_dbm",
+        "channel",
+        "frequency_mhz",
+        "security_protocol",
+        "authentication_type",
+        "cipher",
+        "is_connected"
+      ],
+      "title": "WifiObservation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "observation": {
+      "$ref": "#/$defs/WifiObservation"
+    },
+    "latest_analysis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DetectionResult"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "observation",
+    "latest_analysis"
+  ],
+  "title": "NetworkItem",
+  "type": "object"
+}

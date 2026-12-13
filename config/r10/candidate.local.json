@@ -1,0 +1,81 @@
+{
+  "schema": "etd_r10_engineering_candidate_v1",
+  "status": "ENGINEERING_CANDIDATE_ONLY_NOT_SCIENTIFICALLY_APPROVED",
+  "candidate_id": "ETD-R10-OCSVM-1X",
+  "selection_date": "2026-12-05",
+  "algorithm": "OneClassSVM",
+  "hyperparameters": {
+    "kernel": "rbf",
+    "gamma": "scale",
+    "nu": 0.05
+  },
+  "augmentation_multiplier": 1,
+  "seed": 42,
+  "features": [
+    "rssi_dbm",
+    "channel",
+    "frequency_mhz"
+  ],
+  "scaler": "StandardScaler_REAL_TRAIN_ONLY",
+  "score": "negative_decision_function",
+  "threshold_rule": "P95 higher; score > threshold",
+  "original_development_counts": {
+    "reference": 58,
+    "train": 262,
+    "validation": 72
+  },
+  "original_calibration_threshold": 3.4316514739359705,
+  "original_calibration_alerts": 1,
+  "grouped_summary": {
+    "algorithm": "OneClassSVM",
+    "multiplier": 1,
+    "runs": 75,
+    "evaluation_groups": 6,
+    "group_macro_alert_rate": 0.19565374609403052,
+    "per_group_mean_alert_rate": {
+      "G01": 0.05399999999999999,
+      "G02": 0.11206896551724138,
+      "G03": 0.6111111111111112,
+      "G04": 0.0018248175182481751,
+      "G05": 0.15384615384615385,
+      "G06": 0.24107142857142858
+    },
+    "min_run_alert_rate": 0.0,
+    "max_run_alert_rate": 0.6111111111111112,
+    "mean_within_pair_seed_sd": 0.0,
+    "median_fit_ms": 0.7378000009339303,
+    "median_evaluation_inference_ms": 0.1542000100016594
+  },
+  "selection_basis": {
+    "method": "post_exploratory_engineering_judgment_not_preregistered",
+    "alternative": "OneClassSVM 2x",
+    "difference_macro_alert_percentage_points": 0.03333333333333244,
+    "reason": "Negligible descriptive benefit of augmentation; prefer real-only data and lower measured fit cost. Isolation Forest comparator retained."
+  },
+  "stability_sha256": "23bdd7aac2b9761e0599ce0ab5f5125240ebe327871d17d5f16b0c54878323b2",
+  "comparison_sha256": "a85db6bef9bbb74cfb0a68c10dcb55b2c1d6ab176f416966312e833306f7aa30",
+  "input_sha256": {
+    "declaration": "8eae3310bd9c8909150f1686a6e73dd2756ee4a6bc5d742bfd2d96ef59fd031b",
+    "records": "dc485a24c3b1d53698b00db0207a99fef495ce85e0a63d1111262a0711fc748b",
+    "quality": "de56f0d0e96356a220f881a0303f1201e33912460da2cc91f5ea9f2ac109211b",
+    "manifest": "cbf36be3eb8edc3a3c57231efecd4d89f1cd0c9f8a66fcdb37b4147000d518da",
+    "old_records": "0feb9e6a1fbcece066960b5acab280b8ca56415767e73ec2bb268b0e24618783",
+    "old_test": "505d8be3775e4730d0ca655406ab7780e26052022eadf450dc180e26a55d978f",
+    "new_test": "daf4ccc2afd0d5d9427e5704da0febd4cd7ae4a38aa29901880b7aff9ca8df9f",
+    "draft": "aaf6b831e28dc8d9800f275ecfc7af54ee6686881b8a8b3bc68d9e70948124ac"
+  },
+  "group_map_sha256": "801eda59eab752ea0dea64d7764c3d68d24f5b047ceecdcad53f358c798d4afd",
+  "protocol": "A_ENV_SESSION_AP_BSSID",
+  "quarantine_count": 127,
+  "test_scored": false,
+  "release_allowed": false,
+  "training_scientifically_approved": false,
+  "independent_review": false,
+  "model_artifact_created": false,
+  "limitations": [
+    "No attack labels evaluated.",
+    "Group G03 alert rate 61.11% on declared normal; high alert burden.",
+    "Six connected development groups are not six independent physical sites.",
+    "Not for user-facing protection decisions or definitive accuracy claims."
+  ]
+}

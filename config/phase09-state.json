@@ -1,0 +1,44 @@
+{
+  "phase": "09",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "implemented": [
+    "Supabase SQL migration for role table, global settings, model metadata catalog and append-only audit, all RLS deny-by-default to clients",
+    "Transactional server-only stored procedures for role changes, version/setting changes and immutable audit log",
+    "Operator-only first-master provisioning after independent verified email and TOTP factor; no admin e-mail hardcoded",
+    "Supabase Edge endpoint validates current Auth user, signed JWT claims AAL2 and live database role per request; deny all administrative calls offline",
+    "Server-side user listing and role management; prevents self-demotion or removal of final administrator",
+    "MFA TOTP enrollment / challenge / verification on Electron main and Android authenticated client with temporary QR",
+    "Admin tabs and security settings on desktop and Android low-fidelity React UIs; tools work through authenticated server actions",
+    "Model catalog metadata registers DRAFT or archive/review; cannot activate a scientific model without a vetted release",
+    "Audit list and user/role/settings/model change records without tokens, passwords or Wi-Fi identifiers",
+    "Typed contracts, allowlisted Electron IPC with strict Zod input schemas, test scaffolding and static checker"
+  ],
+  "blocked": [
+    "No real Supabase project URL, publishable key, deployed Edge Function, server service secret, or SQL migration applied: server authorization cannot be verified",
+    "No real verified master user UUID, enrolled TOTP or operator bootstrap: MASTER_ADMIN not provisioned",
+    "No Google OAuth and email provider live settings from Phase 08: real identity flows remain unverified",
+    "npm dependencies unavailable: full TS typecheck and frontend build not verified",
+    "Android SDK/Gradle/device absent: no actual mobile compilation or TOTP/deep-link verification",
+    "No database PostgreSQL / Edge Deno runtime: RLS and audit transactions require deployment + integration validation",
+    "Global configuration is stored server-side but application-wide enforcement must be wired into later phases; catalog metadata status does not activate model",
+    "Security tests prepared but not executed; validation integrated only in Phase 15"
+  ],
+  "gates": {
+    "server_roles_rls": "IMPLEMENTADO_NAO_VALIDADO",
+    "edge_verification": "IMPLEMENTADO_NAO_VALIDADO",
+    "mfa_totp_code": "IMPLEMENTADO_NAO_VALIDADO",
+    "operator_bootstrap_script": "IMPLEMENTADO_NAO_VALIDADO",
+    "user_management": "IMPLEMENTADO_NAO_VALIDADO",
+    "global_config_crud": "IMPLEMENTADO_NAO_VALIDADO",
+    "catalog_metadata": "IMPLEMENTADO_NAO_VALIDADO",
+    "audit": "IMPLEMENTADO_NAO_VALIDADO",
+    "online_supabase_verification": "BLOQUEADO",
+    "real_master_account": "BLOQUEADO",
+    "integration_tests": "INCOMPLETO"
+  },
+  "tests_executed": false,
+  "rls_deployed": false,
+  "admin_provisioned": false,
+  "mfa_device_verified": false,
+  "next_phase": "10 - CSV/JSON historical import with strictly server-authorized jobs"
+}

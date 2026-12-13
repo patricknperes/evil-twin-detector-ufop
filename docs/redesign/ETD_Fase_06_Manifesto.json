@@ -1,0 +1,61 @@
+{
+  "base": "Fase 05 / v23.17",
+  "phase": "06",
+  "status": "DASHBOARD_IMPLEMENTADO_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-dashboard.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "429f7dbcfedd921a04d4cb86499fd0d8af31e03ef1545436140412b6b721b886"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "e25b654d2366350f44cf40613bfb66c7f44cc1b6efb9d28abbfe3f6579ca6410",
+      "after_sha256": "1eae8c29262098de645f4c5e75d3d0087f1a2b867db43892405ae0cf91148989"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/dashboard/DashboardPage.tsx",
+      "action": "modified",
+      "before_sha256": "4e40782d8302e48e504735364a67630cbe85ef1ddca6a31b4f2fb7a6d1fc4989",
+      "after_sha256": "77a2d3654201b3e934b52de6bf09043b8b12f3c4eb6e03088f2c33199824e94a"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/dashboard/dashboard.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "1a8eed4778fd7846e2cb50924ce12aeb6442e03ca845030f335bb9d4dcf84080"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/dashboard/dashboardMetrics.ts",
+      "action": "modified",
+      "before_sha256": "8df2bbf99e7e5b562a60a03e9f56117b47260061eb123063898089886af1eb8e",
+      "after_sha256": "86cd46d8d3bd01139f937a4bfe9f88af88cce1c33e4cac46b9882e832cf173a1"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/DistributionChart.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "d4b3dcf08da7ee4b4954245414f21f981c737f081829204bbdbf1d1a9797c98f"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/design-system.css",
+      "action": "modified",
+      "before_sha256": "0ec57355c933613ff0e9d6f51ae61f95d9584e44c0934e9d9f2d6112531946ca",
+      "after_sha256": "24e5043bc79f7d1e26b908c969f97ad041d34ed2af5e5a367586422298e728c9"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/index.ts",
+      "action": "modified",
+      "before_sha256": "7d96636f436e1f5733323b91851c82556f1dd1cac88ededa71f68b152d17604a",
+      "after_sha256": "475e21ef41a094eecc4e4e109e4680233ea72f31dfcffdd9594cc6ec94619fcc"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/surfaces.tsx",
+      "action": "modified",
+      "before_sha256": "0fe1ad4cd5d5a9004d5495d120d3b61282fa1d2520f2460b15b9d8ff2e655f30",
+      "after_sha256": "885e245cca94fcc2203bd293188004b49548a740091a4d0422ea9f8e3cd3849c"
+    }
+  ]
+}

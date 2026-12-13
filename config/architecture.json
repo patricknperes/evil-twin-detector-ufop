@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "product": "Evil Twin Detector 2.0",
+  "current_phase": "09",
+  "purpose": "Defensive detection of Wi-Fi anomalies, never proof of an attack on its own",
+  "decisions": {
+    "desktop": "Electron + React + TypeScript + Vite; Python FastAPI local service; SQLite per device",
+    "android": "React + Capacitor; Kotlin WifiManager plugin; SQLite and local inference independent of desktop",
+    "collectors": {
+      "windows": "Native Wi-Fi API; hardware validation deferred",
+      "linux": "NetworkManager via safe nmcli or D-Bus; hardware validation deferred",
+      "android": "WifiManager ScanResult with OS permission/throttling policies; physical validation deferred"
+    },
+    "identity": "Supabase Auth, external Google OAuth with PKCE and native deep links",
+    "authorization": "Role decisions enforced in trusted backend/RLS; MASTER_ADMIN requires MFA",
+    "ml": "Compare One-Class SVM and Isolation Forest on separated normal-data sessions; validate parity before Android ML claims",
+    "science": "Immutable raw sources, provenance manifests, grouped splits, frozen models, independent normal test",
+    "data_privacy": "Local Wi-Fi observations by default; no automatic upload to identity service",
+    "ui": "Low-fidelity functional components; no decorative placeholders"
+  },
+  "communication": {
+    "desktop_renderer_to_electron": "Allowlisted IPC through contextBridge, sandbox and context isolation",
+    "electron_to_local_api": "Random loopback port, runtime authentication secret held only by trusted processes; no LAN listener",
+    "local_api_contracts": "Versioned JSON and generated JSON Schema, with TS and Pydantic domain types",
+    "android_runtime": "Native plugin and local database/model; cannot call desktop localhost",
+    "identity": "TLS-based Supabase auth interactions; privileged operations server-side only"
+  },
+  "storage": {
+    "windows": "user application data directory via OS API; never installation folder",
+    "linux": "XDG_DATA_HOME or HOME/.local/share fallback",
+    "android": "application-private storage, independent of desktop",
+    "secrets": "OS secure storage where available; never store service_role in distributed binaries"
+  },
+  "limitations": [
+    "Android scanning frequency is controlled by OS permissions and throttling",
+    "ONNX compatibility for the selected model must be proven, not presumed",
+    "Normal data alone cannot yield attack precision, recall, F1 or AUC",
+    "Phase 07 Android native code is static-only; APK build/permissions/hardware/parity unverified"
+  ],
+  "security_phase_01": {
+    "local_api": "Loopback-only, per-execution 48-byte random secret generated in Electron main process",
+    "renderer": "Sandboxed + context isolation, allowlisted validated IPC, no API token or generic fetch bridge",
+    "database": "SQLite foreign keys, indexes, Alembic migration and pre-migration snapshot",
+    "authentication_scope": "Runtime token authenticates the LOCAL PROCESS ONLY, not USER or MASTER_ADMIN accounts"
+  },
+  "scanner_phase_02": {
+    "windows": "ctypes wlanapi.dll; async WlanScan notifications, BSS IE parsing, interface/radio checks; real Windows verification pending",
+    "linux": "NetworkManager nmcli argument-only subprocess; scan and cached fallback; signal percentage never converted to dBm",
+    "persistence": "serialized scan operations; atomic scan/observation commit, recovery of interrupted operations, persisted periodic preferences",
+    "freshness": "is_cached true only when explicit cache fallback, otherwise null when per-AP freshness cannot be confirmed",
+    "validation": "static-only until phase 15: native hardware, permissions and schedule timing unverified"
+  },
+  "inference_phase_05": {
+    "local_only": "No remote model loading; immutable local analysis results and frozen reference snapshots",
+    "model_activation": "Explicit offline pin with independent desktop compatibility evidence and SHA-256; no joblib from untrusted files",
+    "score_rule": "Negative model.decision_function; SUSPEITA only when score > fixed threshold",
+    "reference_approval": "Manual CLI with approval/revocation audit events; not central identity verified until phase 08-09",
+    "blockers": "No reviewed normal dataset, trained release, desktop validation or ML inference scores exist",
+    "android": "Phase 07 ONNX runtime scaffold only; validated parity and model artifacts absent"
+  },
+  "android_phase_07": {
+    "runtime": "React + Capacitor 7 Android Kotlin native plugin; no connection to Electron/Python",
+    "collection": "WifiManager scan broadcast, runtime permissions, cache age, foreground-only periodic requests",
+    "database": "SQLiteOpenHelper private DB v1; transactional reads/writes; backup disabled",
+    "ml": "ONNX Runtime Java for opt-in frozen release; impossible to score without explicit actual parity evidence and vetted assets",
+    "release_material": "scripts/mobile_parity_gate.py; generated asset folder intentionally absent until scientific validation",
+    "build": "Gradle 8.9 + AGP 8.7.2 + Kotlin 1.9.25 + Android SDK 35; pending execution"
+  },
+  "admin_phase_09": {
+    "server": "Supabase Edge Function validates JWT and AAL2; central DB role checked live",
+    "database": "RLS denies direct access; service-role only functions and append-only audit",
+    "master_bootstrap": "Manual SQL in protected admin session, first master requires confirmed identity + TOTP",
+    "client": "Electron main (IPC allowlist) and Android Auth client, no admin secret in binaries",
+    "validation": "blocked on Supabase deployment and actual end-to-end auth checks"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object", "additionalProperties":false,
+  "required":["catalog_version","reviewed_at_utc","review_type","sources"],
+  "properties": {
+    "catalog_version":{"type":"string"},"reviewed_at_utc":{"type":"string","format":"date-time"},"review_type":{"type":"string"},
+    "sources":{"type":"array","minItems":1,"items":{"type":"object","required":["dataset_id","title","institution","country","official_url","license","redistribution_allowed","collection_context","data_fields","normality_evidence","assessment","training_status","source_evidence_urls","checksum_sha256"],"properties":{"dataset_id":{"type":"string"},"title":{"type":"string"},"institution":{"type":"string"},"country":{"type":"string"},"official_url":{"type":"string"},"license":{"type":"string"},"redistribution_allowed":{"type":"boolean"},"checksum_sha256":{"type":"null"},"collection_context":{"type":"string"},"data_fields":{"type":"array"},"normality_evidence":{"type":"string"},"assessment":{"type":"string"},"training_status":{"const":"BLOCKED"},"source_evidence_urls":{"type":"array","minItems":1}},"additionalProperties":true}}
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "phase": "11",
+  "alerts": {
+    "default_enabled": true,
+    "delivery_channel": "IN_APP",
+    "default_suppression_seconds": 1800,
+    "min_suppression_seconds": 60,
+    "max_suppression_seconds": 86400,
+    "requires": [
+      "LIVE_SCAN",
+      "ELIGIBLE",
+      "SUSPEITA",
+      "APPROVED_REFERENCE",
+      "PINNED_VERIFIED_MODEL",
+      "ANOMALY_SCORE_GREATER_THAN_THRESHOLD",
+      "NOT_CACHED"
+    ],
+    "deduplication": "HMAC_SHA256_OF_REFERENCE_MODEL_BSSID_WITH_LOCAL_RANDOM_KEY",
+    "offline_scope": "Local session authorization must remain valid; no remote administrator permission inferred"
+  },
+  "metrics": {
+    "units": "milliseconds",
+    "scan_duration": "native_collector_duration",
+    "normalization_duration": "observation_normalization",
+    "feature_duration": "per_observation_feature_extraction",
+    "inference_duration": "per_observation_frozen_model_score",
+    "persistence_duration": "observations_database_transaction",
+    "analysis_duration": "post_scan_analysis_callback",
+    "end_to_end_duration": "scan_worker_elapsed_including_post_processing",
+    "process_cpu_delta": "process_CPU_time_for_scan_worker_interval_not_thread_exclusive",
+    "memory_desktop": "local_API_process_RSS_when_available",
+    "memory_android": "application_PSS_when_available",
+    "mobile_inference": "NOT_VALIDATED_NO_APPROVED_ONNX_RELEASE",
+    "null_values": "not_collected_or_not_applicable_do_not_substitute_zero"
+  },
+  "reports": {
+    "sources": ["SCANS", "NETWORKS", "ANALYSES", "SCIENTIFIC"],
+    "formats": ["CSV", "PDF"],
+    "max_csv_rows": 5000,
+    "max_pdf_rows": 500,
+    "default_ssid_masked": true,
+    "default_bssid_masked": true,
+    "unmask_requires_explicit_confirmation": true,
+    "scientific_requires_active_approved_release": true,
+    "no_real_attack_recall_precision_F1_or_AUC_without_labeled_attacks": true,
+    "csv_formula_injection_prevention": true,
+    "scope": "Local SQLite and approved model manifests only; no invented experiments"
+  }
+}

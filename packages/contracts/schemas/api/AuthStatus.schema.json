@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:etd:auth-status:1",
+  "title": "AuthStatus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "account",
+    "verified_at_utc",
+    "offline_trust_until_utc",
+    "reason_code",
+    "role"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "CONFIGURATION_REQUIRED",
+        "SIGNED_OUT",
+        "EMAIL_VERIFICATION_PENDING",
+        "AUTHENTICATED",
+        "OFFLINE_LIMITED",
+        "SESSION_EXPIRED",
+        "RECOVERY_PASSWORD"
+      ]
+    },
+    "account": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "email",
+            "display_name"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "display_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "verified_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "offline_trust_until_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role": {
+      "const": "USER"
+    }
+  }
+}

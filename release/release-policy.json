@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "platforms": {
+    "windows": {
+      "format": "NSIS x64",
+      "os": "Windows 10/11 x64",
+      "signature": "Authenticode certificate, operator managed"
+    },
+    "linux": {
+      "format": [
+        "AppImage x64",
+        "deb x64"
+      ],
+      "os": "Linux x64, NetworkManager/nmcli",
+      "signature": "Operator-managed package signing/repository"
+    },
+    "android": {
+      "format": "APK arm64 and device-supported architectures",
+      "os": "Android API 26+",
+      "signature": "Android signing keystore, operator managed"
+    }
+  },
+  "model_updates": {
+    "automatic_retraining": false,
+    "automatic_destructive_migrations": false,
+    "desktop": "locally pinned approved scientific releases only; SHA256 checked before loading",
+    "android": "immutable vetted ONNX/parity assets at build time; version change requires separate signed APK"
+  },
+  "config_updates": {
+    "desktop": "userData/public-config.v1.json - only public Supabase project URL and publishable key",
+    "android": "VITE_ETD_SUPABASE_* values provided by operator at compile time"
+  },
+  "release_evidence": "SHA256 manifest must be generated from real packaged binaries; no fabricated installers or APKs"
+}

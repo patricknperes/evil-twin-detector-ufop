@@ -1,0 +1,26 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "refresh_seconds": {
+      "default": 10,
+      "maximum": 120,
+      "minimum": 5,
+      "title": "Refresh Seconds",
+      "type": "integer"
+    },
+    "mask_bssid": {
+      "default": true,
+      "title": "Mask Bssid",
+      "type": "boolean"
+    },
+    "manual_retention_days": {
+      "default": 90,
+      "maximum": 3650,
+      "minimum": 1,
+      "title": "Manual Retention Days",
+      "type": "integer"
+    }
+  },
+  "title": "DesktopPreferences",
+  "type": "object"
+}

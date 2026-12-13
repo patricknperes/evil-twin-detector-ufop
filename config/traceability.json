@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "generated_for": "phase14_source_consolidation",
+  "meaning": "Files evidence code presence, not validated functionality",
+  "improvements": [
+    {
+      "id": "M01",
+      "title": "Treinamento sobre dados reais normais e públicos",
+      "phases": "03-04",
+      "status": "BLOQUEADO",
+      "code_evidence": [
+        "research/datasets/catalog/sources.json",
+        "research/datasets/pipeline/quality.py",
+        "research/training/gates.py"
+      ],
+      "limitation": "Dados originais, licenças e evidência independente de normalidade não aprovados; sem modelo treinado.",
+      "phase15_evidence_needed": "Aquisição consentida, auditoria e aprovação de base real antes de treinar."
+    },
+    {
+      "id": "M02",
+      "title": "Windows, Linux e Android",
+      "phases": "02,07,13",
+      "status": "INCOMPLETO",
+      "code_evidence": [
+        "services/local-api/app/etd_local_api/collectors/windows.py",
+        "services/local-api/app/etd_local_api/collectors/linux.py",
+        "apps/android/android/app/src/main/java/br/ufop/eviltd/WifiCollector.kt",
+        "scripts/build_release.py"
+      ],
+      "limitation": "Nenhum scanner executado em hardware, compilação Android/desktop ou instalador validado.",
+      "phase15_evidence_needed": "Compilar nas plataformas e testar coleta com adaptadores reais e Android físico."
+    },
+    {
+      "id": "M03",
+      "title": "Login e Master Admin",
+      "phases": "08-09",
+      "status": "IMPLEMENTADO_NAO_VALIDADO",
+      "code_evidence": [
+        "apps/desktop/electron/auth.ts",
+        "apps/android/web/src/auth.ts",
+        "infra/supabase/functions/etd-admin/index.ts",
+        "infra/supabase/migrations/20261122090000_etd_admin.sql"
+      ],
+      "limitation": "Supabase, Google OAuth, MFA, RLS e provisionamento ainda não implantados/validados.",
+      "phase15_evidence_needed": "Deploy de staging e testes de cadastro, OAuth, recuperação, papéis e negativas."
+    },
+    {
+      "id": "M04",
+      "title": "Importação administrativa CSV/JSON",
+      "phases": "10",
+      "status": "INCOMPLETO",
+      "code_evidence": [
+        "services/local-api/app/etd_local_api/imports.py",
+        "apps/desktop/renderer/src/ui/HistoricalImportsPage.tsx",
+        "services/local-api/migrations/versions/0004_historical_imports.py"
+      ],
+      "limitation": "Importação disponível apenas no desktop; jobs e análise não foram exercitados com modelo real.",
+      "phase15_evidence_needed": "Importar arquivos válidos e hostis sob conta Master e modelo aprovado; verificar relatórios."
+    },
+    {
+      "id": "M05",
+      "title": "Interface de baixa fidelidade",
+      "phases": "06-07",
+      "status": "IMPLEMENTADO_NAO_VALIDADO",
+      "code_evidence": [
+        "apps/desktop/renderer/src/App.tsx",
+        "apps/android/web/src/App.tsx"
+      ],
+      "limitation": "Nenhuma execução visual ou E2E em resolução/dispositivo real.",
+      "phase15_evidence_needed": "Testar navegação, acessibilidade e estados vazios/erro."
+    },
+    {
+      "id": "M06",
+      "title": "Validação científica rigorosa",
+      "phases": "03-04,15",
+      "status": "BLOQUEADO",
+      "code_evidence": [
+        "research/datasets/pipeline/splits.py",
+        "research/evaluation/sealed_test.py",
+        "research/evaluation/metrics.py"
+      ],
+      "limitation": "Sem conjunto normal real aprovado; teste independente não foi aberto.",
+      "phase15_evidence_needed": "Reproduzir splits, calibração e avaliação sem vazamento; medir somente métricas legítimas."
+    },
+    {
+      "id": "M07",
+      "title": "Nova engenharia de características",
+      "phases": "04-05",
+      "status": "IMPLEMENTADO_NAO_VALIDADO",
+      "code_evidence": [
+        "research/features/extraction.py",
+        "research/features/feature_schema.json",
+        "research/evaluation/diagnostics.py"
+      ],
+      "limitation": "Variância, cobertura, disponibilidade e estabilidade ainda não verificadas com dataset real.",
+      "phase15_evidence_needed": "Executar análises estatísticas e ablações em registros reais elegíveis."
+    },
+    {
+      "id": "M08",
+      "title": "Monografia do TCC II",
+      "phases": "separada,14-15",
+      "status": "INCOMPLETO",
+      "code_evidence": [
+        "config/requirements.json"
+      ],
+      "limitation": "A monografia não foi criada como artefato separado; resultados e evidências necessários ainda não existem.",
+      "phase15_evidence_needed": "Produzir e revisar monografia fora do ZIP com resultados observados e normas UFOP verificadas."
+    },
+    {
+      "id": "M09",
+      "title": "Versionamento científico",
+      "phases": "03-05",
+      "status": "IMPLEMENTADO_NAO_VALIDADO",
+      "code_evidence": [
+        "research/training/experiments.py",
+        "research/training/approval.schema.json",
+        "scripts/model_release_cli.py"
+      ],
+      "limitation": "Não há manifests preenchidos por um experimento aprovado ou artefato congelado real.",
+      "phase15_evidence_needed": "Gerar evidências imutáveis, hashes de origem e versão sob revisão independente."
+    },
+    {
+      "id": "M10",
+      "title": "Explicação de anomalias",
+      "phases": "05,11",
+      "status": "INCOMPLETO",
+      "code_evidence": [
+        "services/local-api/app/etd_local_api/inference.py",
+        "services/local-api/app/etd_local_api/observability.py"
+      ],
+      "limitation": "Sem inferência científica válida; explicações operacionais ainda não examinadas no mundo real.",
+      "phase15_evidence_needed": "Comparar evidências exibidas, score e limiar com observações reproduzíveis."
+    },
+    {
+      "id": "M11",
+      "title": "Testes e integração contínua",
+      "phases": "01-15",
+      "status": "INCOMPLETO",
+      "code_evidence": [
+        "tests/unit/test_phase12_security.py",
+        ".github/workflows/static-checks.yml",
+        ".github/workflows/validation-phase15.yml"
+      ],
+      "limitation": "Suítes não executadas e CI não rodou; lockfile incompleto.",
+      "phase15_evidence_needed": "Executar todas as suítes, builds e testes em hardware após o ZIP final."
+    },
+    {
+      "id": "M12",
+      "title": "Segurança e privacidade",
+      "phases": "08-12",
+      "status": "INCOMPLETO",
+      "code_evidence": [
+        "services/local-api/app/etd_local_api/request_security.py",
+        "apps/desktop/electron/main.ts",
+        "apps/android/android/app/src/main/java/br/ufop/eviltd/SecureSessionStore.kt"
+      ],
+      "limitation": "Auditoria dinâmica pendente; SQLite desktop não possui cifragem própria em repouso.",
+      "phase15_evidence_needed": "Testar autorização, isolamento, token, MFA, importação e retenção em ambientes reais."
+    },
+    {
+      "id": "M13",
+      "title": "Offline e tolerância a falhas",
+      "phases": "05,08,12",
+      "status": "INCOMPLETO",
+      "code_evidence": [
+        "apps/desktop/electron/auth.ts",
+        "apps/android/web/src/auth.ts",
+        "services/local-api/app/etd_local_api/db.py"
+      ],
+      "limitation": "Fluxos offline/Keystore/ciclo de vida não testados com perda real de conexão.",
+      "phase15_evidence_needed": "Testar janelas de confiança e negar administração offline, reconexão e falhas de banco."
+    },
+    {
+      "id": "M14",
+      "title": "Métricas de desempenho",
+      "phases": "11",
+      "status": "IMPLEMENTADO_NAO_VALIDADO",
+      "code_evidence": [
+        "services/local-api/app/etd_local_api/observability.py",
+        "services/local-api/migrations/versions/0005_observability.py"
+      ],
+      "limitation": "Nenhuma medição operacional em dispositivo real foi produzida.",
+      "phase15_evidence_needed": "Medir scan, preparação, ML, persistência e total separadamente em hardware."
+    },
+    {
+      "id": "M15",
+      "title": "Exportação de relatórios",
+      "phases": "10-11",
+      "status": "IMPLEMENTADO_NAO_VALIDADO",
+      "code_evidence": [
+        "services/local-api/app/etd_local_api/reports.py",
+        "apps/desktop/renderer/src/ui/ObservabilityPage.tsx"
+      ],
+      "limitation": "CSV/PDF não foram gerados e inspecionados a partir de dados reais.",
+      "phase15_evidence_needed": "Gerar e revisar relatórios com mascaramento e mitigação de CSV injection."
+    }
+  ]
+}

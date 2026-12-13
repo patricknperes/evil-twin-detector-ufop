@@ -1,0 +1,137 @@
+{
+  "$defs": {
+    "Platform": {
+      "enum": [
+        "WINDOWS",
+        "LINUX",
+        "ANDROID"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "ScanSession": {
+      "additionalProperties": false,
+      "properties": {
+        "scan_id": {
+          "format": "uuid",
+          "title": "Scan Id",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/Platform"
+        },
+        "interface_id": {
+          "minLength": 1,
+          "title": "Interface Id",
+          "type": "string"
+        },
+        "requested_at_utc": {
+          "format": "date-time",
+          "title": "Requested At Utc",
+          "type": "string"
+        },
+        "finished_at_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At Utc"
+        },
+        "status": {
+          "$ref": "#/$defs/ScanStatus"
+        },
+        "source": {
+          "enum": [
+            "MANUAL",
+            "PERIODIC"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Code"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Ms"
+        }
+      },
+      "required": [
+        "scan_id",
+        "platform",
+        "interface_id",
+        "requested_at_utc",
+        "finished_at_utc",
+        "status",
+        "source",
+        "error_code",
+        "duration_ms"
+      ],
+      "title": "ScanSession",
+      "type": "object"
+    },
+    "ScanStatus": {
+      "enum": [
+        "PENDING",
+        "RUNNING",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "title": "ScanStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ScanSession"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "total": {
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    },
+    "limit": {
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offset": {
+      "title": "Offset",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "items",
+    "total",
+    "limit",
+    "offset"
+  ],
+  "title": "ScanPage",
+  "type": "object"
+}

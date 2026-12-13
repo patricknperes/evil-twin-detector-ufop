@@ -1,0 +1,198 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "import_id": {
+      "format": "uuid",
+      "title": "Import Id",
+      "type": "string"
+    },
+    "source_line": {
+      "minimum": 1,
+      "title": "Source Line",
+      "type": "integer"
+    },
+    "captured_at_utc": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Captured At Utc"
+    },
+    "ssid": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ssid"
+    },
+    "bssid": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Bssid"
+    },
+    "status": {
+      "enum": [
+        "INVALID",
+        "SEM_ANOMALIA",
+        "SUSPEITA",
+        "CONTEXTO_INSUFICIENTE",
+        "ERRO"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reason Code"
+    },
+    "eligibility": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Eligibility"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Score"
+    },
+    "threshold": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Threshold"
+    },
+    "reference_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reference Id"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model Version"
+    },
+    "artifact_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Artifact Sha256"
+    },
+    "evidence_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Codes",
+      "type": "array"
+    },
+    "processing_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Processing Ms"
+    },
+    "feature_duration_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Feature Duration Ms"
+    },
+    "inference_duration_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Inference Duration Ms"
+    }
+  },
+  "required": [
+    "import_id",
+    "source_line",
+    "captured_at_utc",
+    "ssid",
+    "bssid",
+    "status",
+    "reason_code",
+    "eligibility",
+    "score",
+    "threshold",
+    "reference_id",
+    "model_version",
+    "artifact_sha256",
+    "evidence_codes",
+    "processing_ms",
+    "feature_duration_ms",
+    "inference_duration_ms"
+  ],
+  "title": "HistoricalImportResultView",
+  "type": "object"
+}

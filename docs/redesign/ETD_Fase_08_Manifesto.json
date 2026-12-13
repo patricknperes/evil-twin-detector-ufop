@@ -1,0 +1,79 @@
+{
+  "base": "Fase 07 / v23.17",
+  "phase": "08",
+  "status": "ALERTAS_IMPLEMENTADOS_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/renderer/src/App.tsx",
+      "action": "modified",
+      "before_sha256": "3cacbd367a1fa93ef610973448ea5eaf68622337402e96ee2538b6a26535a65b",
+      "after_sha256": "175d95f2b0ed350d42ab18a03d57ddf8140b5df7c76df1b7b6d3ef9c5fea0f26"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-alerts.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "1604594773b2a15d5066a588622b628f300f203bf9f5996f45260fd40b2cedde"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-auth.test.tsx",
+      "action": "modified",
+      "before_sha256": "8aa924cf00f43b2e80ffc5a0d67c9a06151b1e661f39e04b42ccf0f019afc089",
+      "after_sha256": "111a4c30c64b18bab24521bf05748a4341728fe60236ff7637313816a7010b36"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-shell.test.tsx",
+      "action": "modified",
+      "before_sha256": "4defeb5883c45452bd06e2de9a28b475065d1813c8a665a64d830e9f8980f7d3",
+      "after_sha256": "28184325c4b2ad7e6e36eb64493e8fa39c56c9cd20399bce60406bc8bd45eaf0"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "abf9944940c2a29bbcc43f1c3e819e4a2255ba0f6cdb8212de3a9f1bd4bca05c",
+      "after_sha256": "914c9326f4962232ac5f1a923729d1f64b3027948a1e87e9566e1b8b90231531"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/observability/ObservabilityPage.tsx",
+      "action": "modified",
+      "before_sha256": "b6347ea2bcc2f0229afbec8ecbf979bc01e5ec2362e18142af1343caf3e4c95d",
+      "after_sha256": "d91d36bb24d1d91a270cffd6c0df9dcf9205e7aebfbaac27379c5200e1525957"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/observability/alerts/AlertCoordinator.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "f59add1ff0dcc6379084af88c8d3f130e10df89c4d8f3794e1ae14297db8ff01"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/observability/alerts/AlertList.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "4d41744ce49e1da3dd4c4e0b5e6cafbff53956123e56a3c6c69d83e6f1f454b9"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/observability/alerts/AlertNotificationCenter.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "f3724b5f1236031edf71c97b02d7332e341bf5de6f4aa98ee25fb659f53b1638"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/observability/alerts/alerts.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "7be68d63bcc1b6de7989c7f4e0cca828ebe5b43a18bb5ea327a12ebd52025209"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Topbar/Topbar.tsx",
+      "action": "modified",
+      "before_sha256": "8ac6387c6bc0f23e6493aad6ab2d809e9f8b4cf32662ce4449bffc50d993a2b8",
+      "after_sha256": "5ea2fb945410e0294ed326361d626142b5956b585e1f9bc79e62b6be95df6e9c"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/DefaultTemplate/DefaultTemplate.tsx",
+      "action": "modified",
+      "before_sha256": "d605d778a4ad626aee193de614943b398baf6175dfd15f0c24329cd547b25f3c",
+      "after_sha256": "f0aa0b0eaac8f17b7b01923cff6cd4f423a373775d0cd862b79313f2ddaf681b"
+    }
+  ]
+}

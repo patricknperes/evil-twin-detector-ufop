@@ -1,0 +1,50 @@
+/* ETD Pure Monochrome — identity surface, scoped to unauthenticated UI. */
+.etd-auth-shell,.etd-auth-splash{min-height:100vh;min-height:100dvh;background:var(--etd-background);color:var(--etd-text);font-family:var(--etd-font-sans);min-width:0}
+.etd-auth-shell{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.etd-auth-brand{display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 38% 51%,#242424 0,transparent 67%),linear-gradient(150deg,#171717,#080808);color:var(--etd-white);padding:clamp(24px,4vw,64px);min-width:0}
+.etd-auth-brand::before,.etd-auth-brand::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.etd-auth-brand::before{inset:0;background-image:radial-gradient(circle at 100% 0%,transparent 0 53px,#ffffff10 54px 67px,transparent 68px 105px,#ffffff0d 106px 120px,transparent 121px 158px,#ffffff0a 159px 173px,transparent 174px 211px,#ffffff07 212px 226px,transparent 227px),radial-gradient(circle at 0% 100%,transparent 0 43px,#ffffff10 44px 56px,transparent 57px 93px,#ffffff0d 94px 107px,transparent 108px 144px,#ffffff09 145px 158px,transparent 159px 195px,#ffffff06 196px 209px,transparent 210px);background-repeat:no-repeat}
+.etd-auth-brand::after{width:160%;height:55%;left:-22%;bottom:-37%;border-radius:50%;transform:rotate(-18deg);background:linear-gradient(160deg,#ffffff08,#ffffff00 65%);border-top:1px solid #ffffff0d;z-index:-2}
+.etd-auth-brand-inner{position:relative;display:grid;gap:var(--etd-spacing-md,16px);width:100%;max-width:360px;animation:etd-auth-enter 240ms ease-out both}
+.etd-auth-logo{width:180px;max-width:100%;margin-bottom:12px}
+.etd-auth-brand h1{font-size:var(--etd-type-h1-size,2rem);font-weight:600;line-height:1.25;margin:0;color:inherit;overflow-wrap:anywhere}
+.etd-auth-tagline{font-size:var(--etd-type-h3-size,1.25rem);font-weight:500;line-height:1.4;margin:0}
+.etd-auth-brand-description{font-size:var(--etd-type-body-size,1rem);line-height:1.5;margin:0;color:var(--etd-neutral-300);max-width:32ch}.etd-auth-brand-description::before{content:"";display:block;width:40px;height:2px;background:#ffffff66;margin-bottom:var(--etd-spacing-md,16px)}
+.etd-auth-workspace{display:flex;flex-direction:column;gap:24px;padding:clamp(16px,3vw,40px);min-width:0}
+.etd-auth-toolbar{display:flex;justify-content:flex-end;flex-shrink:0}
+.etd-auth-toolbar .etd-field{width:132px;max-width:100%}
+.etd-auth-content{display:grid;gap:12px;width:100%;max-width:440px;min-width:0;margin:auto}
+.etd-auth-card{display:grid;gap:var(--etd-spacing-lg,24px);padding:clamp(16px,3vw,32px);animation:etd-auth-enter 200ms ease-out both;background:var(--etd-surface);border:1px solid var(--etd-border);border-radius:12px;min-width:0}
+.etd-auth-heading{display:grid;gap:var(--etd-spacing-xs,8px)}
+.etd-auth-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--etd-spacing-xs,8px);min-width:0}
+.etd-auth-heading-row h2{flex:1;min-width:0}
+.etd-auth-heading-row button.etd-auth-close{width:32px;min-width:32px;height:32px;min-height:32px;padding:0;background:transparent;color:var(--etd-text-secondary);border:0;border-radius:4px;flex:none}
+.etd-auth-heading-row button.etd-auth-close:hover:not(:disabled){background:transparent;color:var(--etd-text)}
+.etd-auth-heading-row button.etd-auth-close:focus-visible{outline:2px solid var(--etd-focus);outline-offset:-2px}
+.etd-auth-card input.etd-control,.etd-auth-card .etd-inputwrap{border-radius:4px}
+@keyframes etd-auth-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.etd-auth-brand-inner,.etd-auth-card{animation:none}}
+
+.etd-auth-heading h2{font-size:var(--etd-type-h2-size,1.5rem);line-height:1.333;font-weight:600;margin:0;overflow-wrap:anywhere}
+.etd-auth-heading p{font-size:var(--etd-type-body-size,.875rem);line-height:1.5;color:var(--etd-text-secondary);margin:0}
+.etd-auth-form,.etd-auth-links{display:grid;gap:12px;min-width:0}
+.etd-auth-form{gap:16px}
+.etd-auth-form>.etd-btn,.etd-auth-links>.etd-btn{width:100%}
+.etd-auth-divider{display:flex;align-items:center;gap:12px;color:var(--etd-text-secondary);font-size:.875rem}
+.etd-auth-divider::before,.etd-auth-divider::after{content:"";height:1px;background:var(--etd-border);flex:1}
+.etd-auth-link-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+.etd-auth-link-row>.etd-btn{flex:1 1 auto;padding-inline:8px}
+.etd-auth-note{margin:0;text-align:center}
+.etd-auth-splash{display:grid;place-items:center;padding:24px;text-align:center}
+.etd-auth-splash-inner{display:grid;justify-items:center;gap:20px;width:min(100%,400px)}
+.etd-auth-splash-logo{width:180px;max-width:100%}
+.etd-auth-splash-tagline{margin:0;color:var(--etd-text-secondary);font-size:1rem}
+.etd-auth-splash-status{display:grid;justify-items:center;gap:12px;color:var(--etd-text-secondary);font-size:.875rem}
+.etd-auth-splash-inner>.etd-alert{text-align:left;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:800px){.etd-auth-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.etd-auth-brand{padding:16px 24px;justify-content:flex-start}.etd-auth-brand::after{display:none}.etd-auth-brand::before{opacity:.55}.etd-auth-brand-inner{max-width:none;display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}.etd-auth-logo{width:104px;margin:0;flex-shrink:0}.etd-auth-brand h1,.etd-auth-brand-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.etd-auth-tagline{font-size:.875rem}.etd-auth-workspace{gap:12px;padding:16px}.etd-auth-content{margin:0 auto auto}.etd-auth-card{gap:16px}}
+@media(max-height:560px) and (min-width:801px){.etd-auth-brand{align-items:flex-start}.etd-auth-workspace{gap:12px;padding:16px}.etd-auth-content{margin:0 auto auto}.etd-auth-card{gap:16px}}
+@media(forced-colors:active){.etd-auth-brand{border:1px solid CanvasText;forced-color-adjust:none;background:#171717}.etd-auth-brand::before,.etd-auth-brand::after{display:none}}
+
+/* Auth has no application header: keep notifications clear of the theme control. */
+.etd-auth-shell>.etd-toast-area{top:80px}
+@media(max-width:800px){.etd-auth-shell>.etd-toast-area{top:12px}}

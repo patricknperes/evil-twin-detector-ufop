@@ -1,0 +1,49 @@
+{
+  "base": "Fase 09 / v23.17",
+  "phase": "10",
+  "status": "EXPORTACOES_IMPORTACOES_IMPLEMENTADAS_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-imports.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "96888d2b7d66a0e08c8657f5801ca908bd5958951f80174007bc16f626344407"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "315a48a3d24db6dbc1302b3f21759d092d8f422414490d6b1cd843d0e8793043",
+      "after_sha256": "966df2676edc89f0393f5d506f0442ee35994f7f5b02453739820ba0891f2196"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/historicalImports/HistoricalImportsPage.tsx",
+      "action": "modified",
+      "before_sha256": "1b693a236de173ea358f679bdb73377048ecf3e319c95dfce6e965c0cf269176",
+      "after_sha256": "d7a16ee67684df5924e751f77292bd412a085fbe86c736b6e636e79874ae092d"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/historicalImports/historical-imports.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "f7fe36981dd8fd521514f3191cbadd9c0e0a91dbdbd3be157c41f7ff48fe712f"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/historicalImports/importColumns.tsx",
+      "action": "modified",
+      "before_sha256": "0e97d90db14943deb69bcabe482392d9a352ca8499fec3431405529af6472d16",
+      "after_sha256": "84b16d5b48b6bff4822ba5452a4ea5c65f420d9da69c6d9b6587181fb08ab507"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/ScientificCollectionPage.tsx",
+      "action": "modified",
+      "before_sha256": "d770e7ad0b9315e51753271872f4e90b5db3213161d49fdd00aa754e29836b1f",
+      "after_sha256": "f7883c28647227d6a0a777d78b9a533abefff570a1751d3a1a0cfccffcc1141d"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/SessionExport.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "0d5fa1ffee6ea03458ed822c67d636ea7164d091dd97fc8a5b4e1df63fc91ed7"
+    }
+  ]
+}

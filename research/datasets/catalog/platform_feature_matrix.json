@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "note": "Capability is conditional on platform driver, permissions, collection method and exact source schema; missing is never zero.",
+  "columns": ["ssid", "real_bssid", "rssi_dbm", "channel", "frequency_mhz", "security", "timestamp", "session_environment"],
+  "sources": {
+    "br_uff_scifi_2018": [false, false, false, false, false, false, "daily_period", true],
+    "br_telecom_zenodo_10482897": [false, false, false, false, false, false, "limited", "customer_id_only"],
+    "pt_uminho_zenodo_6646008": [false, false, true, true, "derivable_with_band_conditions", false, true, true]
+  },
+  "collectors": {
+    "WINDOWS_NATIVE_WIFI": ["when_broadcast", "when_driver_exposes", "driver_dependent", "freq_if_available", "driver_dependent", "driver_dependent", true, "local_reference_required"],
+    "LINUX_NETWORK_MANAGER": ["when_broadcast", "when_nm_exposes", "signal_percent_not_dbm", "when_nm_exposes", "when_nm_exposes", "when_nm_exposes", true, "local_reference_required"],
+    "ANDROID_WIFI_MANAGER_PLANNED": ["when_permission_allows", "when_permission_allows", "when_permission_allows", "when_permission_allows", "when_permission_allows", "api_os_dependent", "api_os_dependent", "local_reference_required"]
+  }
+}

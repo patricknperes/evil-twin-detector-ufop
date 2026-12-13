@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "service_version": {
+      "title": "Service Version",
+      "type": "string"
+    },
+    "api_version": {
+      "title": "Api Version",
+      "type": "integer"
+    },
+    "database": {
+      "title": "Database",
+      "type": "string"
+    },
+    "schema_revision": {
+      "title": "Schema Revision",
+      "type": "string"
+    },
+    "scans_total": {
+      "title": "Scans Total",
+      "type": "integer"
+    },
+    "observations_total": {
+      "title": "Observations Total",
+      "type": "integer"
+    },
+    "scanner_available": {
+      "title": "Scanner Available",
+      "type": "boolean"
+    },
+    "model_available": {
+      "title": "Model Available",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "service_version",
+    "api_version",
+    "database",
+    "schema_revision",
+    "scans_total",
+    "observations_total",
+    "scanner_available",
+    "model_available"
+  ],
+  "title": "RuntimeStatus",
+  "type": "object"
+}

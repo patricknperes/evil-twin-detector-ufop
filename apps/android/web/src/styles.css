@@ -1,0 +1,17 @@
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#20242a;font:15px/1.5 system-ui,Arial,sans-serif}main{max-width:900px;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);margin:auto}header{border-bottom:1px solid #ccc;padding:12px 0}h1{font-size:1.45rem;margin:0}header small{color:#555}h2{font-size:1.25rem}h3{font-size:1.05rem}.tabs{display:flex;gap:6px;padding:10px 0;overflow-x:auto;scrollbar-width:thin}button{background:#f5f5f5;border:1px solid #888;color:#151515;padding:9px 12px;border-radius:3px;cursor:pointer;min-height:42px}button:disabled{opacity:.55;cursor:not-allowed}button[aria-current=page]{background:#e6ebee;border-color:#344b5f;font-weight:700}button:focus-visible,input:focus-visible{outline:3px solid #0066bb;outline-offset:2px}label{display:block;margin:12px 0}input[type=text],input[type=number],input:not([type]){display:block;width:100%;padding:9px;margin-top:5px;border:1px solid #777;border-radius:3px}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}section{min-height:350px}dl{display:grid;grid-template-columns:minmax(108px,36%) 1fr;border-top:1px solid #ddd}dt,dd{padding:7px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}dt{font-weight:650}dd{margin:0}details,.list-item{padding:10px;border:1px solid #ccc;margin:8px 0;border-radius:3px}summary{cursor:pointer}summary small{float:right;color:#555}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metrics div{border:1px solid #bbb;padding:10px}.metrics strong{display:block;font-size:1.35rem}.pagination{display:flex;gap:12px;align-items:center;justify-content:center;padding:16px 0}.error{color:#7d0e0e;border-left:3px solid #ae2828;padding:9px;background:#fff7f7}.status{border-left:3px solid #465f6e;padding:9px;background:#f5f5f5}.danger{border-color:#a44}footer{border-top:1px solid #ccc;margin-top:24px;padding:14px 0}@media(min-width:700px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.auth-shell{max-width:500px;margin:30px auto;}
+.auth-panel{display:grid;gap:10px;border:1px solid #a4a4a4;padding:16px;}
+.auth-panel form,.auth-panel label{display:grid;gap:8px;}
+.auth-panel input{padding:9px;box-sizing:border-box;max-width:100%;}
+.auth-links{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* Keyboard-accessible administrative UI. */
+.admin-panel nav {display:flex;gap:0.5rem;flex-wrap:wrap;margin:1rem 0;}
+.admin-panel fieldset {margin:1rem 0;padding:1rem;border:1px solid #999;}
+.admin-panel label {display:block;margin:0.75rem 0;}
+.admin-panel label input:not([type=checkbox]) {display:block;max-width:100%;width:27rem;}
+.admin-panel table {width:100%;border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;}
+.admin-panel td,.admin-panel th {padding:0.5rem;border-bottom:1px solid #bbb;text-align:left;vertical-align:top;}
+.admin-panel td small {display:block;overflow-wrap:anywhere;}
+.admin-panel button {margin:0.25rem;}

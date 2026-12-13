@@ -1,0 +1,37 @@
+{
+  "base": "Fase 08 / v23.17",
+  "phase": "09",
+  "status": "COLETA_CIENTIFICA_IMPLEMENTADA_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/renderer/src/__tests__/scientific-collection-v16.test.tsx",
+      "action": "modified",
+      "before_sha256": "6a843c43e9411cac50d6370fae2daaea33d6d8666b3de07afdc3cd08e401cd75",
+      "after_sha256": "75183e97911506431c96ce8f0cbc5d08ab39d64c823d07aeba07b8512e39024e"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "914c9326f4962232ac5f1a923729d1f64b3027948a1e87e9566e1b8b90231531",
+      "after_sha256": "315a48a3d24db6dbc1302b3f21759d092d8f422414490d6b1cd843d0e8793043"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/ScientificCollectionPage.tsx",
+      "action": "modified",
+      "before_sha256": "6239ca744b4fa460420c8172f3a830f570ed764289d769756b7f16259b388887",
+      "after_sha256": "d770e7ad0b9315e51753271872f4e90b5db3213161d49fdd00aa754e29836b1f"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/SessionProgress.tsx",
+      "action": "modified",
+      "before_sha256": "7bb733d8c0e7d3a7bffb2eb9d084760c3afdf601e9b6007ca80c6033a6f589f0",
+      "after_sha256": "dc1b0d81b4bf8c7bd5e7aa966caecae5a730da648ec9dc9d83ba9c9ce9c88ef1"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/scientific-collection.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "d37a4ca1c40ba8b4f9a06a9a949dd7b40b73248f05378a124c49ebbbecf52fbe"
+    }
+  ]
+}

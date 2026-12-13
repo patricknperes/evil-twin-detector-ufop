@@ -1,0 +1,40 @@
+{
+  "phase": "02",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "scope": {
+    "present": [
+      "Windows Native Wi-Fi ctypes collector (async WlanScan notification, BSS metadata, radio and interface inspection)",
+      "Linux NetworkManager collector via read-only nmcli commands without shell",
+      "Canonical normalization with source-specific absence reasons and conservative cache semantics",
+      "Exclusive asynchronous scan coordinator, manual initiation and persisted periodic schedule",
+      "Typed collector errors, explicit cancellation, atomic persistence, interrupted-scan recovery",
+      "Allowlisted Electron IPC, minimal scan controls and observation/history tables",
+      "Prepared fixtures and collector-service unit tests"
+    ],
+    "not_present": [
+      "Machine Learning or attack classification",
+      "Android collector and mobile runtime",
+      "Account authentication and OAuth",
+      "Installers and signed releases"
+    ]
+  },
+  "static_checks": {
+    "python_ast": "VALIDADO",
+    "module_imports": "VALIDADO",
+    "api_route_registration": "VALIDADO",
+    "json_schemas": "VALIDADO",
+    "typescript_syntax": "VALIDADO",
+    "typescript_typecheck": "BLOQUEADO",
+    "npm_dependency_lockfile_resolution": "BLOQUEADO",
+    "integrated_tests": "INCOMPLETO",
+    "hardware_windows": "BLOQUEADO",
+    "hardware_linux": "BLOQUEADO"
+  },
+  "blocking_reasons": {
+    "npm_dependency_lockfile_resolution": "npm registry unavailable in this environment; phase 01 placeholder lockfile still requires regeneration via npm install",
+    "hardware_windows": "No Windows 11 with Wi-Fi hardware and location access in build environment",
+    "hardware_linux": "No Linux NetworkManager/nmcli or compatible Wi-Fi radio in build environment",
+    "integration": "Per user contract, actual service startup, scan and integration/E2E validation occur after final ZIP, phase 15"
+  },
+  "integrated_execution_allowed_phase": "15"
+}

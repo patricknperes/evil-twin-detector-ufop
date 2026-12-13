@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "Platform": {
+      "enum": [
+        "WINDOWS",
+        "LINUX",
+        "ANDROID"
+      ],
+      "title": "Platform",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model_id": {
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "model_version": {
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+    },
+    "algorithm": {
+      "minLength": 1,
+      "title": "Algorithm",
+      "type": "string"
+    },
+    "feature_schema_version": {
+      "minLength": 1,
+      "title": "Feature Schema Version",
+      "type": "string"
+    },
+    "dataset_manifest_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dataset Manifest Ids",
+      "type": "array"
+    },
+    "split_plan_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Split Plan Sha256",
+      "type": "string"
+    },
+    "model_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Model Sha256",
+      "type": "string"
+    },
+    "scaler_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scaler Sha256"
+    },
+    "threshold": {
+      "title": "Threshold",
+      "type": "number"
+    },
+    "greater_score_means_more_anomalous": {
+      "const": true,
+      "title": "Greater Score Means More Anomalous",
+      "type": "boolean"
+    },
+    "created_at_utc": {
+      "format": "date-time",
+      "title": "Created At Utc",
+      "type": "string"
+    },
+    "runtime_compatibility": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Platform"
+      },
+      "title": "Runtime Compatibility",
+      "type": "object"
+    }
+  },
+  "required": [
+    "model_id",
+    "model_version",
+    "algorithm",
+    "feature_schema_version",
+    "dataset_manifest_ids",
+    "split_plan_sha256",
+    "model_sha256",
+    "scaler_sha256",
+    "threshold",
+    "greater_score_means_more_anomalous",
+    "created_at_utc",
+    "runtime_compatibility"
+  ],
+  "title": "ModelManifest",
+  "type": "object"
+}

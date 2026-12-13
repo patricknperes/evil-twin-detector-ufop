@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "HistoricalImportStatus": {
+      "enum": [
+        "PENDING",
+        "VALIDATING",
+        "PROCESSING",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "title": "HistoricalImportStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "import_id": {
+      "format": "uuid",
+      "title": "Import Id",
+      "type": "string"
+    },
+    "submitted_by_user_id": {
+      "format": "uuid",
+      "title": "Submitted By User Id",
+      "type": "string"
+    },
+    "submitted_at_utc": {
+      "format": "date-time",
+      "title": "Submitted At Utc",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/HistoricalImportStatus"
+    },
+    "original_filename": {
+      "title": "Original Filename",
+      "type": "string"
+    },
+    "file_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "File Sha256",
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "CSV",
+        "JSON"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "field_mapping": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Field Mapping",
+      "type": "object"
+    },
+    "model_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model Id"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model Version"
+    },
+    "processed_count": {
+      "minimum": 0,
+      "title": "Processed Count",
+      "type": "integer"
+    },
+    "rejected_count": {
+      "minimum": 0,
+      "title": "Rejected Count",
+      "type": "integer"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Error Code"
+    }
+  },
+  "required": [
+    "import_id",
+    "submitted_by_user_id",
+    "submitted_at_utc",
+    "status",
+    "original_filename",
+    "file_sha256",
+    "format",
+    "field_mapping",
+    "model_id",
+    "model_version",
+    "processed_count",
+    "rejected_count",
+    "error_code"
+  ],
+  "title": "HistoricalImport",
+  "type": "object"
+}

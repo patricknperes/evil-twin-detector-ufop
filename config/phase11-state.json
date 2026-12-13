@@ -1,0 +1,45 @@
+{
+  "phase": "11",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "implemented": [
+    "Local observational explanation catalog with stable evidence codes and neutral wording; never asserts attack confirmation or causal ML attribution",
+    "SQLite Alembic migration 0005 for per-scan performance, per-analysis feature/inference timings and in-app alert events; additional import result timings",
+    "Desktop scan instrumentation for native scan, normalization, persistence, analysis callback, end-to-end elapsed, local API process CPU time and RSS where measurable",
+    "Android native scan instrumentation for normalization, persistence, elapsed processing, app CPU delta and PSS with non-destructive SQLite upgrade; metrics tab",
+    "Strict eligibility and current approved model/reference guards before alerts, HMAC identifier-based deduplication and configurable local suppression window",
+    "In-app alert list with explicit acknowledgment/dismissal; no claim of OS push notifications",
+    "Protected FastAPI read/write endpoints and allowlisted Electron IPC actions for metrics, alerts, evidence and reports",
+    "Low-fidelity desktop metrics, alert-policy, acknowledgment and report export page",
+    "Bounded local CSV/PDF exports for scans, networks and analyses using persisted records, UTC filters and provenance; SSID/BSSID masked by default and CSV formula protection",
+    "Scientific release metadata export requires real verified approved active release; no fabricated dataset metrics, comparisons or real attack recall/precision/F1/AUC",
+    "Prepared static consistency checks, unit tests and integration tests without executing test suites"
+  ],
+  "blocked": [
+    "No scientifically approved normal dataset, fitted models, or pinned validated release: scoring, eligible security alerts, scientific manifest report and real model timings cannot be demonstrated",
+    "Supabase OAuth/MFA and MASTER_ADMIN verification require external service configuration and real deployment",
+    "Android ML parity with desktop not established and no release available; Android metrics do not imply scientific inference",
+    "Android build requires SDK, Gradle and device; background notifications and Android CSV/PDF export not included in this phase",
+    "npm dependency resolution and full Electron/React build/typecheck not verified in this environment",
+    "SQLite migrations, functional execution, hardware scans, imports, PDF render and tests not executed by design until Phase 15"
+  ],
+  "gates": {
+    "evidence_catalog": "IMPLEMENTADO_NAO_VALIDADO",
+    "scan_and_analysis_instrumentation": "IMPLEMENTADO_NAO_VALIDADO",
+    "desktop_alerts": "IMPLEMENTADO_NAO_VALIDADO",
+    "desktop_reports_csv_pdf": "IMPLEMENTADO_NAO_VALIDADO",
+    "android_performance_storage_view": "IMPLEMENTADO_NAO_VALIDADO",
+    "approved_real_model": "BLOQUEADO",
+    "eligible_real_anomaly_alerts": "BLOQUEADO",
+    "scientific_report_with_real_release": "BLOQUEADO",
+    "android_ml_parity": "BLOQUEADO",
+    "android_native_os_notifications": "INCOMPLETO",
+    "android_csv_pdf_export": "INCOMPLETO",
+    "full_integration_tests": "INCOMPLETO"
+  },
+  "tests_executed": false,
+  "integrated_app_executed": false,
+  "real_scans_executed": false,
+  "reports_generated_from_real_data": false,
+  "model_trained": false,
+  "next_phase": "12 - Security hardening, offline behavior, prepared test suites and CI"
+}

@@ -1,0 +1,25 @@
+.etd-real-notification-panel.etd-disclosure-panel{width:min(420px,calc(100vw - 24px));padding:12px 16px;max-height:none;overflow:visible;overscroll-behavior:auto}
+.etd-real-notification-center{display:grid;gap:12px;min-width:0}
+.etd-real-alert-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.etd-real-notification-center h2{font-size:1.25rem;font-weight:600;line-height:1.4;margin:0}
+.etd-real-alert-list,.etd-notification-panel .etd-real-alert-list{display:grid;gap:0;list-style:none;padding:0;margin:0;min-width:0}
+.etd-real-alert-list .etd-real-alert-item{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--etd-border);min-width:0;justify-items:stretch;overflow-wrap:anywhere}
+.etd-real-alert-item p{margin:0;font-size:.875rem;line-height:1.5}
+.etd-real-alert-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.etd-real-alert-details{border:1px solid var(--etd-border);border-radius:8px;background:var(--etd-surface-muted);padding:12px;min-width:0}
+.etd-real-alert-details[hidden]{display:none}
+.etd-real-alert-details dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 12px;margin:0 0 12px;font-size:.75rem}
+.etd-real-alert-details dt{color:var(--etd-text-secondary)}.etd-real-alert-details dd{margin:0;overflow-wrap:anywhere;font-family:var(--etd-font-mono,monospace)}
+.etd-real-alert-evidence{display:grid;gap:8px;margin-block:8px 12px}.etd-real-alert-evidence>div{border-top:1px solid var(--etd-border);padding-top:8px}
+.etd-alert-policy-form{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin-block:12px}.etd-alert-policy-form .etd-field{max-width:100%}.etd-alert-reports-link{width:100%}
+@media(max-width:480px){.etd-real-notification-panel.etd-disclosure-panel{padding:12px}.etd-real-alert-details dl{grid-template-columns:1fr;gap:3px}.etd-real-alert-details dd{margin-bottom:6px}}
+
+/* Compact previews, full evidence is in a separate dialog. */
+body .etd-real-notification-panel.etd-disclosure-panel{max-height:none;overflow:visible;border-radius:8px;width:min(440px,calc(100vw - 24px));box-shadow:0 6px 24px #0002}
+.etd-real-notification-center{gap:8px}
+.etd-real-notification-center>.etd-real-alert-heading:first-child{padding-bottom:6px;border-bottom:1px solid var(--etd-border)}
+.etd-real-notification-center .etd-notification-item{padding:10px 0;gap:5px}
+.etd-notification-item .etd-real-alert-heading strong{display:inline-flex;align-items:center;gap:8px;font-size:.875rem}
+.etd-notification-item .etd-real-alert-heading strong svg{color:var(--etd-warning);flex:none}
+.etd-notification-item .etd-real-alert-actions .etd-btn{min-height:28px;font-size:.75rem;padding:3px 6px}
+.etd-real-notification-center .etd-alert-reports-link{border-top:1px solid var(--etd-border);border-radius:0}

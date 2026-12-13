@@ -1,0 +1,18 @@
+{
+  "version": "phase08-v1",
+  "provider": "Supabase Auth",
+  "auth_flow": "authorization_code_pkce",
+  "redirect_uri": "eviltd://auth/callback",
+  "callback_validation": ["exact_origin", "exact_path", "nonce_single_use", "max_60_minute_age", "no_fragment_tokens"],
+  "password_policy": {"min_length": 12, "max_length": 128, "email_confirmation_required": true, "provider_compromised_password_protection": "must_be_enabled_by_owner"},
+  "offline_policy": {
+    "last_online_user_verification_max_hours": 12,
+    "allowed": ["local_scans", "local_history", "local_inference_if_approved"],
+    "denied": ["account_operations", "role_changes", "admin_operations", "cloud_sync"],
+    "remote_revocation_visibility": "offline_device_cannot_learn_revocation_until_reconnected"
+  },
+  "roles_phase08": {"locally_exposed": "USER", "master_admin_enabled": false, "master_admin_pending": "phase09"},
+  "session_at_rest": {"desktop": "Electron safeStorage OS-backed; volatile only if unavailable", "android": "AndroidKeyStore AES-256-GCM"},
+  "data_isolation": {"desktop": "userData/profiles/<verified_uuid>/", "android": "evil_twin_<verified_uuid>.db"},
+  "external_prerequisites": ["supabase_auth_project", "google_oauth_provider", "email_sender_configuration", "redirect_allowlist", "desktop_protocol_registration", "android_sdk_device_validation"]
+}

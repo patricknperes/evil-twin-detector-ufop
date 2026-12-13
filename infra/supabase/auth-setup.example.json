@@ -1,0 +1,28 @@
+{
+  "config_type": "operator_configuration_template_not_a_live_project",
+  "provider": "Supabase Auth hosted project (HTTPS *.supabase.co)",
+  "required_from_operator": {
+    "supabase_project_url": "SET_IN_ENV_NOT_HERE",
+    "supabase_publishable_key": "SET_IN_ENV_NOT_HERE",
+    "email_confirmations": true,
+    "password_minimum_length": 12,
+    "leaked_password_protection": "ENABLE_IF_AVAILABLE",
+    "password_and_signup_rate_limits": "CONFIGURE_IN_AUTH_SETTINGS",
+    "google_provider_enabled": true,
+    "google_cloud_authorized_redirect_uri": "https://<project-ref>.supabase.co/auth/v1/callback",
+    "supabase_redirect_allowlist": [
+      "eviltd://auth/callback**",
+      "http://127.0.0.1:53682/auth/callback**"
+    ],
+    "supabase_email_sender": "CONFIGURE_DOMAIN_OR_SMTP",
+    "redirect_scheme_registered_in_windows_linux": "eviltd",
+    "android_intent_filter": "eviltd://auth/callback"
+  },
+  "do_not_put_in_clients": [
+    "Supabase service_role",
+    "secret key",
+    "Google OAuth client_secret",
+    "refresh_tokens_in_logs"
+  ],
+  "client_roles": "USER by default; MASTER_ADMIN only via server-authoritative etd_roles and verified MFA (AAL2)."
+}

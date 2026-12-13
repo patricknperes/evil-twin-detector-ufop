@@ -1,0 +1,25 @@
+{
+  "status": "R15_CALIBRATED_EXPLORATORY",
+  "scope": "R10_DECLARED_NORMAL_VALIDATION_P90",
+  "n": 72,
+  "attention_threshold": 3.431233234780165,
+  "original_threshold": 3.4316514739359705,
+  "original_alerts": 1,
+  "attention_or_original_alerts": 5,
+  "target_max_validation_alert_rate": 0.1,
+  "quantile_method": "P90 higher; strict >",
+  "pinned_inputs": {
+    "records": "dc485a24c3b1d53698b00db0207a99fef495ce85e0a63d1111262a0711fc748b",
+    "draft": "aaf6b831e28dc8d9800f275ecfc7af54ee6686881b8a8b3bc68d9e70948124ac",
+    "old_test": "505d8be3775e4730d0ca655406ab7780e26052022eadf450dc180e26a55d978f",
+    "new_test": "daf4ccc2afd0d5d9427e5704da0febd4cd7ae4a38aa29901880b7aff9ca8df9f"
+  },
+  "model_inventory_sha256": "01e14eeac393f0917e790fb6b8e407890caa802f2ebc58beabbed6b9da0c353e",
+  "protected_union": 127,
+  "scientific_approved": false,
+  "production_approved": false,
+  "sealed_test_scored": false,
+  "training_changed": false,
+  "note": "Development validation reused, normality operator-declared; no independent performance estimate.",
+  "policy_sha256_lf": "b5acf6eb282b04b652b48ea04e4a436c029db0673aebcd195e82be90c161778f"
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "source": "Evil_Twin_Detector_2_0_Especificacao_TCC_II (planning version 1.0, 2026-11-22)",
+  "implementation_states": [
+    "IMPLEMENTADO_NAO_VALIDADO",
+    "VALIDADO",
+    "BLOQUEADO",
+    "INCOMPLETO"
+  ],
+  "improvements": [
+    {
+      "id": "M01",
+      "target_phase": "03-04",
+      "status": "BLOQUEADO"
+    },
+    {
+      "id": "M02",
+      "target_phase": "02,07,13",
+      "status": "INCOMPLETO"
+    },
+    {
+      "id": "M03",
+      "target_phase": "08-09",
+      "status": "IMPLEMENTADO_NAO_VALIDADO"
+    },
+    {
+      "id": "M04",
+      "target_phase": "10",
+      "status": "INCOMPLETO"
+    },
+    {
+      "id": "M05",
+      "target_phase": "06-07",
+      "status": "IMPLEMENTADO_NAO_VALIDADO"
+    },
+    {
+      "id": "M06",
+      "target_phase": "03-04,15",
+      "status": "BLOQUEADO"
+    },
+    {
+      "id": "M07",
+      "target_phase": "04",
+      "status": "IMPLEMENTADO_NAO_VALIDADO"
+    },
+    {
+      "id": "M08",
+      "target_phase": "14-15",
+      "status": "INCOMPLETO"
+    },
+    {
+      "id": "M09",
+      "target_phase": "03-04",
+      "status": "IMPLEMENTADO_NAO_VALIDADO"
+    },
+    {
+      "id": "M10",
+      "target_phase": "05,11",
+      "status": "INCOMPLETO"
+    },
+    {
+      "id": "M11",
+      "target_phase": "01-15",
+      "status": "INCOMPLETO"
+    },
+    {
+      "id": "M12",
+      "target_phase": "01,08-09,12",
+      "status": "INCOMPLETO"
+    },
+    {
+      "id": "M13",
+      "target_phase": "05,08,12",
+      "status": "INCOMPLETO"
+    },
+    {
+      "id": "M14",
+      "target_phase": "11",
+      "status": "IMPLEMENTADO_NAO_VALIDADO"
+    },
+    {
+      "id": "M15",
+      "target_phase": "11",
+      "status": "IMPLEMENTADO_NAO_VALIDADO"
+    }
+  ],
+  "status_notes": "Statuses represent source review only. See config/traceability.json; none is VALIDADO. Phase 15 not executed."
+}

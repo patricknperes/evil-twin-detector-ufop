@@ -1,0 +1,16 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "interface_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Interface Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "interface_id"
+  ],
+  "title": "StartScanRequest",
+  "type": "object"
+}

@@ -1,0 +1,158 @@
+{
+  "catalog_version": "1.0.0",
+  "reviewed_at_utc": "2026-11-22T04:49:18Z",
+  "review_type": "documentation_only_not_source_file_inspection",
+  "sources": [
+    {
+      "dataset_id": "br_uff_scifi_2018",
+      "version": "repository-master-unpinned",
+      "title": "UFF SCIFI Access Points Utilization Datasets",
+      "institution": "Universidade Federal Fluminense / MídiaCom",
+      "country": "BR",
+      "official_url": "https://github.com/midiacom/UFF-SCIFI-Datasets",
+      "doi": null,
+      "license": "Custom UFF MídiaCom Lab data/tools license; prior written permission required for redistribution",
+      "license_evidence_url": "https://github.com/midiacom/UFF-SCIFI-Datasets/blob/master/LICENSE.md",
+      "redistribution_allowed": false,
+      "download_date": null,
+      "checksum_sha256": null,
+      "collection_period": "April to September 2018",
+      "collection_context": "Event logs from 28 APs in H building, UFF Niterói; daily 10-minute association occupancy bins",
+      "data_fields": [
+        "month",
+        "day",
+        "day_of_week",
+        "holiday",
+        "ap_id",
+        "144_occupancy_bins"
+      ],
+      "known_limitations": [
+        "Counts of associated clients, not Wi-Fi scan observations",
+        "No canonical per-observation RSSI, BSSID, security protocol or channel",
+        "No independent confirmation of absence of attacks"
+      ],
+      "normality_evidence": "unverified: source describes network-management events, not a certified attack-free dataset",
+      "privacy_risks": [
+        "AP deployment mapping",
+        "association patterns"
+      ],
+      "num_raw": null,
+      "num_valid": null,
+      "exclusion_reasons": {},
+      "adapter_version": null,
+      "split_plan": "Not applicable: incompatible schema",
+      "citation": "Apostolo et al., UFF-SCIFI-Datasets, MídiaCom/UFF, https://github.com/midiacom/UFF-SCIFI-Datasets",
+      "access_status": "public_repository",
+      "assessment": "REJECTED_INCOMPATIBLE_SCHEMA",
+      "training_status": "BLOCKED",
+      "license_verification": "verified_for_no_redistribution",
+      "schema_verification": "publisher_documentation_only",
+      "source_evidence_urls": [
+        "https://github.com/midiacom/UFF-SCIFI-Datasets",
+        "https://github.com/midiacom/UFF-SCIFI-Datasets/blob/master/LICENSE.md"
+      ]
+    },
+    {
+      "dataset_id": "br_telecom_zenodo_10482897",
+      "version": "v1",
+      "title": "Real Dataset From Broadband Customers of a Brazilian Telecom Operator",
+      "institution": "Universidade Federal de Uberlândia / University of Minho / Algar Telecom",
+      "country": "BR",
+      "official_url": "https://zenodo.org/records/10482897",
+      "doi": "10.5281/zenodo.10482897",
+      "license": "UNVERIFIED_RECORD_LICENSE",
+      "license_evidence_url": null,
+      "redistribution_allowed": false,
+      "download_date": null,
+      "checksum_sha256": null,
+      "collection_period": "January to June 2023",
+      "collection_context": "Operator NMS/CRM customer modem and network quality parameters; not AP visibility scans",
+      "data_fields": [
+        "customer_id_anonymized",
+        "latency",
+        "jitter",
+        "packet_loss",
+        "channel2_quality",
+        "channel5_quality",
+        "distant_devices",
+        "crm_complaint"
+      ],
+      "known_limitations": [
+        "No documented per-scan BSSID or RSSI",
+        "Channel quality is not the Wi-Fi channel number",
+        "Customer complaints are not attack labels",
+        "License not confirmed from accessible record view"
+      ],
+      "normality_evidence": "unverified: customer complaint label does not certify a legitimate Wi-Fi AP",
+      "privacy_risks": [
+        "customer behavior and modem metadata"
+      ],
+      "num_raw": null,
+      "num_valid": null,
+      "exclusion_reasons": {},
+      "adapter_version": null,
+      "split_plan": "Not applicable: incompatible schema",
+      "citation": "de Oliveira Silva; Vieira, Real Dataset From Broadband Customers of a Brazilian Telecom Operator, Zenodo, 2024, doi:10.5281/zenodo.10482897",
+      "access_status": "public_record_not_downloaded",
+      "assessment": "REJECTED_INCOMPATIBLE_SCHEMA",
+      "training_status": "BLOCKED",
+      "license_verification": "pending_individual_record_verification",
+      "schema_verification": "publisher_documentation_only",
+      "source_evidence_urls": [
+        "https://zenodo.org/records/10482897"
+      ]
+    },
+    {
+      "dataset_id": "pt_uminho_zenodo_6646008",
+      "version": "1.0.0-lite",
+      "title": "Continuous Long-term Wi-Fi Fingerprinting Dataset for Indoor Positioning (lite version)",
+      "institution": "University of Minho / Algoritmi Research Centre",
+      "country": "PT",
+      "official_url": "https://zenodo.org/records/6646008",
+      "doi": "10.5281/zenodo.6646008",
+      "license": "UNVERIFIED_RECORD_LICENSE",
+      "license_evidence_url": null,
+      "redistribution_allowed": false,
+      "download_date": null,
+      "checksum_sha256": null,
+      "collection_period": "19 February 2019 to 25 March 2021 (continuous); site surveys to April 2021",
+      "collection_context": "University building, Raspberry Pi 3B+ stationary monitors and site surveys; lite sampled about every 20 minutes",
+      "data_fields": [
+        "timestamps.csv",
+        "coordinates.csv",
+        "rssis.csv",
+        "channels.csv",
+        "pseudonymized_ap_ids",
+        "monitor_id"
+      ],
+      "known_limitations": [
+        "AP identifiers are anonymized, not real BSSID",
+        "SSID and authentication/security protocols are not available in the four core files",
+        "A source AP identified as eduroam by SSID is not independently verified as legitimate",
+        "RSSI/channel alone cannot establish Evil Twin detection",
+        "Live source ZIP format and Zenodo per-record license not yet inspected in this build"
+      ],
+      "normality_evidence": "normal_assumed_only: institutional environment documented but no independent ground truth confirming every observed AP was legitimate",
+      "privacy_risks": [
+        "device/room-level location",
+        "AP movement and long-term tracking",
+        "indoor coordinates"
+      ],
+      "num_raw": null,
+      "num_valid": null,
+      "exclusion_reasons": {},
+      "adapter_version": "flat-wifi-1.0.0-pending-raw-validation",
+      "split_plan": "Strict connected-component split by environment, session and AP; needs >=4 independent components; do not random-split adjacent rows",
+      "citation": "Silva; Pendão; Moreira, Continuous Long-term Wi-Fi Fingerprinting Dataset (lite), Zenodo, 2022, doi:10.5281/zenodo.6646008; Sensors 22(22):8585, doi:10.3390/s22228585",
+      "access_status": "public_record_not_downloaded",
+      "assessment": "PENDING_LICENSE_RAW_SCHEMA_AND_NORMALITY",
+      "training_status": "BLOCKED",
+      "license_verification": "pending_individual_record_verification",
+      "schema_verification": "paper_documentation_only",
+      "source_evidence_urls": [
+        "https://zenodo.org/records/6646008",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9698900/"
+      ]
+    }
+  ]
+}

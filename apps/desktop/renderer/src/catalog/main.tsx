@@ -1,0 +1,14 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {AppProviders} from '../app/AppProviders';
+import {R21Catalog} from './R21Catalog';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../ui/tailwind.css';
+import '../styles.css';
+import '../ui/design-system/design-system.css';
+import '../ui/layoutComponents/application-shell.css';
+import '../ui/design-system/monitoring.css';
+import './catalog.css';
+const root=document.getElementById('root');if(!root)throw new Error('Catálogo sem elemento raiz');
+createRoot(root).render(<React.StrictMode><AppProviders><R21Catalog/></AppProviders></React.StrictMode>);

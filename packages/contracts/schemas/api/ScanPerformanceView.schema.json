@@ -1,0 +1,139 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scan_id": {
+      "format": "uuid",
+      "title": "Scan Id",
+      "type": "string"
+    },
+    "platform": {
+      "title": "Platform",
+      "type": "string"
+    },
+    "requested_at_utc": {
+      "format": "date-time",
+      "title": "Requested At Utc",
+      "type": "string"
+    },
+    "scan_duration_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scan Duration Ms"
+    },
+    "normalize_duration_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Normalize Duration Ms"
+    },
+    "persistence_duration_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Persistence Duration Ms"
+    },
+    "analysis_duration_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Analysis Duration Ms"
+    },
+    "end_to_end_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "End To End Ms"
+    },
+    "process_cpu_delta_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Process Cpu Delta Ms"
+    },
+    "memory_rss_bytes": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Memory Rss Bytes"
+    },
+    "memory_reason_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Memory Reason Code"
+    },
+    "observation_count": {
+      "title": "Observation Count",
+      "type": "integer"
+    },
+    "eligible_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Eligible Count"
+    }
+  },
+  "required": [
+    "scan_id",
+    "platform",
+    "requested_at_utc",
+    "scan_duration_ms",
+    "normalize_duration_ms",
+    "persistence_duration_ms",
+    "analysis_duration_ms",
+    "end_to_end_ms",
+    "process_cpu_delta_ms",
+    "memory_rss_bytes",
+    "memory_reason_code",
+    "observation_count",
+    "eligible_count"
+  ],
+  "title": "ScanPerformanceView",
+  "type": "object"
+}

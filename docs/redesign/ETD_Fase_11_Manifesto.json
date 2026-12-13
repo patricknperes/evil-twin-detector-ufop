@@ -1,0 +1,31 @@
+{
+  "base": "Fase 10 / v23.17",
+  "phase": "11",
+  "status": "MODELOS_REFERENCIAS_IMPLEMENTADOS_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-model.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "cb8246ca0e3d5184a7fd2a1e1f321864c0d8796647b540272be64891bb7ac12b"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "966df2676edc89f0393f5d506f0442ee35994f7f5b02453739820ba0891f2196",
+      "after_sha256": "063c251f1e26c3fffb6e9d0dd8cc82b3de904ae463a21701af86d420a4c61218"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/model/ModelPage.tsx",
+      "action": "modified",
+      "before_sha256": "62f7b623d6a0fbaa28056a042b07bc3277b8a9c3a74b0b1a26b9269c0537caa3",
+      "after_sha256": "776df5293e8e7454e980b4bb07b6a2ba817c33cacf713b4e8e9e9aea6a551fd0"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/model/model.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "ad83d5531250fcb54348032edccf946c56bac7af8042c9eddd5a70d18291b44f"
+    }
+  ]
+}

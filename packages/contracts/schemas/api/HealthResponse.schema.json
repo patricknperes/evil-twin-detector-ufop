@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "api_version": {
+      "title": "Api Version",
+      "type": "integer"
+    },
+    "database": {
+      "title": "Database",
+      "type": "string"
+    },
+    "schema_revision": {
+      "title": "Schema Revision",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "api_version",
+    "database",
+    "schema_revision"
+  ],
+  "title": "HealthResponse",
+  "type": "object"
+}

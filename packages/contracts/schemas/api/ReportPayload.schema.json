@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "format": {
+      "title": "Format",
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "format": "date-time",
+      "title": "Generated At Utc",
+      "type": "string"
+    },
+    "total_records": {
+      "title": "Total Records",
+      "type": "integer"
+    },
+    "sha256": {
+      "title": "Sha256",
+      "type": "string"
+    },
+    "content_type": {
+      "title": "Content Type",
+      "type": "string"
+    },
+    "content_base64": {
+      "title": "Content Base64",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source",
+    "format",
+    "generated_at_utc",
+    "total_records",
+    "sha256",
+    "content_type",
+    "content_base64",
+    "limitations"
+  ],
+  "title": "ReportPayload",
+  "type": "object"
+}

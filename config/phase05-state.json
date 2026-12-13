@@ -1,0 +1,41 @@
+{
+  "phase": "05",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "implemented": [
+    "Guarded release loader with SHA-256 for manifest, scaler, model and feature schema, provenance and runtime compatibility checks before joblib load",
+    "Explicit local pinning workflow; Fase 04 releases marked INFERENCE_NOT_VALIDATED cannot be promoted",
+    "Per-scan feature extraction using exact versioned profile and ordered selected features; no guessed dBm, no raw MAC as numeric feature",
+    "Confirmed local reference lifecycle with frozen version records, immutable approval/revocation events and multi-BSSID support",
+    "Interpretive BSSID/security evidence separate from ML score and never automatically labeled an attack",
+    "Threshold rule: higher score means more anomalous; SUSPEITA iff score > threshold; equal considered normal",
+    "Context, collection, schema and missing-feature errors yield no fabricated score",
+    "Append-only live analysis results with model/feature/version/checksum/origin and processing time",
+    "Automatic post-scan analysis; scanner persistence remains independent even when model is blocked or runtime inference fails",
+    "Protected API endpoints for model state, history, details, references, observation detail, scan reanalysis and diagnostics",
+    "Electron allowlisted IPC and minimal renderer information about inconclusive, suspected and normal results",
+    "Prepared unit/API tests, migration for audit events and analysis indexes, API schemas and static-check script"
+  ],
+  "blocked": [
+    "No real approved public Wi-Fi normal dataset was downloaded/independently verified",
+    "No trained, calibrated, independently reviewed or promoted local scientific release exists",
+    "The inference engine can process verified releases only after validation; no production scores exist",
+    "Reference approval is deliberate local operator action without central authenticated identity (phase 08/09)",
+    "No real Wi-Fi or Electron integrated execution (phase 15), desktop npm dependency resolution remains unverified",
+    "Android model conversion and numerical parity are not yet implemented",
+    "Full analytics UI, alerts, PDF/CSV reports and performance breakdown remain future phases"
+  ],
+  "gates": {
+    "backend_inference_implementation": "IMPLEMENTADO_NAO_VALIDADO",
+    "reference_approval_implementation": "IMPLEMENTADO_NAO_VALIDADO",
+    "analysis_history_api": "IMPLEMENTADO_NAO_VALIDADO",
+    "desktop_model_release_available": "BLOQUEADO",
+    "actual_ml_inference_and_threshold_check": "BLOQUEADO",
+    "integrated_tests_on_devices": "INCOMPLETO",
+    "android_parity": "INCOMPLETO"
+  },
+  "no_new_training_in_phase05": true,
+  "trained_model_generated": false,
+  "real_inference_scores_generated": false,
+  "integrated_tests_executed": false,
+  "next_phase": "06 - desktop user interface with real data, history, diagnostics, configuration and reference-management UX"
+}

@@ -1,0 +1,37 @@
+{
+  "phase": "10",
+  "max_file_bytes": 8388608,
+  "max_records": 20000,
+  "max_columns": 64,
+  "max_field_characters": 2048,
+  "batch_size": 100,
+  "formats": [
+    "CSV",
+    "JSON"
+  ],
+  "json": "array of flat objects, optionally wrapped in a records key",
+  "csv": "UTF-8 or UTF-8 BOM; comma, semicolon or tab, no embedded binary",
+  "required_mapped_fields": [
+    "ssid",
+    "bssid",
+    "captured_at_utc",
+    "platform",
+    "interface_id"
+  ],
+  "remote_authorization": "Supabase verified JWT, current MASTER_ADMIN role, aal2 MFA and allow_historical_import=true for every action",
+  "local_authorization": "ephemeral one-use HMAC-SHA256 grant bound to authenticated actor, method, route, payload and expiry",
+  "privacy": "import file stored under private per-account directory, deleted after completion or cancellation; summary and per-line results retained locally",
+  "scientific_gate": "requires an approved, pinned, locally loaded model and active trusted reference; no model mutation or automatic training",
+  "historical_atomicity": "not independently verified; contextual profiles requiring atomic scans are rejected",
+  "result_labels": [
+    "INVALID",
+    "SEM_ANOMALIA",
+    "SUSPEITA",
+    "CONTEXTO_INSUFICIENTE",
+    "ERRO"
+  ],
+  "outbound_wifi_data": false,
+  "documentation": "operational README only in final ZIP",
+  "staged_upload_expiry_hours": 24,
+  "worker_lease_seconds": 90
+}

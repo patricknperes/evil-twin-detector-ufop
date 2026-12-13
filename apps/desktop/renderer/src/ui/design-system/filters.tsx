@@ -1,0 +1,18 @@
+import { useId, useState, type ReactNode, type FormEvent } from 'react';
+import { useRememberedState } from './workspace';
+import { Filter, X } from 'lucide-react';
+import { Button } from './actions';
+import { Dialog } from './overlays';
+export type FilterChip={key:string;label:string;onRemove:()=>void};
+export function filterCount(values:object,ignore:readonly string[]=['search','sort','offset','limit','page']){return Object.entries(values).filter(([key,v])=>!ignore.includes(key)&&v!==''&&v!==null&&v!==undefined&&v!==false&&(typeof v!=='string'||v.trim().length>0)&&(!Array.isArray(v)||v.length>0)).length;}
+/** Separate draft/applied values; paging and network requests are owned by the caller. */
+export function useFilters<T extends object>(defaults:T,memoryKey?:string){const [applied,setApplied]=useRememberedState(memoryKey,defaults);const [draft,setDraft]=useState(applied);return {draft,applied,setDraft,setApplied,resetDraft:()=>setDraft(applied),clearDraft:()=>setDraft(defaults),clearApplied:()=>{setApplied(defaults);setDraft(defaults);},apply:()=>setApplied(draft)};}
+export function FilterButton({count,onClick,disabled=false,label='Filtrar'}:{count:number;onClick:()=>void;disabled?:boolean;label?:string}) {return <Button variant="secondary" className="etd-filter-trigger" data-active={count>0||undefined} disabled={disabled} aria-label={label==='Filtrar'?label:`Filtrar: ${label}`} aria-description={count?`${count} filtros ativos`:undefined} title={count?`${count} filtros ativos`:label} onClick={onClick}>Filtrar<Filter size={18} aria-hidden="true"/>{count>0&&<span aria-hidden="true" className="etd-filter-count">{count>99?'99+':count}</span>}</Button>;}
+export function ClearFilters({onClear,disabled=false}:{onClear:()=>void;disabled?:boolean}) {return <Button variant="ghost" disabled={disabled} icon={<X size={16} aria-hidden="true"/>} onClick={onClear}>Limpar filtros</Button>;}
+export function FilterChips({chips,disabled=false}:{chips:readonly FilterChip[];disabled?:boolean}) {return chips.length?<div className="etd-filter-chips flex flex-wrap items-center gap-2">{chips.map(chip=><Button key={chip.key} variant="ghost" disabled={disabled} className="etd-filter-chip" aria-label={`Remover filtro: ${chip.label}`} onClick={chip.onRemove}>{chip.label}<X size={14} aria-hidden="true"/></Button>)}</div>:null;}
+export function FilterDialog({count,onResetDraft,onApply,onClearDraft,children,applyLabel='Ver resultados',disabled=false,buttonLabel='Filtrar',title='Filtrar'}:{count:number;onResetDraft:()=>void;onApply:(event:FormEvent)=>void;onClearDraft:()=>void;onClearApplied:()=>void;children:ReactNode;applyLabel?:string;chips?:readonly FilterChip[];disabled?:boolean;buttonLabel?:string;title?:string}){
+  const [open,setOpen]=useState(false);const id=useId();
+  function close(){onResetDraft();setOpen(false);}
+  return <div className="etd-filter-controls"><div className="etd-filter-toolbar flex flex-wrap items-center gap-2"><FilterButton label={buttonLabel} count={count} disabled={disabled} onClick={()=>{onResetDraft();setOpen(true);}}/></div>
+  <Dialog open={open} onOpenChange={value=>{if(!value)close();}} title={title} size="md" className="etd-filter-dialog" footer={<><Button variant="secondary" disabled={disabled} onClick={onClearDraft}>Limpar filtros</Button><Button variant="primary" disabled={disabled} type="submit" form={id}>{applyLabel}</Button></>}>{open&&<form id={id} className="etd-filter-fields" onSubmit={event=>{event.preventDefault();if(disabled)return;onApply(event);setOpen(false);}}>{children}</form>}</Dialog></div>;
+}

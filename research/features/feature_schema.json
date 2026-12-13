@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.1.0",
+  "semantics": "Anomaly-oriented research candidates; abnormality is not an Evil Twin ground-truth label",
+  "scan_group_definition": "Same dataset, environment, session and UTC observation timestamp; only valid when acquisition documents an atomic scan",
+  "missing_data_policy": "No imputation; missing required feature makes observation ineligible",
+  "profiles": {
+    "radio_core_v1": {
+      "features": [
+        "rssi_dbm",
+        "channel"
+      ],
+      "description": "Exploratory RSSI/channel baseline, NOT a universal Evil Twin identifier; channel semantics require fixed band verified by reviewer",
+      "requires_verified_band": true,
+      "requires_verified_atomic_scan": false,
+      "production_ready": false
+    },
+    "radio_frequency_v1": {
+      "features": [
+        "rssi_dbm",
+        "channel",
+        "frequency_mhz"
+      ],
+      "description": "Cross-band radio measurements; requires actual dBm with calibrated device interpretation",
+      "requires_verified_band": false,
+      "requires_verified_atomic_scan": false,
+      "production_ready": false
+    },
+    "contextual_v1": {
+      "features": [
+        "rssi_dbm",
+        "channel",
+        "frequency_mhz",
+        "same_ssid_ap_count",
+        "same_ssid_security_variants"
+      ],
+      "description": "Contextual AP counts and security diversity in same verified snapshot; requires true SSID/BSSID and security fields",
+      "requires_verified_band": false,
+      "requires_verified_atomic_scan": true,
+      "production_ready": false
+    }
+  },
+  "features": {
+    "rssi_dbm": {
+      "units": "dBm",
+      "description": "Measured signal power, not percentage; must be directly available",
+      "source": "canonical.rssi_dbm",
+      "availability": "Windows driver-dependent, Linux NetworkManager usually percent and cannot be converted, Android API-dependent"
+    },
+    "channel": {
+      "units": "channel-number",
+      "description": "802.11 channel; meaningful with documented band",
+      "source": "canonical.channel",
+      "availability": "when collector or dataset supplies verified channel"
+    },
+    "frequency_mhz": {
+      "units": "MHz",
+      "description": "Frequency measured, not inferred from ambiguous channel values",
+      "source": "canonical.frequency_mhz",
+      "availability": "driver/API/dataset dependent"
+    },
+    "same_ssid_ap_count": {
+      "units": "count",
+      "description": "Distinct observed BSSID values in the same atomic scan and SSID; multiple APs can be legitimate",
+      "source": "canonical.ssid_digest and bssid_digest",
+      "availability": "only if complete atomic scan and identifiers present"
+    },
+    "same_ssid_security_variants": {
+      "units": "count",
+      "description": "Distinct declared security strings under one SSID in same atomic scan; not a proof of attack",
+      "source": "canonical.security_protocol, ssid_digest",
+      "availability": "only if full comparable security metadata is present"
+    }
+  },
+  "forbidden_features": [
+    "raw_ssid_numeric",
+    "raw_bssid_numeric",
+    "connected_client_count_without_capture",
+    "beacon_interval_without_monitor_mode",
+    "future_samples",
+    "test_fold_statistics"
+  ],
+  "eligibility_policy": "R05_FULL_PROFILE_SHARED",
+  "local_campaign_protocol": {
+    "primary_algorithm": "OneClassSVM",
+    "comparator_algorithm": "IsolationForest",
+    "feature_profile": "radio_frequency_v1",
+    "target_normal_false_alert_rate": 0.05,
+    "threshold_method": "validation quantile higher; strict greater-than",
+    "primary_variant_rule": "full if all features vary; otherwise omit exactly one constant feature if at least two remain",
+    "heldout_scope": "primary only",
+    "proposed_acceptance_targets": {
+      "minimum_coverage": 0.9,
+      "maximum_normal_false_alert_rate": 0.1,
+      "minimum_attack_recall_eligible": 0.8
+    },
+    "acceptance_status": "PROPOSED_REQUIRES_INDEPENDENT_PROTOCOL_REVIEW"
+  }
+}

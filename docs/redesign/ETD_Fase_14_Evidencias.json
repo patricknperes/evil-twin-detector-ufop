@@ -1,0 +1,84 @@
+{
+  "status": "CANDIDATA_VALIDACAO_WINDOWS",
+  "python": {
+    "passed": 109,
+    "skipped": 4,
+    "failed": 0
+  },
+  "smoke": {
+    "health": 200,
+    "unauthorized": 401,
+    "scans": 200,
+    "runtime": 200,
+    "schema": "0006_scientific_collection"
+  },
+  "isolated_ui_batches": {
+    "03": {
+      "passed": 11,
+      "failed": 0
+    },
+    "05": {
+      "passed": 19,
+      "failed": 0
+    },
+    "06": {
+      "passed": 11,
+      "failed": 0
+    },
+    "07": {
+      "passed": 12,
+      "failed": 0
+    },
+    "08": {
+      "passed": 18,
+      "failed": 0
+    },
+    "10": {
+      "passed": 23,
+      "failed": 0
+    },
+    "11": {
+      "passed": 10,
+      "failed": 0
+    },
+    "13": {
+      "passed": 39,
+      "failed": 0
+    }
+  },
+  "isolated_ui_executions": 143,
+  "repeated_regressions": true,
+  "chromium": {
+    "routes": 12,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        930,
+        650
+      ],
+      [
+        640,
+        440
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "passed_combinations": 48,
+    "ipc": "simulated",
+    "actual_app_and_provider": true,
+    "actual_electron": false,
+    "logout": true,
+    "theme_switch": true
+  },
+  "lockfile": "BLOCKED",
+  "full_vitest": "BLOCKED",
+  "vite_build": "BLOCKED",
+  "windows": "PENDING",
+  "android_device": "PENDING",
+  "scientific_approval": "UNCHANGED"
+}

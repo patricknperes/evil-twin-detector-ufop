@@ -1,0 +1,15 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "persisted": {
+      "minimum": 0,
+      "title": "Persisted",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "persisted"
+  ],
+  "title": "IngestResult",
+  "type": "object"
+}

@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "report_id": {
+      "format": "uuid",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "requested_by_user_id": {
+      "format": "uuid",
+      "title": "Requested By User Id",
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "format": "date-time",
+      "title": "Generated At Utc",
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "CSV",
+        "PDF"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "filters": {
+      "additionalProperties": true,
+      "title": "Filters",
+      "type": "object"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model Version"
+    },
+    "content_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Content Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "requested_by_user_id",
+    "generated_at_utc",
+    "format",
+    "filters",
+    "source",
+    "model_version",
+    "content_sha256"
+  ],
+  "title": "Report",
+  "type": "object"
+}

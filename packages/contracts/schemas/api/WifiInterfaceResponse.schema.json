@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "interface_id": {
+      "title": "Interface Id",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "state": {
+      "title": "State",
+      "type": "string"
+    },
+    "radio_enabled": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Radio Enabled"
+    }
+  },
+  "required": [
+    "interface_id",
+    "description",
+    "state",
+    "radio_enabled"
+  ],
+  "title": "WifiInterfaceResponse",
+  "type": "object"
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "validation_phase": 15,
+  "not_run": true,
+  "cases": [
+    {
+      "id": "SEC-01",
+      "component": "local-api",
+      "proof": "test_phase12_http_policy.py",
+      "expected": "401 outside authenticated loopback, headers no-store"
+    },
+    {
+      "id": "SEC-02",
+      "component": "local-api",
+      "proof": "test_phase12_security.py",
+      "expected": "oversize/framing rejected before parsing"
+    },
+    {
+      "id": "SEC-03",
+      "component": "desktop",
+      "proof": "desktop.smoke.spec.ts",
+      "expected": "no remote renderer resources; IPC bound to main frame"
+    },
+    {
+      "id": "SEC-04",
+      "component": "android",
+      "proof": "SecureSessionStoreInstrumentationTest.kt",
+      "expected": "storage isolated, Keystore failure closed"
+    },
+    {
+      "id": "SEC-05",
+      "component": "android",
+      "proof": "LocalStoreRetentionInstrumentationTest.kt",
+      "expected": "only old finalized scans erased"
+    },
+    {
+      "id": "SEC-06",
+      "component": "auth",
+      "proof": "auth-redirect.test.ts",
+      "expected": "nonce/PKCE redirect validation"
+    },
+    {
+      "id": "SEC-07",
+      "component": "cloud",
+      "proof": "test_supabase_admin_phase09.py",
+      "expected": "roles/RLS/MFA require real Supabase tenant"
+    },
+    {
+      "id": "SEC-08",
+      "component": "offline",
+      "proof": "real disconnect/reconnect on each platform",
+      "expected": "12-hour bound, local operations only, no offline admin"
+    },
+    {
+      "id": "SEC-09",
+      "component": "data",
+      "proof": "test_training_gates.py",
+      "expected": "invalid provenance cannot train"
+    },
+    {
+      "id": "SEC-10",
+      "component": "reports",
+      "proof": "test_observability_phase11.py",
+      "expected": "CSV formula protection and masking"
+    },
+    {
+      "id": "SEC-11",
+      "component": "hardware",
+      "proof": "physical Android/Windows/Linux",
+      "expected": "permission revoked, Wi-Fi off, adapter absent, scan throttle"
+    },
+    {
+      "id": "SEC-12",
+      "component": "integrity",
+      "proof": "test_phase12_security.py",
+      "expected": "corrupted SQLite rejects startup, no overwrite"
+    }
+  ]
+}

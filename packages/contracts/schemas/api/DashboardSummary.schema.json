@@ -1,0 +1,159 @@
+{
+  "$defs": {
+    "Platform": {
+      "enum": [
+        "WINDOWS",
+        "LINUX",
+        "ANDROID"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "ScanSession": {
+      "additionalProperties": false,
+      "properties": {
+        "scan_id": {
+          "format": "uuid",
+          "title": "Scan Id",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/Platform"
+        },
+        "interface_id": {
+          "minLength": 1,
+          "title": "Interface Id",
+          "type": "string"
+        },
+        "requested_at_utc": {
+          "format": "date-time",
+          "title": "Requested At Utc",
+          "type": "string"
+        },
+        "finished_at_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At Utc"
+        },
+        "status": {
+          "$ref": "#/$defs/ScanStatus"
+        },
+        "source": {
+          "enum": [
+            "MANUAL",
+            "PERIODIC"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Code"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Ms"
+        }
+      },
+      "required": [
+        "scan_id",
+        "platform",
+        "interface_id",
+        "requested_at_utc",
+        "finished_at_utc",
+        "status",
+        "source",
+        "error_code",
+        "duration_ms"
+      ],
+      "title": "ScanSession",
+      "type": "object"
+    },
+    "ScanStatus": {
+      "enum": [
+        "PENDING",
+        "RUNNING",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "title": "ScanStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scans_total": {
+      "title": "Scans Total",
+      "type": "integer"
+    },
+    "observations_total": {
+      "title": "Observations Total",
+      "type": "integer"
+    },
+    "analyses_total": {
+      "title": "Analyses Total",
+      "type": "integer"
+    },
+    "suspicion_total": {
+      "title": "Suspicion Total",
+      "type": "integer"
+    },
+    "inconclusive_total": {
+      "title": "Inconclusive Total",
+      "type": "integer"
+    },
+    "completed_scans": {
+      "title": "Completed Scans",
+      "type": "integer"
+    },
+    "failed_scans": {
+      "title": "Failed Scans",
+      "type": "integer"
+    },
+    "last_scan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScanSession"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "scans_total",
+    "observations_total",
+    "analyses_total",
+    "suspicion_total",
+    "inconclusive_total",
+    "completed_scans",
+    "failed_scans",
+    "last_scan"
+  ],
+  "title": "DashboardSummary",
+  "type": "object"
+}

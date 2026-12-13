@@ -1,0 +1,55 @@
+{
+  "base": "Fase 04 / v23.17",
+  "phase": "05",
+  "status": "AUTH_VISUAL_IMPLEMENTADO_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/renderer/src/App.tsx",
+      "action": "modified",
+      "before_sha256": "886337f47751a6c3d7f5762745a0f088b4b2eeeddf9ccc9f0ef52edaf7c971b0",
+      "after_sha256": "3cacbd367a1fa93ef610973448ea5eaf68622337402e96ee2538b6a26535a65b"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-auth.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "8aa924cf00f43b2e80ffc5a0d67c9a06151b1e661f39e04b42ccf0f019afc089"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "0ea7976a04d6140bac240ad8d676f1d3230b145c206dcf6962318a5ff4e50a66",
+      "after_sha256": "e25b654d2366350f44cf40613bfb66c7f44cc1b6efb9d28abbfe3f6579ca6410"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/authentication/AuthenticationPage.tsx",
+      "action": "modified",
+      "before_sha256": "2c688b97ad6c080b7eb7f2b67b4f32f04c2bbf7234ee4b0e3e7fbb4ae680a8ac",
+      "after_sha256": "e6db1cb4641a37ca7e7f8ae527b4ddba3729919cb608514e11c1f55a57799447"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/fields.tsx",
+      "action": "modified",
+      "before_sha256": "f75ccd6023bea3a59c645a5fadb590a5034030f836549e800932d91cdca3a2ff",
+      "after_sha256": "8ec4e89cb0ce0bd63604b1ee095fd56d0c0467e08066beb32aa4f018f3cbf0b0"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/AuthTemplate/AuthSplash.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "b04f922b11e4f3e567684be97628ac7c443fd9b6b5c380ffd35b6d21ebafa666"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/AuthTemplate/AuthTemplate.tsx",
+      "action": "modified",
+      "before_sha256": "3a5b03237070a2fd2d15b516bd89d8f515bfe3ab28e96eefb44cee6cb4bdf8e5",
+      "after_sha256": "a6230408148a556a35e88ec7060a2d0c4121219ecefcdc04518dd4e07d808acc"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/AuthTemplate/auth-shell.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "892d40c396e09577713b91dd7e77dfe03808c760a8f48dff98d2fa220ffed671"
+    }
+  ]
+}

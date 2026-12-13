@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "cooldown_seconds": {
+      "default": 1800,
+      "maximum": 86400,
+      "minimum": 60,
+      "title": "Cooldown Seconds",
+      "type": "integer"
+    },
+    "channel": {
+      "const": "IN_APP",
+      "default": "IN_APP",
+      "title": "Channel",
+      "type": "string"
+    }
+  },
+  "title": "AlertPolicy",
+  "type": "object"
+}

@@ -1,0 +1,85 @@
+{
+  "base": "Fase 06 / v23.17",
+  "phase": "07",
+  "status": "MONITORAMENTO_IMPLEMENTADO_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-monitoring.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "b06242633664479f52762bdfd20b280388c524c673f12111fba5f464746d62f4"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "1eae8c29262098de645f4c5e75d3d0087f1a2b867db43892405ae0cf91148989",
+      "after_sha256": "abf9944940c2a29bbcc43f1c3e819e4a2255ba0f6cdb8212de3a9f1bd4bca05c"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/history/HistoryPage.tsx",
+      "action": "modified",
+      "before_sha256": "9475a508c1a0a4418619b010ee53a1a063a875cc00b8eac92482cbf81a8cc020",
+      "after_sha256": "82b69885fbf439e0cd1c9684103885e6abcc5b8a96667b3bd6917d17602e2f92"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/history/historyColumns.tsx",
+      "action": "modified",
+      "before_sha256": "16492988d267858b97c711c1a8b3860d4dc4e0c154de284fa603e492eb501726",
+      "after_sha256": "be5b6c0ac182edaf03a801d01d48da37a7be54235c7fa7c15e5fd1229f9d8c21"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/networks/NetworkPage.tsx",
+      "action": "modified",
+      "before_sha256": "f12eaf6c3cfcdc513d59ceb5c1b836f51284a2c05245b01035ed664ffade9eee",
+      "after_sha256": "d8809ce9b0ce70c22efe7ddf128915396761e9f3537af3fbe905c0586310d349"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/networks/networkColumns.tsx",
+      "action": "modified",
+      "before_sha256": "5975192031b56a02c3872ab13e050875e9da74af68ceec7cb323d81f300eaa69",
+      "after_sha256": "286ef16fbbaa320870ba86216920c930d692650ba62516b1328ad168ff9b7726"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scans/ScanPage.tsx",
+      "action": "modified",
+      "before_sha256": "6c2343d23f0ed06d76969157771d37c94311774ae20f6532c1f368605feade70",
+      "after_sha256": "a95bba63166381eed0abc7b765f0da8236344968447da0947009fac3bbe2faad"
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scans/scanColumns.tsx",
+      "action": "modified",
+      "before_sha256": "c9f9d9a0294bd68b1350b0a15e04dde93d8fdda46d6cfa012c7e9cc74fd4935c",
+      "after_sha256": "407b4a7753cb9062efe12b3d0c6c4546b3144fb240aa5fe1cf24bc5c2d1ec1ba"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/SignalStrength/SignalStrength.tsx",
+      "action": "modified",
+      "before_sha256": "31c643f49ede889e02d733c0f4be370f40cd462cab2c2e4335cac288c7e088ec",
+      "after_sha256": "300ee30670f074a2ba8b17424d597d9ee653a3debf3dbffa6bad9b5142e70934"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/StateTag/StateTag.tsx",
+      "action": "modified",
+      "before_sha256": "07d61c140f260c99a1af5208c7b38231168302657ec522c5157ba80bb912bfc2",
+      "after_sha256": "7bb93cae39efe07992bba8a1905fc99b28cded29e27527841a24d94d35f2362b"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/design-system.css",
+      "action": "modified",
+      "before_sha256": "24e5043bc79f7d1e26b908c969f97ad041d34ed2af5e5a367586422298e728c9",
+      "after_sha256": "33c0c937ce782fe8a4af3b30ec7bc57f12d3940c83c5573f5fb5ceebb1e1d276"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/monitoring.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "3b320798ecd75f3ecddf57bc8452513e85b77da23b850182b2bcb5b68791fd57"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/monitoring.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "6ffd408203d7af53f4e8a7e0ffe2d2c1bbf61302d7516aeadc2dd7dab0f93851"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "phase": "10",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "implemented": [
+    "Restricted desktop administrative import UI for CSV/JSON selection, column preview, explicit mapping, model/reference selection, asynchronous job actions, status and results",
+    "Backend upload and strict file parsing with bounded size, depth, row count, encoding, delimiter and field length",
+    "Normalized historical Wi-Fi rows with explicit availability flags and no conjectured RSSI, timestamps or BSSID legitimacy",
+    "Independent SQLite import-job and line-result tables with Alembic migration 0004 and per-account user data directory",
+    "Single-worker batched analysis with persistent counters, cancellation requests, startup interruption recovery and per-line error codes",
+    "Pinned validated model and current approved trusted reference required before processing; no processing when absent",
+    "Supabase Edge import authorization rechecking signed JWT, live MASTER_ADMIN role, aal2 MFA and administrator global import setting for every action",
+    "Short-lived one-use HMAC grant for the local API, bound to actor, verb, exact route and body digest; renderer has neither local runtime nor import signing secrets",
+    "CSV export with formula injection protection and redacted BSSID, PDF export of persisted factual counters and results",
+    "Separate import processing from training, calibration, threshold and trusted-reference update; immutable stored model/version digest on every scored record",
+    "Static checks and adversarial unit/integration test cases prepared for final phase",
+    "24-hour expiry for unprocessed staged files and 90-second worker lease renewed only by online-authorized job inspection"
+  ],
+  "blocked": [
+    "Supabase project/Edge Function/RLS must be deployed with an eligible provisioned MASTER_ADMIN and enrolled verified TOTP",
+    "Administrative global setting allow_historical_import is false by default and must be explicitly enabled by a real administrator",
+    "No approved public normal Wi-Fi dataset or validated trained scientific release exists; analysis start correctly returns MODEL_NOT_ACTIVATED",
+    "Desktop npm dependency resolution and full TypeScript typecheck unavailable; Windows/Linux full builds and UI E2E unverified",
+    "Android SDK/Gradle/device unavailable; Phase 10 historical import console is desktop-only; Android native administrative file import not implemented",
+    "No real file, model, hardware or Supabase credentials used; test suite and integrated application intentionally not run until Phase 15"
+  ],
+  "gates": {
+    "safe_csv_json_parser": "IMPLEMENTADO_NAO_VALIDADO",
+    "mapping_preview": "IMPLEMENTADO_NAO_VALIDADO",
+    "secure_server_authorization": "IMPLEMENTADO_NAO_VALIDADO",
+    "per_record_analytics_and_audit": "IMPLEMENTADO_NAO_VALIDADO",
+    "local_csv_pdf_export": "IMPLEMENTADO_NAO_VALIDADO",
+    "real_supabase_authorization": "BLOQUEADO",
+    "model_training": "BLOQUEADO",
+    "real_historical_inference": "BLOQUEADO",
+    "android_historical_import": "INCOMPLETO",
+    "full_integration_tests": "INCOMPLETO"
+  },
+  "tests_executed": false,
+  "integrated_app_executed": false,
+  "real_imports_processed": false,
+  "supabase_project_configured": false,
+  "next_phase": "11 - Evidence, metrics, alerts and operational/scientific reports"
+}

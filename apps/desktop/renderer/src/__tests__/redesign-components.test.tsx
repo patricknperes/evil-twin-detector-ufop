@@ -1,0 +1,42 @@
+import { useState } from 'react';
+import { afterEach, describe, it, expect } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { Button, RefreshButton } from '../ui/design-system/actions';
+import { Loader, ProgressBar } from '../ui/design-system/loading';
+import { Input, PasswordInput, Select } from '../ui/design-system/fields';
+import { Checkbox, Switch, Slider } from '../ui/design-system/controls';
+import { EmptyState } from '../ui/design-system/surfaces';
+import { Tabs } from '../ui/design-system/navigation';
+import { ContextMenu, Tooltip } from '../ui/design-system/overlays';
+import { NotificationCenter, ToastProvider, useToast, StatusBadge } from '../ui/design-system/feedback';
+import { DataTable, Pagination } from '../ui/design-system/tables';
+import { ScientificChart } from '../ui/design-system/charts';
+afterEach(cleanup);
+describe('ETD components',()=>{
+ it('keeps refresh icon-only, labelled, and prevents repeated actions while loading',()=>{
+   let clicks=0;const view=render(<RefreshButton label="Atualizar sessão" onClick={()=>clicks++}/>);
+   const button=screen.getByRole('button',{name:'Atualizar sessão'}) as HTMLButtonElement;
+   expect(button.textContent).toBe('');expect(button.title).toBe('Atualizar sessão');
+   fireEvent.click(button);expect(clicks).toBe(1);
+   view.rerender(<RefreshButton label="Atualizar sessão" loading onClick={()=>clicks++}/>);
+   expect(button.disabled).toBe(true);expect(button.getAttribute('aria-busy')).toBe('true');
+   fireEvent.click(button);expect(clicks).toBe(1);
+ });
+ it('preserves native select semantics, keyboard focus target and change handler',()=>{
+   let value='';render(<Select label="Interface Wi-Fi" defaultValue="a" onChange={e=>{value=e.target.value;}}><option value="a">Adaptador A</option><option value="b">Adaptador B</option></Select>);
+   const control=screen.getByRole('combobox',{name:'Interface Wi-Fi'}) as HTMLSelectElement;
+   expect(control.tagName).toBe('SELECT');control.focus();expect(document.activeElement).toBe(control);
+   fireEvent.change(control,{target:{value:'b'}});expect(value).toBe('b');
+ });
+ it('blocks loading actions and labels progress',()=>{let clicks=0;render(<><Button loading onClick={()=>clicks++}>Salvar</Button><ProgressBar label="Exportação" value={120}/><Loader variant="anomaly" label="Analisando"/></>);const button=screen.getByRole('button',{name:'Processando…'}) as HTMLButtonElement;expect(button.disabled).toBe(true);fireEvent.click(button);expect(clicks).toBe(0);expect(screen.getByRole('progressbar',{name:'Exportação'}).getAttribute('value')).toBe('100');expect(screen.getByRole('status',{name:'Analisando'})).toBeTruthy();});
+ it('associates field errors, persistent labels and password visibility',()=>{render(<><Input label="E-mail" error="Informe um e-mail válido" hint="Institucional" required/><PasswordInput label="Senha" defaultValue="exemplo"/></>);const email=screen.getByLabelText(/E-mail/) as HTMLInputElement;expect(email.getAttribute('aria-invalid')).toBe('true');expect(email.getAttribute('aria-describedby')).toContain(screen.getByText('Informe um e-mail válido').id);const password=screen.getByLabelText('Senha') as HTMLInputElement;expect(password.type).toBe('password');fireEvent.click(screen.getByRole('button',{name:'Mostrar senha'}));expect(password.type).toBe('text');expect(password.value).toBe('exemplo');});
+ it('uses native selection and controlled slider',()=>{let change=0;render(<><Checkbox label="Metadados"/><Switch label="Notificações"/><Slider label="Intervalo" value={20} min={5} max={60} onChange={v=>change=v}/></>);fireEvent.click(screen.getByRole('checkbox',{name:'Metadados'}));expect((screen.getByRole('checkbox') as HTMLInputElement).checked).toBe(true);fireEvent.click(screen.getByRole('switch',{name:'Notificações'}));expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(true);fireEvent.change(screen.getByRole('slider'),{target:{value:'35'}});expect(change).toBe(35);});
+ it('distinguishes lack of data from safety',()=>{render(<><EmptyState kind="no-observations"/><StatusBadge>Sem anomalia</StatusBadge></>);expect(screen.getByText(/Isso não indica segurança/)).toBeTruthy();expect(screen.getByText('Sem anomalia').className).toContain('etd-tone-neutral');});
+ it('supports keyboard navigation in tabs',()=>{function Example(){const [tab,setTab]=useState('a');return <Tabs tabs={[{id:'a',label:'A',content:'Resumo'},{id:'b',label:'B',content:'Histórico'}]} value={tab} onChange={setTab}/>;}render(<Example/>);const first=screen.getByRole('tab',{name:'A'});first.focus();fireEvent.keyDown(first,{key:'ArrowRight'});const second=screen.getByRole('tab',{name:'B'});expect(second.getAttribute('aria-selected')).toBe('true');expect(document.activeElement).toBe(second);expect(screen.getByRole('tabpanel').textContent).toBe('Histórico');});
+ it('dismisses disclosure on Escape and restores focus',()=>{render(<ContextMenu actions={[{id:'details',label:'Detalhes',onSelect:()=>{}}]}/>);const button=screen.getByRole('button',{name:'Mais ações'});fireEvent.click(button);const item=screen.getByRole('button',{name:'Detalhes'});expect(document.activeElement).toBe(item);fireEvent.keyDown(item,{key:'Escape'});expect(screen.queryByRole('button',{name:'Detalhes'})).toBeNull();expect(document.activeElement).toBe(button);});
+ it('exposes tooltip description',()=>{render(<Tooltip text="Escore não é probabilidade"><Button>Ajuda</Button></Tooltip>);const btn=screen.getByRole('button',{name:'Ajuda'});expect(document.getElementById(btn.getAttribute('aria-describedby')! )?.textContent).toBe('Escore não é probabilidade');});
+ it('emits sort and paging intent, never sorts a server page itself',()=>{let sort='';let offset=-1;render(<><DataTable label="Redes" columns={[{key:'ssid',label:'SSID',render:(row:{id:string;ssid:string})=>row.ssid,sortable:true}]} rows={[{id:'1',ssid:'B'},{id:'2',ssid:'A'}]} rowKey={r=>r.id} sort={{key:'ssid',direction:'asc'}} onSort={s=>sort=s.direction}/><Pagination total={10} offset={3} limit={3} onChange={v=>offset=v}/></>);const table=screen.getByRole('table');expect(within(table).getAllByRole('cell').map(x=>x.textContent)).toEqual(['B','A']);fireEvent.click(screen.getByRole('button',{name:'SSID'}));expect(sort).toBe('desc');fireEvent.click(screen.getByRole('button',{name:'Próxima'}));expect(offset).toBe(6);});
+ it('keeps notification actions controlled',()=>{let marked='';render(<NotificationCenter items={[{id:'a',title:'Suspeita',read:false,tone:'warning'}]} onRead={id=>marked=id}/>);fireEvent.click(screen.getByRole('button',{name:'Notificações, 1 não lidas'}));fireEvent.click(screen.getByRole('button',{name:'Marcar como lida'}));expect(marked).toBe('a');});
+ it('publishes and dismisses toast',()=>{function Trigger(){const {notify}=useToast();return <Button onClick={()=>notify({title:'Concluído',tone:'success'})}>Publicar</Button>;}render(<ToastProvider><Trigger/></ToastProvider>);fireEvent.click(screen.getByRole('button',{name:'Publicar'}));expect(screen.getByRole('status').textContent).toContain('Concluído');fireEvent.click(screen.getByRole('button',{name:'Dispensar: Concluído'}));expect(screen.queryByText('Concluído')).toBeNull();});
+ it('does not replace missing chart values with zero',()=>{render(<ScientificChart type="line" title="Escore" seriesLabel="Escore" unit="adimensional" data={[{label:'A',value:0},{label:'B',value:null}]} threshold={{label:'Limiar',value:.5}}/>);expect(screen.getByText('Não disponível')).toBeTruthy();expect(screen.getByText('0 adimensional')).toBeTruthy();expect(screen.getByText(/Limiar: 0,5/)).toBeTruthy();});
+});

@@ -1,0 +1,145 @@
+{
+  "base": "Fase 02 / v23.17",
+  "phase": "03",
+  "status": "BIBLIOTECA_IMPLEMENTADA_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/package.json",
+      "action": "modified",
+      "before_sha256": "6110ebf5bb6f7fa3cddaebdc67d7f07049320ec425298bd2ed8e8d028eca47ee",
+      "after_sha256": "27bb6d98e12cccc81551743aa10ce54ecd006ccea2e9d47bcb556e1945edf45b"
+    },
+    {
+      "path": "apps/desktop/renderer/catalog.html",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "43c459c2e22ff60d9516152c00e548c046a69d37e66680992a8127b458b27425"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-components.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "fd9c440dd16df5d01fd849afba1c0443d4ee29247651c34049c0039ea285a544"
+    },
+    {
+      "path": "apps/desktop/renderer/src/catalog/Catalog.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "dc1f3649f315616088a49ac8657cf3f3004360aac00f427306c96659ade05b74"
+    },
+    {
+      "path": "apps/desktop/renderer/src/catalog/catalog.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "364ef75ed8763c0fb7543034893c4a2406af2d55633b9c5bb066811726457b0f"
+    },
+    {
+      "path": "apps/desktop/renderer/src/catalog/main.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "4992974214c70f332ae9e5ac38df93a1dbcaa72b538b12935947ecbf0cf893f4"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "f1a3adeb11b4b81cbdc2b5999628caab2d16d3a38e647726b9a18cdca5e4ca2a",
+      "after_sha256": "395bb9ee6c3b213ac9356fdf53a827242fdc3d3c5d0a14cd627ac968382a6539"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/LoadingState/LoadingState.tsx",
+      "action": "modified",
+      "before_sha256": "285e67e97e27c49aec49e1ed7bf349fd8309491ca85eb06bed54d2e771d30d99",
+      "after_sha256": "70ead7160ec08c3e76692fdd5b7360529e1dc5dff70beece40d4cfb151a1f794"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Pagination/Pagination.tsx",
+      "action": "modified",
+      "before_sha256": "2078279984b96dbba5dade4cdfb078cd7a56d08261c94552cd0c109f534d6787",
+      "after_sha256": "4325cc173fc29dbe7ca4f5db46b1d401a9537147b6af7ab3a27a67aa17720a66"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/actions.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "a2d9205cd6d54bbffb23b31ec60d047f110cdb327773cad5f06a9644b8d34af9"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/charts.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "7e3d4048d3ca506204f270f3853ed9584bd162fd8f12cf4d135c0f30f89b22ae"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/controls.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "f29aec16c09a6f30e6d672e2c12976ea1ee47e7064b86fecbb2b7060cda0bb3f"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/design-system.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "0ec57355c933613ff0e9d6f51ae61f95d9584e44c0934e9d9f2d6112531946ca"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/feedback.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "b0fa0e211169109c19bfae1122c76b5eb1976604b5ac4d71a129081c02372f8b"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/fields.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "f75ccd6023bea3a59c645a5fadb590a5034030f836549e800932d91cdca3a2ff"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/index.ts",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "7d96636f436e1f5733323b91851c82556f1dd1cac88ededa71f68b152d17604a"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/loading.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "d0b9a73f2a2dd69b85bf40ecdc047fda63152ab17c34b8a6797f7aa295aedb35"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/navigation.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "64efb549a7358f20aeb4309b0d1c0a1266bb67e7b96c5521d4ce2857b42df693"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/overlays.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "c41d92c0062e7f72b3968ac1c6e0569827872f653c0e48183afec48a775af6f5"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/surfaces.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "0fe1ad4cd5d5a9004d5495d120d3b61282fa1d2520f2460b15b9d8ff2e655f30"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/tables.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "ac0ff6fe7e62312f91794d9db172a90eb5a3190af97e3d762b721b6490a28630"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/tailwind.css",
+      "action": "modified",
+      "before_sha256": "ee8974096ea536e3d66c4bba6d0e063f0291afe310491fa27f541d749db21c75",
+      "after_sha256": "2051418eb45cc3315ff2bcd7b0fbc40e18fda95e5bab58369a24380f6fc63406"
+    },
+    {
+      "path": "apps/desktop/scripts/check-tailwind.cjs",
+      "action": "modified",
+      "before_sha256": "7cfc49985a5a81aaffc159a5629fec139c0e53e03499b5980488d16dab70d7f2",
+      "after_sha256": "21bf2b3023e3e70b934486d1858fd53bcdff317b271e6b1e84a152793b571af6"
+    }
+  ]
+}

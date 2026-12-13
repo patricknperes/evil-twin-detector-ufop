@@ -1,0 +1,39 @@
+/* No Preflight: the ETD native foundation owns the reset. Explicit component sources. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./primitives";
+@source "./design-system";
+@source "./components";
+@source "./layoutComponents";
+@source "./templates";
+@source "../catalog";
+@custom-variant dark (&:where([data-etd-theme="dark"], [data-etd-theme="dark"] *));
+
+@theme inline {
+  --color-etd-background: var(--etd-background);
+  --color-etd-surface: var(--etd-surface);
+  --color-etd-surface-muted: var(--etd-surface-muted);
+  --color-etd-sidebar: var(--etd-sidebar);
+  --color-etd-text: var(--etd-text);
+  --color-etd-text-secondary: var(--etd-text-secondary);
+  --color-etd-border: var(--etd-border);
+  --color-etd-control-border: var(--etd-control-border);
+  --color-etd-hover: var(--etd-hover);
+  --color-etd-selected: var(--etd-selected);
+  --color-etd-primary: var(--etd-primary);
+  --color-etd-primary-text: var(--etd-primary-text);
+  --color-etd-primary-hover: var(--etd-primary-hover);
+  --color-etd-focus: var(--etd-focus);
+  --color-etd-success: var(--etd-success);
+  --color-etd-success-bg: var(--etd-success-bg);
+  --color-etd-warning: var(--etd-warning);
+  --color-etd-warning-bg: var(--etd-warning-bg);
+  --color-etd-danger: var(--etd-danger);
+  --color-etd-danger-bg: var(--etd-danger-bg);
+  --color-etd-info: var(--etd-info);
+  --color-etd-info-bg: var(--etd-info-bg);
+  --font-sans: var(--etd-font-sans);
+  --font-mono: var(--etd-font-mono);
+  --radius-etd: var(--etd-radius);
+}

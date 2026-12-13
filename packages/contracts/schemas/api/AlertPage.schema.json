@@ -1,0 +1,122 @@
+{
+  "$defs": {
+    "AlertView": {
+      "additionalProperties": false,
+      "properties": {
+        "alert_id": {
+          "format": "uuid",
+          "title": "Alert Id",
+          "type": "string"
+        },
+        "analysis_id": {
+          "format": "uuid",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "observation_id": {
+          "format": "uuid",
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "created_at_utc": {
+          "format": "date-time",
+          "title": "Created At Utc",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "NEW",
+            "ACKNOWLEDGED",
+            "DISMISSED"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "acknowledged_at_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Acknowledged At Utc"
+        },
+        "model_version": {
+          "title": "Model Version",
+          "type": "string"
+        },
+        "reference_id": {
+          "format": "uuid",
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "message": {
+          "default": "Observação elegível com desvio acima do limiar. Não confirma ataque.",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alert_id",
+        "analysis_id",
+        "observation_id",
+        "created_at_utc",
+        "state",
+        "acknowledged_at_utc",
+        "model_version",
+        "reference_id",
+        "evidence"
+      ],
+      "title": "AlertView",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/AlertView"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "total": {
+      "title": "Total",
+      "type": "integer"
+    },
+    "unread": {
+      "title": "Unread",
+      "type": "integer"
+    },
+    "limit": {
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offset": {
+      "title": "Offset",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "items",
+    "total",
+    "unread",
+    "limit",
+    "offset"
+  ],
+  "title": "AlertPage",
+  "type": "object"
+}

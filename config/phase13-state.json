@@ -1,0 +1,42 @@
+{
+  "phase": "13",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "implemented": [
+    "Host-specific PyInstaller onedir backend build script with bundled Alembic migrations and feature schema",
+    "Electron app.isPackaged resource resolution and frozen child process launching without system Python",
+    "Bundled Electron main/preload build to resolve workspace runtime code and avoid shipping TypeScript sources",
+    "Electron-builder v26 NSIS x64 configuration for Windows and AppImage/DEB x64 for Linux",
+    "Capacitor Android debug/signed APK build orchestration, external release signing and optional verified frozen model assets",
+    "Per-user versioned public Supabase configuration without privileged server keys",
+    "Build-only SHA-256 inventory generated from nonempty binaries with file-format checks and a manifest-verified operator installation helper",
+    "Manual-only release pipeline held behind RUN_PHASE_15, plus Phase 13 static checks and prepared unit tests",
+    "Cumulative ZIP excludes release-staging, release-out, private model assets and signing keys"
+  ],
+  "blocked": [
+    "npm package-lock.json contains only workspaces, not resolved dependencies; npm ci and actual desktop/Android bundle cannot yet be confirmed",
+    "PyInstaller not installed in current environment; no frozen backend or Windows/Linux installers generated",
+    "Android SDK, Gradle wrapper JAR/installed Gradle, release keystore and physical Android not available; no APK generated",
+    "Windows signing certificate and deployed Supabase identity provider are external operator prerequisites",
+    "No approved real normal Wi-Fi dataset, trained model or mobile ONNX parity release exists; ML remains blocked",
+    "No actual desktop or Android install, launch, migration, app smoke test or signing verification was conducted"
+  ],
+  "gates": {
+    "windows_release_configuration": "IMPLEMENTADO_NAO_VALIDADO",
+    "linux_release_configuration": "IMPLEMENTADO_NAO_VALIDADO",
+    "android_apk_build_scripts": "IMPLEMENTADO_NAO_VALIDADO",
+    "python_frozen_backend_scripts": "IMPLEMENTADO_NAO_VALIDADO",
+    "immutable_local_model_versioning": "IMPLEMENTADO_NAO_VALIDADO",
+    "public_config_versioning": "IMPLEMENTADO_NAO_VALIDADO",
+    "real_binary_artifacts": "BLOQUEADO",
+    "desktop_build_runtime": "BLOQUEADO",
+    "android_device_validation": "BLOQUEADO",
+    "scientific_inference_release": "BLOQUEADO"
+  },
+  "app_installed": false,
+  "installers_built": false,
+  "apk_built": false,
+  "integration_tests_executed": false,
+  "signatures_verified": false,
+  "tests_executed": false,
+  "next_phase": "14 - Consolidation, complete one root README, final archive"
+}

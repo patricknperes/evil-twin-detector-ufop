@@ -1,0 +1,91 @@
+{
+  "base": "v23.17",
+  "redesign_phase": "01",
+  "status": "IMPLEMENTADO_AGUARDANDO_INSTALACAO_E_VALIDACAO",
+  "lockfile": "original; npm install required before npm ci",
+  "changes": [
+    {
+      "path": "apps/desktop/package.json",
+      "action": "modified",
+      "before_sha256": "2ad7a912f7d4e587e337256aa20d859e4a0700d72f9b93d32dc3370f765c7480",
+      "after_sha256": "e2be98f10d85e9fbd716fcc50f22b8dd7291be1a1382b283d9e2b9cb7a56954e"
+    },
+    {
+      "path": "apps/desktop/vite.config.ts",
+      "action": "modified",
+      "before_sha256": "cab66e1f8973cc4dd802319f5550e55929236a0c7fc9fc2977b42f433bbe52ac",
+      "after_sha256": "001937774914a9819285b2b3a03ca67d9237b04b0332b09f4e9644ac79e2ef26"
+    },
+    {
+      "path": "apps/desktop/renderer/tsconfig.json",
+      "action": "modified",
+      "before_sha256": "41eb741dbdab2237561584ee1b895bf3539e3be846c0de641227e3e492fa2e3a",
+      "after_sha256": "8e2aa35ed27bd0525fab2c0aac0885674b1782406a4b9ba89698d0f8c9d5aad6"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "b2c09392b54b66ba40bfdfa0ee333f07dcf335e2904e704982101041b32b6379",
+      "after_sha256": "cdf765ecaa5ae06993efb0b4dad87eb940ec9d4cc7a53e8759f06078a123a3bc"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/fonts/typography.ts",
+      "action": "modified",
+      "before_sha256": "5d768c982f4381fbfc02d1eaca949e98be318eb307e8f1acb66190fbb09e9fb4",
+      "after_sha256": "e62b0cdf77437383823b563f67e54296f9fd57bbe1d3c62c169b0aa81ce1ce4e"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/history-observability-v23.test.tsx",
+      "action": "modified",
+      "before_sha256": "b804a48e0e740bfb73bf67d5fb57b6e8022034e2c4f9b8b4760755d4de832233",
+      "after_sha256": "8aa134f6dd638f127bed1758e05043b313a9790790bcee91fdd7492f4473989e"
+    },
+    {
+      "path": "apps/desktop/tsconfig.json",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "458040b062366bc4d725130b91bf2efe92f3db7be5e9dc0001a66c56d88c968e"
+    },
+    {
+      "path": "apps/desktop/components.json",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "bd69ae9de9aa409320e0890df75a675d7e8af7bc46bbb609504470f73165517c"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/tailwind.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "03d7c71ebb21ec9b99e8ee5bcded322de511ee768e649de3b8e8f66460d7c13a"
+    },
+    {
+      "path": "apps/desktop/renderer/src/shared/utils/cn.ts",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "97348c3759bd711a5b330777a272dcf05701b5273190efe381371c6cae22a825"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/primitives/separator.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "4e8afe2b90027f51fb0e82d18d63ed392bf455469e5cb37e949b44856e762fec"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-foundation.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "5df584d0fdba86c6f69c6b7752a6b2b78795a28a45310969a24893f24597800d"
+    },
+    {
+      "path": "apps/desktop/scripts/check-tailwind.cjs",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "57859e9c9b40176f78f50d89983f7cb49ae21c5b4617532bc5c38a53ce07c405"
+    }
+  ],
+  "phase00_docs_preserved": [
+    "docs/redesign/ETD_Fase_00_Auditoria.md",
+    "docs/redesign/ETD_Fase_00_Inventario.json"
+  ],
+  "excluded_original_files": 40151
+}

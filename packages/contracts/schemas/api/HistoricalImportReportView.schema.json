@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "enum": [
+        "CSV",
+        "PDF"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "content_type": {
+      "title": "Content Type",
+      "type": "string"
+    },
+    "content_base64": {
+      "title": "Content Base64",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "content_type",
+    "content_base64",
+    "sha256"
+  ],
+  "title": "HistoricalImportReportView",
+  "type": "object"
+}

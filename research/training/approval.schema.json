@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independent dataset normality and licensing review; not an automatic approval",
+  "type": "object", "additionalProperties": false,
+  "required": ["status", "dataset_id", "records_sha256", "quality_sha256", "dataset_manifest_sha256", "reviewer", "reviewed_at_utc", "license_name", "license_evidence_url", "normality_label", "normality_verification_method", "normality_evidence_urls", "normality_review_notes", "verified_frequency_band", "atomic_scan_verified", "rssi_units_verified", "authorized_research_use"],
+  "properties": {
+    "status": {"const": "APPROVED_FOR_NORMAL_ONLY"},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "records_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "quality_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "dataset_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reviewer": {"type": "string", "minLength": 3},
+    "reviewed_at_utc": {"type": "string", "format": "date-time"},
+    "license_name": {"type": "string", "minLength": 3},
+    "license_evidence_url": {"type": "string", "format": "uri"},
+    "normality_label": {"const": "normal_documented"},
+    "normality_verification_method": {"enum": ["authorized_network_operator_confirmation", "documented_maintained_reference"]},
+    "normality_evidence_urls": {"type": "array", "minItems": 1, "items": {"type": "string", "format": "uri"}},
+    "normality_review_notes": {"type": "string", "minLength": 60},
+    "verified_frequency_band": {"type": "string", "minLength": 1},
+    "atomic_scan_verified": {"type": "boolean"},
+    "rssi_units_verified": {"const": true},
+    "authorized_research_use": {"const": true}
+  }
+}

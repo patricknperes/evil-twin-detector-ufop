@@ -1,0 +1,36 @@
+{
+  "version": "phase09-v1",
+  "provider": "Supabase Auth + database RLS + Edge Function",
+  "server_endpoint": "/functions/v1/etd-admin (JWT required)",
+  "roles": [
+    "USER",
+    "MASTER_ADMIN"
+  ],
+  "role_source": "public.etd_roles, server-written, not user_metadata or local SQLite",
+  "mfa": "Verified JWT aal2 and fresh Auth getUser required for every privileged operation",
+  "security": {
+    "rls_default": "deny_no_policies",
+    "privileged_tables": "service_role_only",
+    "service_key": "Edge environment only",
+    "offline_admin": "always_denied",
+    "bootstrap": "operator-only SQL, single first master, pre-verified TOTP",
+    "self_role_change": "denied",
+    "last_master_demotion": "denied",
+    "audit": "append-only table; authorized changes in SQL transaction; refusals best-effort logged from Edge"
+  },
+  "catalog": "Metadata review only; does not activate local model artifacts, which require scientific release",
+  "global_settings": "Centrally stored; enforcement by consumers belongs to later integration phases",
+  "deployment_dependencies": [
+    "Supabase project/URL/public client keys",
+    "Supabase CLI or SQL migration",
+    "Edge Function deployment + restricted environment service key",
+    "TOTP enrolled and verified",
+    "Operator bootstrap master user UUID",
+    "Google/email configuration from Phase 08"
+  ],
+  "documentation_urls": [
+    "https://supabase.com/docs/guides/auth/auth-mfa/totp",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security",
+    "https://supabase.com/docs/guides/functions/auth"
+  ]
+}

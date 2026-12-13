@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "default": false,
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "interface_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Interface Id"
+    },
+    "interval_seconds": {
+      "default": 180,
+      "maximum": 86400,
+      "minimum": 120,
+      "title": "Interval Seconds",
+      "type": "integer"
+    }
+  },
+  "title": "PeriodicSettings",
+  "type": "object"
+}

@@ -1,0 +1,48 @@
+{
+  "phase": "04",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "model_fitted": false,
+  "normal_test_evaluated": false,
+  "scope": {
+    "implemented": [
+      "Versioned cross-platform feature definitions with three explicit research profiles and eligibility reasons",
+      "Train-only feature quality/variance/correlation diagnostics and ablation preparation",
+      "Hash-bound independent normal-only provenance approval, source and split integrity gates",
+      "Model comparison: One-Class SVM and Isolation Forest, fixed seeds, train-fitted scaler only",
+      "Validation-only threshold quantile method=higher, strict score > threshold, tie handling",
+      "Normal-only false alerts, coverage, nominal Wilson interval and independent-session rates",
+      "Validation-only hypothetical feature perturbation sensitivity, not attack classification",
+      "Model selection using documented normal-only constraints without reading sealed test",
+      "Immutable private model/scaler/feature/reference/score/manifest outputs when actual training is authorized",
+      "Sealed independent normal-test evaluator with reviewer authorization and one-time access receipt",
+      "Prepared Android parity vectors and explicit unvalidated runtime compatibility",
+      "Prepared scientific unit tests; static-only validation and safe cumulative archive rules"
+    ],
+    "blocked": [
+      "No actual public or institutional normal dataset acquired, inspected and independently approved",
+      "No real model fitted, no scaler fitted and no numerical calibration or validation results generated",
+      "Independent normal test remains sealed and no test metrics exist",
+      "No Evil Twin attack dataset with confirmed ground truth; attack precision, recall, F1 and AUC unavailable",
+      "No ONNX export or Android numerical parity proof",
+      "Scientific and platform runtime validation scheduled after final ZIP"
+    ]
+  },
+  "gates": {
+    "dataset_source_integrity": "BLOQUEADO",
+    "license_and_normality_review": "BLOQUEADO",
+    "grouped_independent_split": "INCOMPLETO",
+    "train_and_calibrate": "BLOQUEADO",
+    "frozen_scientific_model": "BLOQUEADO",
+    "independent_test_normal": "BLOQUEADO",
+    "android_model_parity": "INCOMPLETO",
+    "integrated_application_validation": "INCOMPLETO"
+  },
+  "requirements": {
+    "M01": "BLOQUEADO",
+    "M06": "IMPLEMENTADO_NAO_VALIDADO",
+    "M07": "IMPLEMENTADO_NAO_VALIDADO",
+    "M09": "IMPLEMENTADO_NAO_VALIDADO"
+  },
+  "integration_policy": "Static-only checks until the final ZIP, except actual scientific scripts require genuine approved data",
+  "next_phase": "05 - frozen-model loading, desktop inference and persistent history; keep inference unavailable without a real approved model"
+}

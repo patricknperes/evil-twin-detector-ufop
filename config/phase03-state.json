@@ -1,0 +1,47 @@
+{
+  "phase": "03",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "scope": {
+    "present": [
+      "Real-publication/source-level candidate inventory (two Brazilian sources, one international)",
+      "Primary-source evidence links, collection provenance and redistribution warnings",
+      "Explicit feature availability matrix for sources and target platforms",
+      "Opt-in size-limited official Zenodo acquisition script with record-level license verification, hash and immutable raw receipt",
+      "Read-only ZIP archive structure probe for future format compatibility review",
+      "Strict CSV/JSONL field mapping with timezone, pseudonymization and absence reasons",
+      "Source-only quality metrics, validity/exclusion counts, field coverage and checksum provenance",
+      "AP/environment/session connected-component split planning with sealed normal-test assignment",
+      "Scientific governance regression tests prepared and static-check script"
+    ],
+    "not_present": [
+      "No external dataset was downloaded from this network-restricted environment",
+      "No dataset candidate approved as verified normal or used for training",
+      "No model fitting, threshold calibration, attack metrics or fabricated experimental results",
+      "No claim that publisher-documented columns exactly match raw files without inspection",
+      "No Android collector, authentication or desktop end-to-end validation"
+    ]
+  },
+  "source_assessments": {
+    "br_uff_scifi_2018": "REJECTED_INCOMPATIBLE_SCHEMA; redistribution prohibited without written authorization",
+    "br_telecom_zenodo_10482897": "REJECTED_INCOMPATIBLE_SCHEMA; modem quality fields not scanner observations",
+    "pt_uminho_zenodo_6646008": "PENDING_LICENSE_RAW_SCHEMA_AND_NORMALITY; potential variability research only"
+  },
+  "gates": {
+    "public_download": "BLOQUEADO",
+    "raw_data_inspection": "INCOMPLETO",
+    "source_license_confirmation": "INCOMPLETO",
+    "source_normality_verification": "INCOMPLETO",
+    "scientific_split_on_real_data": "INCOMPLETO",
+    "dataset_approved_for_training": "BLOQUEADO",
+    "model_training": "INCOMPLETO",
+    "integrated_app_validation": "INCOMPLETO"
+  },
+  "blocking_reasons": {
+    "public_download": "Working container has no DNS resolution to zenodo.org or raw.githubusercontent.com; code provides opt-in acquisition in connected environment",
+    "source_license_confirmation": "Individual Zenodo record license could not be extracted from web-rendered rights section; requires verification from official machine-readable record metadata",
+    "raw_data_inspection": "Cannot assert exact CSV structure, checksum or valid record counts without original files",
+    "source_normality_verification": "None of the reviewed publications independently verifies every AP as attack-free",
+    "scientific_split_on_real_data": "No inspected normal-labelled rows; strict grouping may block fewer than four independent components"
+  },
+  "integrated_execution_allowed_phase": "15"
+}

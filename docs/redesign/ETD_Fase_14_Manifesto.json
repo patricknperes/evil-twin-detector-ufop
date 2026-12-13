@@ -1,0 +1,73 @@
+{
+  "version": "ETD Redesign v1.0 RC",
+  "base": "Fase 13",
+  "status": "CANDIDATA_VALIDACAO_WINDOWS",
+  "changes": [
+    {
+      "path": "README.md",
+      "action": "modified",
+      "before_sha256": "ca257718d83d846b01b0defe63389bc3db25d2013801c44595316fb683c5c047",
+      "after_sha256": "3ad798f45401c405c62d7753b4bca23eeff294f6b100343200186e1b6bf208c1"
+    },
+    {
+      "path": "apps/android/web/src/auth.ts",
+      "action": "modified",
+      "before_sha256": "bbef7ea7f70e7bc9d42c64da2180f02c291055ceef45c312f3704ae5cef058a2",
+      "after_sha256": "9bb7987a56815472dc340fcee8e1cf791b552d33cdcd2a7bba66df0e8928ea97"
+    },
+    {
+      "path": "apps/desktop/renderer/src/App.tsx",
+      "action": "modified",
+      "before_sha256": "175d95f2b0ed350d42ab18a03d57ddf8140b5df7c76df1b7b6d3ef9c5fea0f26",
+      "after_sha256": "4e9f4f72aa4bb7d42e30ff4442ee2388c4cd0c7fd97e66eb7ac9686324446321"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-integration.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "cbe9dcbf89421c755cf7d8c17e7457dae975077f4b178a11420a2ed1bbd4210b"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/AuthTemplate/AuthSplash.tsx",
+      "action": "modified",
+      "before_sha256": "b04f922b11e4f3e567684be97628ac7c443fd9b6b5c380ffd35b6d21ebafa666",
+      "after_sha256": "883f85d438c266e95552df7acfef27a71922eaa7fc165e979afe55eed938581b"
+    },
+    {
+      "path": "docs/redesign/ETD_Fase_14_Evidencias.json",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "5da70c2b44f8aa84cac7ec8c9e84c2ba2a11d35cd686755444bab40d1d3df608"
+    },
+    {
+      "path": "docs/redesign/ETD_Fase_14_Implementacao.md",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "efb7aba49e78e5da087aca8529e7f13e7c77b52494b45d3dd25958d8d0729a2f"
+    },
+    {
+      "path": "docs/redesign/ETD_Roteiro_Validacao_Windows.md",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "c7967c1bf85bab2f90cdc221f15bb0225534901b7e22f351713815cdfba7463b"
+    },
+    {
+      "path": "scripts/check-redesign-dependencies.cjs",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "4e9a41638a57d18c994cd62f939d2ff902b040d83a44bb4ffbc6716630bfa730"
+    },
+    {
+      "path": "scripts/check_phase09_static.py",
+      "action": "modified",
+      "before_sha256": "98d9aa2921b36351c26d5e348f67225031d486b53612b4ba3f9ee68d65bacf44",
+      "after_sha256": "82c70b37a296f3eb515caf958a0327f4b1f0d2309d14358a649e745288988536"
+    },
+    {
+      "path": "scripts/validate-redesign-windows.ps1",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "d4fd64abc5e597256a83984fa84efd75b9f60d3df289fe36ac94262d337878a1"
+    }
+  ]
+}

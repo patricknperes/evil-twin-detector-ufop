@@ -1,0 +1,265 @@
+{
+  "base": "Fase 01 / v23.17",
+  "phase": "02",
+  "status": "IMPLEMENTADO_AGUARDANDO_INSTALACAO_E_VALIDACAO",
+  "changes": [
+    {
+      "path": "apps/desktop/electron/main.ts",
+      "action": "modified",
+      "before_sha256": "eaf7b46f8851c3e9574ad9af615c688578deb7fab2793900a6126319c6c6b4b1",
+      "after_sha256": "71d64e626c37f527a7b8a396384f5d05190283568dd99c61463927ad69fa1171"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "action": "modified",
+      "before_sha256": "e2be98f10d85e9fbd716fcc50f22b8dd7291be1a1382b283d9e2b9cb7a56954e",
+      "after_sha256": "6110ebf5bb6f7fa3cddaebdc67d7f07049320ec425298bd2ed8e8d028eca47ee"
+    },
+    {
+      "path": "apps/desktop/renderer/index.html",
+      "action": "modified",
+      "before_sha256": "f283c23403ae94971d781c1e6ea45d91f73b563b8bf7e853441b9ad9ec0bd8d8",
+      "after_sha256": "55943d91ffe0db972ae6fe8ed8d5d3aace4153374ceceb8d1013bb72c47b0502"
+    },
+    {
+      "path": "apps/desktop/renderer/public/brand/app-icon.ico",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "78cc18d8de384e3c0a90e2486d2d14a476fd7bbbb49f8dc62e9fba368b78fd75"
+    },
+    {
+      "path": "apps/desktop/renderer/public/brand/app-icon.png",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "5cba08acc25faba2c01d627201a022d9d76f5e8a3e3ec779b936fd61bde3f0d0"
+    },
+    {
+      "path": "apps/desktop/renderer/public/brand/app-icon.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "640add6a7311e2794097a6c5187755613084fc48201f5dc8993f01ec357d421d"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-tokens.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "2212cf9dfed30957ef245b5f244bdbfff342dbbb9c3c172b135a7de0f33a8c2c"
+    },
+    {
+      "path": "apps/desktop/renderer/src/app/AppProviders.tsx",
+      "action": "modified",
+      "before_sha256": "2c96cf48b12c4b2b4a6895f861deda49d070aa4f8b0b014283887c7e91b1e5c7",
+      "after_sha256": "1dba104b913f4476c825455ef6e3aaf4907f09e418ac33fda1bf127eefba9c6c"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "cdf765ecaa5ae06993efb0b4dad87eb940ec9d4cc7a53e8759f06078a123a3bc",
+      "after_sha256": "f1a3adeb11b4b81cbdc2b5999628caab2d16d3a38e647726b9a18cdca5e4ca2a"
+    },
+    {
+      "path": "apps/desktop/renderer/src/styles.css",
+      "action": "modified",
+      "before_sha256": "4433960fb01e2822331f80733bd5562f56da68ef2378286f30c5f9a22b2ab33f",
+      "after_sha256": "e0f098e4b6da64cfed2da6eed4d5e8b3053c3063b5f9992be6bcd79ed6ff36c4"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/horizontal-black.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "0b2e5ab1f6c125506f851ceb72b2a0738c16adbe3c0760c96ff01f4df9485e06"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/horizontal-white.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "f46ebcbc70750640887f9fc120e3e27ade556c7f2bca716cafc7f675bb2fe352"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/institutional-black.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "7b955a6cb7fd030d524b38832fea36dd25e9feaf57c4e683411f39110946e4fd"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/institutional-white.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "51ac7b6f163cbe957ede98adbd081d22796c1666a66a3dec759678d5fe1fe4fe"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/symbol-black.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "92692af0ac6c7a2f2e9f557cce973719f50b69aa35fe95f8b11ca3f1314581e4"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/symbol-white.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "e1bd7f00c66c10718b06391f5e331a8855ac16b89077a70e22df24b72748450d"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/tagline-black.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "8de6416748671992f7a9f2b85299a74f2c3348d85f808c0884911fdbe1a988f6"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/tagline-white.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "f16eff000984b4d6f0bd5d7914b29289a9ba33e0aa0d4db68e8aa9853f193463"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/vertical-black.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "d74ffacc701482dbde8ed2a4eb507d83c25f5a03a604b1f34ce080be653a5727"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/vertical-white.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "d941b40a7fc3a76487e063bf08835dee79e016669733ea4386e41a544b7c3aef"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/wordmark-black.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "fd47641af0baa4919726b3a37e087d7ee572cf4c8dc91a182ec01b78460271a8"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/assets/brand/wordmark-white.svg",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "960143cfc8f684b4b51bc60f38dde6f3d59fa7ed119c644fddcd79e900a2152b"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/BrandLogo/BrandLogo.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "839d4f04a8dc1477bc8c6412d654bf1b77273fbb31d0ca7742e96b007ea1b141"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Notice/NoticeStyles.tsx",
+      "action": "modified",
+      "before_sha256": "54029e13b64167ae8e930a4bbe2bbcabf9728f7faaa892e95d16dff48e45fe52",
+      "after_sha256": "cd9795c81b3ae11e71dcd9f62218ab96c36ee8199ab648eb540185991ddead28"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/StateTag/StateTagStyles.tsx",
+      "action": "modified",
+      "before_sha256": "bca803a57ddb3c6a022944debccc79f64407e79f1210cee79aef7902c2a69d3d",
+      "after_sha256": "02395d48b17caa5088fc2c011ca0c42bb9b564070feb91550180f621449fe632"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Sidebar/Sidebar.tsx",
+      "action": "modified",
+      "before_sha256": "a69dcf792591fa2f7b8197e104cc8b44d286d585a46f56bb9a8075a39d19fc67",
+      "after_sha256": "1f0698ada1cb2804b7f778f5143fa8c87e4d6406f504e11716939a50537b7bb6"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Sidebar/SidebarStyles.tsx",
+      "action": "modified",
+      "before_sha256": "afd06aeac8ac5981164bba21d75e21b2b50f7e712a60d4a1398063082db4a7d3",
+      "after_sha256": "0890818fb943a1c75fef1a49b9b7220587f04a76542a62c934a0c5ae46b81a16"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/colors/sysColors.ts",
+      "action": "modified",
+      "before_sha256": "9c742a494fa8f8bdb19a322d3ea2f59b8c898f00cd20223b7bd608995210d321",
+      "after_sha256": "6722935d81b2f889bce4afc949c9ab2769010a262862314ef68387f37d2e04d8"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/MuiButton.ts",
+      "action": "modified",
+      "before_sha256": "17b69fe3598d53bd124bcff267f6bac4f80d92f20fe0b7d309d493934ad66f7e",
+      "after_sha256": "8f3d79af329d60e7b26afaae62fc98d6ada0c7df2b335df7a573de55a1abfd11"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/MuiTextField.ts",
+      "action": "modified",
+      "before_sha256": "9f999bea428f75a6027804b36a6e42bea739e11f8405e7791063c5bcc20b92ff",
+      "after_sha256": "da4f5f0579228515e07dfc63af7b06b0a09e18dd8bd98b33bf4ae704de052177"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/fonts/sysFonts.ts",
+      "action": "modified",
+      "before_sha256": "8de9a7fd3d99d40e7353c56744c41fb0f344aab4625eb0b1ff7953781148745c",
+      "after_sha256": "e2e8fc74b71aba6ef228b33e7335335b2b81ff114e8104b1b28232b19e330945"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/sizing/sysSizes.ts",
+      "action": "modified",
+      "before_sha256": "cb65834a928bb5e8382a5904281c8b1a8015b601cd3d13774243a148f89d478f",
+      "after_sha256": "be59588702db9c7b6f05d68bb310a5b21752734b778dec73dd0ac81df8b2c6f5"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/styles.ts",
+      "action": "modified",
+      "before_sha256": "0565672951426b211865282379b09e8587c53bd1e62f06e57b78f737ae498b19",
+      "after_sha256": "d316a2563da1375cefdfc8d9b442b4d40f2a89753dbbe6fbf0a202ce0d7dfe20"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/theme.ts",
+      "action": "modified",
+      "before_sha256": "48e240dcc3c8bfe749bda6159c7a1afd7d7d50d818fb2573bcc0e00a82ccb8cd",
+      "after_sha256": "12366eb0d218757c6dfb63f564abefe3c3deccd48d3bb7ce8d09a02a59f002d5"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/tailwind.css",
+      "action": "modified",
+      "before_sha256": "03d7c71ebb21ec9b99e8ee5bcded322de511ee768e649de3b8e8f66460d7c13a",
+      "after_sha256": "ee8974096ea536e3d66c4bba6d0e063f0291afe310491fa27f541d749db21c75"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/AuthTemplate/AuthTemplate.tsx",
+      "action": "modified",
+      "before_sha256": "b1d05178c7f1d81997f9607f42bc79ac97f37fa1fd0e410c19abdd66e2264fd5",
+      "after_sha256": "3a5b03237070a2fd2d15b516bd89d8f515bfe3ab28e96eefb44cee6cb4bdf8e5"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/AuthTemplate/AuthTemplateStyles.tsx",
+      "action": "modified",
+      "before_sha256": "91be2399fce50874e2b21fc881c818a5eebefc8150584e7747e1d74cecd944d9",
+      "after_sha256": "4cede6bd17bdb920056e8ce47cb8a535cf6c27b850fa677c8cbe5cec5d4a8740"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/tokens/colors.ts",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "2f9d9277747b6ec47e442e656cd88403ddcd3bcd89d6ff87ec4f3c6434fa3a66"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/tokens/icons.ts",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "77c7876443756254d2411aa3e7524cbc971630d85584fe14c8702ab8a498c1d2"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/tokens/typography.ts",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "f477f2f12feb8cd6cb1d27c2d9da8b857a9ff82ff1508841dec54874c36d8dc0"
+    },
+    {
+      "path": "apps/desktop/scripts/check-tailwind.cjs",
+      "action": "modified",
+      "before_sha256": "57859e9c9b40176f78f50d89983f7cb49ae21c5b4617532bc5c38a53ce07c405",
+      "after_sha256": "7cfc49985a5a81aaffc159a5629fec139c0e53e03499b5980488d16dab70d7f2"
+    },
+    {
+      "path": "apps/desktop/vite.config.ts",
+      "action": "modified",
+      "before_sha256": "001937774914a9819285b2b3a03ca67d9237b04b0332b09f4e9644ac79e2ef26",
+      "after_sha256": "2b65b15284c5326841b5cf0680de2bc162de58849cf8f8685ef8cd47e9eddc9c"
+    },
+    {
+      "path": "release/electron-builder.yml",
+      "action": "modified",
+      "before_sha256": "6d8b5d189d35a7dab1d6390115db71184a761241bb0b6c6e99401a332c621d30",
+      "after_sha256": "a950c136606a037e8ad80cb93f87bbd3baecc69723c1a7d627d4e9a1b2269fa8"
+    }
+  ]
+}

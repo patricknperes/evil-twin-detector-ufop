@@ -1,0 +1,42 @@
+{
+  "phase": "14",
+  "archive_kind": "final",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "readme_count": 1,
+  "implemented": [
+    "Cumulative source reconciliation of M01–M15 with concrete code paths, limitations and Phase 15 evidence gates",
+    "Single root README with platform installation, configuration, scientific governance, admin controls, safety and operations",
+    "Final ZIP source packaging with redaction/exclusion of private data, credentials, generated scientific artifacts and binaries",
+    "Restored static regression-checker compatibility with final README without permitting intermediate README files",
+    "Phase 14 static integrity checker with consistency checks and no execution of the apps or functional test suite",
+    "Static CI updated to include Phase 14 checks; earlier phases remain part of cumulative validation"
+  ],
+  "blocked": [
+    "No approved and verified normal Wi-Fi dataset; no fitted and scientifically released model",
+    "npm lockfile still lacks resolved dependencies; developer/production TypeScript builds and npm ci remain blocked until regeneration and review",
+    "No Windows/Linux release installers or Android APK built or installed; PyInstaller, Android SDK/Gradle and hardware prerequisites unresolved",
+    "No deployed Supabase/Google login, RLS, MFA, or Master Admin bootstrap validated",
+    "Desktop SQLite isolation is per account but not encrypted at rest by the app",
+    "Monograph is separate from software ZIP and not yet produced; empirical results must not be invented",
+    "No Phase 15 functional, E2E, hardware, migration, scientific parity, or installation verification executed"
+  ],
+  "gates": {
+    "final_source_archive": "IMPLEMENTADO_NAO_VALIDADO",
+    "README_root": "IMPLEMENTADO_NAO_VALIDADO",
+    "M01_M15_traceability": "IMPLEMENTADO_NAO_VALIDADO",
+    "scientific_model": "BLOQUEADO",
+    "approved_dataset": "BLOQUEADO",
+    "npm_lockfile": "BLOQUEADO",
+    "real_installers": "BLOQUEADO",
+    "google_oauth_admin_live": "BLOQUEADO",
+    "integrated_validation": "BLOQUEADO",
+    "monograph": "INCOMPLETO"
+  },
+  "build_outputs_created": false,
+  "tests_executed": false,
+  "integrated_tests_executed": false,
+  "real_wifi_scans_executed": false,
+  "model_trained": false,
+  "monograph_completed": false,
+  "next_phase": "15 - Actual dependency resolution, compilation, installation, scientific validation, hardware tests and corrections"
+}

@@ -1,0 +1,63 @@
+name: Manual release packaging (Phase 15 only)
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Enter RUN_PHASE_15 after final ZIP and permission to validate'
+        required: true
+        type: string
+      target:
+        description: 'Unsigned evaluation build (never publish as signed production release)'
+        required: true
+        type: choice
+        options: [windows, linux, android-debug]
+permissions:
+  contents: read
+jobs:
+  package-evaluation:
+    if: ${{ inputs.confirmation == 'RUN_PHASE_15' }}
+    runs-on: ${{ inputs.target == 'windows' && 'windows-latest' || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    env:
+      ETD_ALLOW_UNSIGNED_WINDOWS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        if: ${{ inputs.target == 'android-debug' }}
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        if: ${{ inputs.target == 'android-debug' }}
+      - uses: gradle/actions/setup-gradle@v4
+        if: ${{ inputs.target == 'android-debug' }}
+        with:
+          gradle-version: '8.9'
+      - name: Install reviewed dependency graph (requires complete committed npm lockfile)
+        run: npm ci --no-audit --no-fund
+      - name: Install Python scientific/runtime packager dependencies
+        if: ${{ inputs.target != 'android-debug' }}
+        run: python -m pip install -e '.[science]' pyinstaller
+      - name: Build unsigned Windows evaluation artifacts
+        if: ${{ inputs.target == 'windows' }}
+        run: python scripts/build_release.py --target windows
+      - name: Build Linux evaluation artifacts
+        if: ${{ inputs.target == 'linux' }}
+        run: python scripts/build_release.py --target linux
+      - name: Build Android debug APK
+        if: ${{ inputs.target == 'android-debug' }}
+        run: python scripts/build_release.py --target android --variant debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-evaluation-${{ inputs.target }}
+          path: release-out/
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,110 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "scan_count": {
+      "title": "Scan Count",
+      "type": "integer"
+    },
+    "observation_count": {
+      "title": "Observation Count",
+      "type": "integer"
+    },
+    "analysis_count": {
+      "title": "Analysis Count",
+      "type": "integer"
+    },
+    "eligible_count": {
+      "title": "Eligible Count",
+      "type": "integer"
+    },
+    "suspicious_count": {
+      "title": "Suspicious Count",
+      "type": "integer"
+    },
+    "inconclusive_count": {
+      "title": "Inconclusive Count",
+      "type": "integer"
+    },
+    "alert_count": {
+      "title": "Alert Count",
+      "type": "integer"
+    },
+    "unread_alerts": {
+      "title": "Unread Alerts",
+      "type": "integer"
+    },
+    "instrumented_scans": {
+      "title": "Instrumented Scans",
+      "type": "integer"
+    },
+    "mean_end_to_end_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Mean End To End Ms"
+    },
+    "mean_inference_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Mean Inference Ms"
+    },
+    "coverage_ratio": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Coverage Ratio"
+    },
+    "historical_import_jobs": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Historical Import Jobs"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scan_count",
+    "observation_count",
+    "analysis_count",
+    "eligible_count",
+    "suspicious_count",
+    "inconclusive_count",
+    "alert_count",
+    "unread_alerts",
+    "instrumented_scans",
+    "mean_end_to_end_ms",
+    "mean_inference_ms",
+    "coverage_ratio",
+    "limitations"
+  ],
+  "title": "Overview",
+  "type": "object"
+}

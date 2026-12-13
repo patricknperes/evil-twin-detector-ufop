@@ -1,0 +1,992 @@
+{
+  "base": "v23.17",
+  "brand": "v12",
+  "source": "evil-twin-detector-2.0.zip",
+  "source_sha256": "f440b8eb3732d09f540583de94caa951c9cc08e133018a0328dc9053bffef170",
+  "status": "audit_complete_baseline_pending",
+  "production_files_changed": 0,
+  "renderer_files": [
+    {
+      "path": "apps/desktop/renderer/src/App.tsx",
+      "lines": 116,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "admin",
+        "admin.me",
+        "auth",
+        "auth.signOut",
+        "auth.status",
+        "getPreferences",
+        "runtimeStatus"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/accessibility-v23.test.tsx",
+      "lines": 57,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/auth-gate-phase15.test.tsx",
+      "lines": 31,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/authentication-v23.test.tsx",
+      "lines": 72,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/dashboard-v23.test.tsx",
+      "lines": 50,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/design-system-v23.test.tsx",
+      "lines": 32,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/desktop-pages.test.tsx",
+      "lines": 64,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/history-observability-v23.test.tsx",
+      "lines": 54,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/layout-v23.test.tsx",
+      "lines": 39,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/mfa-qr-phase15.test.ts",
+      "lines": 31,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/model-diagnostics-v23.test.tsx",
+      "lines": 43,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/operational-v23.test.tsx",
+      "lines": 53,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/protocol-handler-phase15.test.ts",
+      "lines": 55,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/resource-v23.test.tsx",
+      "lines": 41,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/scientific-collection-v16.test.tsx",
+      "lines": 116,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/secure-storage-platform-phase15.test.ts",
+      "lines": 49,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/settings-security-v23.test.tsx",
+      "lines": 46,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": true,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/app/AppProviders.tsx",
+      "lines": 43,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/app/routes.ts",
+      "lines": 13,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "lines": 14,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/authentication/AuthenticationPage.tsx",
+      "lines": 80,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/authentication/AuthenticationPageStyles.tsx",
+      "lines": 12,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/dashboard/DashboardPage.tsx",
+      "lines": 99,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "dashboard",
+        "modelState",
+        "scannerStatus",
+        "uiScans",
+        "wifiInterfaces"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/dashboard/DashboardPageStyles.tsx",
+      "lines": 16,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/dashboard/dashboardMetrics.ts",
+      "lines": 18,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/diagnostics/DiagnosticsPage.tsx",
+      "lines": 68,
+      "mui_or_emotion": true,
+      "data_grid": true,
+      "test": false,
+      "ipc_calls": [
+        "diagnostics",
+        "runtimeStatus",
+        "wifiInterfaces"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/diagnostics/DiagnosticsPageStyles.tsx",
+      "lines": 7,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/historicalImports/HistoricalImportsPage.tsx",
+      "lines": 168,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "imports.cancel",
+        "imports.details",
+        "imports.export",
+        "imports.list",
+        "imports.results",
+        "imports.start",
+        "imports.upload",
+        "modelState",
+        "referenceHistory"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/historicalImports/HistoricalImportsPageStyles.tsx",
+      "lines": 7,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/historicalImports/importColumns.tsx",
+      "lines": 28,
+      "mui_or_emotion": true,
+      "data_grid": true,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/history/HistoryPage.tsx",
+      "lines": 115,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "analysisDetails",
+        "analysisEvidence",
+        "uiAnalyses",
+        "uiScans"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/history/HistoryPageStyles.tsx",
+      "lines": 5,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/history/historyColumns.tsx",
+      "lines": 27,
+      "mui_or_emotion": true,
+      "data_grid": true,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/model/ModelPage.tsx",
+      "lines": 48,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "modelState",
+        "referenceHistory"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/model/ModelPageStyles.tsx",
+      "lines": 12,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/networks/NetworkPage.tsx",
+      "lines": 109,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "networkDetails",
+        "uiNetworks"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/networks/NetworkPageStyles.tsx",
+      "lines": 7,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/networks/networkColumns.tsx",
+      "lines": 35,
+      "mui_or_emotion": true,
+      "data_grid": true,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/observability/ObservabilityPage.tsx",
+      "lines": 147,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "alertPolicy",
+        "exportReport",
+        "handleAlert",
+        "observabilityAlerts",
+        "observabilityOverview",
+        "observabilityPerformance",
+        "saveAlertPolicy"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/observability/ObservabilityPageStyles.tsx",
+      "lines": 12,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/observability/observabilityData.tsx",
+      "lines": 42,
+      "mui_or_emotion": true,
+      "data_grid": true,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scans/ScanPage.tsx",
+      "lines": 137,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "cancelScan",
+        "configurePeriodic",
+        "scannerStatus",
+        "startScan",
+        "uiNetworks",
+        "uiScans",
+        "wifiInterfaces"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scans/ScanPageStyles.tsx",
+      "lines": 3,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scans/scanColumns.tsx",
+      "lines": 35,
+      "mui_or_emotion": true,
+      "data_grid": true,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/ScientificCollectionPage.tsx",
+      "lines": 191,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "configurePeriodic",
+        "getPeriodic",
+        "science.closeSession",
+        "science.createAP",
+        "science.createEnvironment",
+        "science.details",
+        "science.exportSession",
+        "science.list",
+        "science.startSession",
+        "wifiInterfaces"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/ScientificCollectionPageStyles.tsx",
+      "lines": 42,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/SessionProgress.tsx",
+      "lines": 34,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/scientificCollection/SessionProgressStyles.tsx",
+      "lines": 9,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/security/SecurityPage.tsx",
+      "lines": 21,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/security/SecurityPageStyles.tsx",
+      "lines": 29,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/settings/SettingsPage.tsx",
+      "lines": 89,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": [
+        "getPreferences",
+        "purgeHistory",
+        "savePreferences"
+      ]
+    },
+    {
+      "path": "apps/desktop/renderer/src/modules/settings/SettingsPageStyles.tsx",
+      "lines": 8,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/shared/constants/pagination.ts",
+      "lines": 1,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/shared/hooks/useResource.ts",
+      "lines": 43,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/shared/utils/errorMessage.ts",
+      "lines": 56,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/shared/utils/formatters.ts",
+      "lines": 19,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/DashboardPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/DiagnosticsPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/HistoricalImportsPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/HistoryPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/ModelPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/NetworkPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/ObservabilityPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/ScanPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/ScientificCollectionPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/SettingsPage.tsx",
+      "lines": 2,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/common.tsx",
+      "lines": 14,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/CountChart/CountChart.tsx",
+      "lines": 49,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/CountChart/CountChartStyles.tsx",
+      "lines": 8,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/DataTable/DataTable.tsx",
+      "lines": 21,
+      "mui_or_emotion": true,
+      "data_grid": true,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/DataTable/DataTableStyles.tsx",
+      "lines": 13,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Empty/Empty.tsx",
+      "lines": 8,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Empty/EmptyStyles.tsx",
+      "lines": 12,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Labeled/Labeled.tsx",
+      "lines": 5,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Labeled/LabeledStyles.tsx",
+      "lines": 7,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/LoadingState/LoadingState.tsx",
+      "lines": 6,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/LoadingState/LoadingStateStyles.tsx",
+      "lines": 4,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/MetricCard/MetricCard.tsx",
+      "lines": 7,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/MetricCard/MetricCardStyles.tsx",
+      "lines": 12,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Notice/Notice.tsx",
+      "lines": 12,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Notice/NoticeStyles.tsx",
+      "lines": 11,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/PageHeader/PageHeader.tsx",
+      "lines": 5,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/PageHeader/PageHeaderStyles.tsx",
+      "lines": 10,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Pagination/Pagination.tsx",
+      "lines": 12,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Pagination/PaginationStyles.tsx",
+      "lines": 7,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Section/Section.tsx",
+      "lines": 6,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/Section/SectionStyles.tsx",
+      "lines": 9,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/SignalStrength/SignalStrength.tsx",
+      "lines": 16,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/SignalStrength/SignalStrengthStyles.tsx",
+      "lines": 5,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/StateTag/StateTag.tsx",
+      "lines": 24,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/StateTag/StateTagStyles.tsx",
+      "lines": 10,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/TechnicalDetails/TechnicalDetails.tsx",
+      "lines": 8,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/components/TechnicalDetails/TechnicalDetailsStyles.tsx",
+      "lines": 11,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/OperationalLayout/OperationalLayoutStyles.tsx",
+      "lines": 16,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Sidebar/Sidebar.tsx",
+      "lines": 39,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Sidebar/SidebarStyles.tsx",
+      "lines": 60,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Topbar/Topbar.tsx",
+      "lines": 24,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Topbar/TopbarStyles.tsx",
+      "lines": 21,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/colors/sysColors.ts",
+      "lines": 55,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/MuiButton.ts",
+      "lines": 15,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/MuiSurfaces.ts",
+      "lines": 22,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/MuiTextField.ts",
+      "lines": 17,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/components/sysComponents.ts",
+      "lines": 9,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/fonts/sysFonts.ts",
+      "lines": 21,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/fonts/typography.ts",
+      "lines": 17,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/motion/sysTransitions.ts",
+      "lines": 3,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/sizing/sysSizes.ts",
+      "lines": 26,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/styles.ts",
+      "lines": 29,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/materialui/theme.ts",
+      "lines": 25,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/AuthTemplate/AuthTemplate.tsx",
+      "lines": 25,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/AuthTemplate/AuthTemplateStyles.tsx",
+      "lines": 33,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/DefaultTemplate/DefaultTemplate.tsx",
+      "lines": 37,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/DefaultTemplate/DefaultTemplateStyles.tsx",
+      "lines": 21,
+      "mui_or_emotion": true,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    },
+    {
+      "path": "apps/desktop/renderer/src/window.d.ts",
+      "lines": 6,
+      "mui_or_emotion": false,
+      "data_grid": false,
+      "test": false,
+      "ipc_calls": []
+    }
+  ]
+}

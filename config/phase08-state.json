@@ -1,0 +1,47 @@
+{
+  "phase": "08",
+  "deliverable_status": "IMPLEMENTADO_NAO_VALIDADO",
+  "implemented": [
+    "Supabase Auth SDK integration for password sign-up, mandatory email confirmation, sign-in and password update on desktop and Android",
+    "Google OAuth authorization code PKCE with external browser, exact eviltd deep-link callback, short-lived nonce and one-use verifier/code exchange",
+    "Password reset with email link and dedicated password-recovery state that cannot access scanning data until password update succeeds",
+    "Electron main-process auth IPC; renderer receives account state only, never access or refresh credentials",
+    "Desktop safeStorage encryption with restrictive profile file permissions and serialized session-storage writes; volatile fallback if encryption unavailable",
+    "Android native AndroidKeyStore AES/GCM session encryption, Supabase user-token verification in native HTTPS and 12-hour sealed offline trust",
+    "Account-scoped SQLite: separate Electron Python data directories and native Android SQLite databases per verified account",
+    "Session expiration, revoked-token response, local logout and offline limited mode; administrative permissions are not granted locally",
+    "Auth account screens in low-fidelity React shared UI and typed DTOs; native deep-link Android intent filter and Electron protocol registration",
+    "Prepared redirect security tests, Android encrypted-storage instrumented tests and phase08 static audit",
+    "Supabase operator configuration contract without credentials; project requirements and offline policy documented as machine-readable manifests"
+  ],
+  "blocked": [
+    "No operator-provided Supabase project URL and publishable key, hosted Auth configuration or SMTP/email confirmation configuration: real sign-up and password-recovery paths unverified",
+    "No Google OAuth client configuration or authorized redirect allowlist: real Google PKCE flow unverified",
+    "No packaged desktop protocol registration on supported operating systems or real Android deep-link device test: inbound redirects unverified",
+    "npm registry unavailable (offline ENOTCACHED); existing partial package-lock.json is not dependency-resolved; typecheck, bundle and production builds not verified",
+    "Android SDK, emulator/hardware and native dependencies unavailable: Gradle compile, Keystore behavior and deep-link callback not exercised",
+    "No online authenticated session exists for proving remote revoke behavior, account isolation and limited offline trust in production",
+    "Legacy Phase 07 single-file mobile SQLite data remains unassociated with a verified account; no unsafe automatic migration is performed",
+    "Server-side RBAC, MFA and MASTER_ADMIN provisioned credentials belong to Phase 09 and remain unimplemented",
+    "Full integration and device E2E deferred to the final validation phase; Phase 08 tests are prepared, not executed"
+  ],
+  "gates": {
+    "email_password_code": "IMPLEMENTADO_NAO_VALIDADO",
+    "google_oauth_pkce_code": "IMPLEMENTADO_NAO_VALIDADO",
+    "email_confirmation_recovery_code": "IMPLEMENTADO_NAO_VALIDADO",
+    "desktop_os_secure_storage": "IMPLEMENTADO_NAO_VALIDADO",
+    "android_keystore_secure_storage": "IMPLEMENTADO_NAO_VALIDADO",
+    "per_account_local_storage": "IMPLEMENTADO_NAO_VALIDADO",
+    "offline_trust_policy": "IMPLEMENTADO_NAO_VALIDADO",
+    "real_supabase_configuration": "BLOQUEADO",
+    "real_google_oauth_sign_in": "BLOQUEADO",
+    "android_build_and_device_test": "BLOQUEADO",
+    "master_admin_server_authorization": "INCOMPLETO",
+    "integrated_validation": "INCOMPLETO"
+  },
+  "external_auth_tested": false,
+  "google_oauth_verified": false,
+  "integrated_tests_executed": false,
+  "android_apk_built": false,
+  "next_phase": "09 - roles and server-side MASTER_ADMIN authorization"
+}

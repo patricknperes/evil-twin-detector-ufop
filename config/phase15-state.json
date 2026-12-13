@@ -1,0 +1,122 @@
+{
+  "phase": "15",
+  "date": "2026-11-22",
+  "validation_scope": "LINUX_LOCAL_ONLY",
+  "overall_status": "INCOMPLETO",
+  "source_archive": "evil-twin-detector-2.0-final.zip",
+  "validated_environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "node": "22.16.0",
+    "npm": "10.9.2"
+  },
+  "executed_checks": [
+    {
+      "id": "PYTHON_TEST_SUITE",
+      "status": "VALIDADO",
+      "command": "python -m pytest tests/unit tests/integration tests/scientific -q",
+      "passed": 82,
+      "failed": 0,
+      "skipped": 4,
+      "scope": "unit/integration/scientific Python, no live cloud or real Wi-Fi"
+    },
+    {
+      "id": "SQLITE_MIGRATIONS",
+      "status": "VALIDADO",
+      "evidence": "upgraded empty SQLite to 0005_observability; upgraded existing 0001_initial with backup; tested storage persistence"
+    },
+    {
+      "id": "FASTAPI_HTTP_LOOPBACK",
+      "status": "VALIDADO",
+      "command": "python scripts/phase15_smoke_local.py",
+      "evidence": "real HTTP 200 /health and scans/runtime; 401 without local token; disposable SQLite"
+    },
+    {
+      "id": "TYPESCRIPT_CONTRACTS",
+      "status": "VALIDADO",
+      "command": "npm run typecheck:contracts",
+      "evidence": "TypeScript compiler ran successfully with local global tsc"
+    },
+    {
+      "id": "STATIC_SOURCE",
+      "status": "VALIDADO",
+      "command": "python scripts/check_phase14_static.py",
+      "evidence": "all prior static phase scripts passed; 15 requirements traced"
+    },
+    {
+      "id": "PYTHON_EDITABLE_INSTALL",
+      "status": "VALIDADO",
+      "command": "python -m pip install -e . --no-deps --no-build-isolation",
+      "evidence": "editable package installed and backend/contracts import succeeded"
+    }
+  ],
+  "failed_or_blocked": [
+    {
+      "id": "NPM_DEPENDENCIES",
+      "status": "BLOQUEADO",
+      "evidence": "npm ping registry.npmjs.org failed EAI_AGAIN; npm cache empty; package-lock unresolved"
+    },
+    {
+      "id": "DESKTOP_TYPESCRIPT_BUILD",
+      "status": "BLOQUEADO",
+      "evidence": "npm run typecheck:desktop fails due to absent electron and node type declarations"
+    },
+    {
+      "id": "ANDROID_BUILD",
+      "status": "BLOQUEADO",
+      "evidence": "Android SDK, ADB, Gradle and Capacitor dependencies unavailable"
+    },
+    {
+      "id": "NATIVE_WINDOWS_LINUX_WIFI",
+      "status": "BLOQUEADO",
+      "evidence": "no Windows runtime or Wi-Fi-enabled Linux host; nmcli missing"
+    },
+    {
+      "id": "BINARY_RELEASE",
+      "status": "BLOQUEADO",
+      "evidence": "PyInstaller unavailable; no EXE, AppImage, DEB or APK built"
+    },
+    {
+      "id": "LIVE_AUTH_ADMIN",
+      "status": "BLOQUEADO",
+      "evidence": "no configured Supabase/Google OAuth test tenant, MFA and MASTER_ADMIN bootstrap; four tests skipped"
+    },
+    {
+      "id": "SCIENTIFIC_TRAINING",
+      "status": "BLOQUEADO",
+      "evidence": "no approved real normal dataset or trained release; no metric on real attacks"
+    },
+    {
+      "id": "ANDROID_PARITY",
+      "status": "BLOQUEADO",
+      "evidence": "no approved ONNX artifact, vectors or physical-device comparison"
+    },
+    {
+      "id": "E2E_HARDWARE",
+      "status": "INCOMPLETO",
+      "evidence": "Electron GUI, installer and physical device E2E not executed"
+    },
+    {
+      "id": "MONOGRAPH",
+      "status": "INCOMPLETO",
+      "evidence": "TCC II monograph is separate and not produced"
+    }
+  ],
+  "fixes": [
+    "Pytest import paths and importlib mode",
+    "Alembic revision through SQLAlchemy connection",
+    "SQLite migration commit via engine.begin",
+    "Foreign key insert ordering for analysis performance and reference approval",
+    "Reference approval audit event uses actual event time",
+    "Wilson interval boundary rounding",
+    "Contract TypeScript DOM types and NodeNext .js imports",
+    "Regression test for DB upgrade/backup",
+    "Reproducible real-loopback HTTP smoke script"
+  ],
+  "security_notes": "No live secrets, datasets, Wi-Fi observations or trained model are included in the source ZIP; production security has not been audited dynamically.",
+  "release_binaries_created": false,
+  "real_wifi_scans_executed": false,
+  "scientific_model_trained": false,
+  "external_auth_verified": false,
+  "hardware_e2e_executed": false
+}

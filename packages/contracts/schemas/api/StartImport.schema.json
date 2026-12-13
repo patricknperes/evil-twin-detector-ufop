@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "field_mapping": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 11,
+      "minProperties": 5,
+      "title": "Field Mapping",
+      "type": "object"
+    },
+    "reference_id": {
+      "format": "uuid",
+      "title": "Reference Id",
+      "type": "string"
+    },
+    "model_version": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "field_mapping",
+    "reference_id",
+    "model_version"
+  ],
+  "title": "StartImport",
+  "type": "object"
+}

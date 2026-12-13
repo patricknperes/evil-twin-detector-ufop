@@ -1,0 +1,67 @@
+{
+  "base": "Fase 03 / v23.17",
+  "phase": "04",
+  "status": "SHELL_IMPLEMENTADO_INTEGRACAO_PENDENTE",
+  "changes": [
+    {
+      "path": "apps/desktop/renderer/src/__tests__/layout-v23.test.tsx",
+      "action": "modified",
+      "before_sha256": "cb3f205b62c2b24a0d4e83ec3f725cee905d158892e798cff508b02e84d133c6",
+      "after_sha256": "3b14279cc669ae992bab0d579cc58f72f3b9fe9a1f06f83b721f6ed3fb5b7f25"
+    },
+    {
+      "path": "apps/desktop/renderer/src/__tests__/redesign-shell.test.tsx",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "4defeb5883c45452bd06e2de9a28b475065d1813c8a665a64d830e9f8980f7d3"
+    },
+    {
+      "path": "apps/desktop/renderer/src/main.tsx",
+      "action": "modified",
+      "before_sha256": "395bb9ee6c3b213ac9356fdf53a827242fdc3d3c5d0a14cd627ac968382a6539",
+      "after_sha256": "0ea7976a04d6140bac240ad8d676f1d3230b145c206dcf6962318a5ff4e50a66"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/design-system/navigation.tsx",
+      "action": "modified",
+      "before_sha256": "64efb549a7358f20aeb4309b0d1c0a1266bb67e7b96c5521d4ce2857b42df693",
+      "after_sha256": "58bfa16f74baaed5ab2ad7d4b852e405cb35f838f9fb5eaa263aac160c894708"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Sidebar/Sidebar.tsx",
+      "action": "modified",
+      "before_sha256": "1f0698ada1cb2804b7f778f5143fa8c87e4d6406f504e11716939a50537b7bb6",
+      "after_sha256": "dce545c5de5dd7395921f9194a1ba875403d009b6f72d24b97f9d94ec821f386"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/Topbar/Topbar.tsx",
+      "action": "modified",
+      "before_sha256": "df04be874706af675975f99205cc2aa5897ab682c8266eed801f251bb8f97a1d",
+      "after_sha256": "8ac6387c6bc0f23e6493aad6ab2d809e9f8b4cf32662ce4449bffc50d993a2b8"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/layoutComponents/application-shell.css",
+      "action": "added",
+      "before_sha256": null,
+      "after_sha256": "d85e5a619511b38e293b1c72e9c58ef613ff8e639c6c8291c745261e0097989e"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/tailwind.css",
+      "action": "modified",
+      "before_sha256": "2051418eb45cc3315ff2bcd7b0fbc40e18fda95e5bab58369a24380f6fc63406",
+      "after_sha256": "daf20533afefeca0b9e0543feac8a779b2db0092a4b88cbb5757fbc0ed9da51f"
+    },
+    {
+      "path": "apps/desktop/renderer/src/ui/templates/DefaultTemplate/DefaultTemplate.tsx",
+      "action": "modified",
+      "before_sha256": "5def121f57a9057610537239f5c041c576c8c8bc19baae9b13d57ce6773f68dc",
+      "after_sha256": "d605d778a4ad626aee193de614943b398baf6175dfd15f0c24329cd547b25f3c"
+    },
+    {
+      "path": "apps/desktop/scripts/check-tailwind.cjs",
+      "action": "modified",
+      "before_sha256": "21bf2b3023e3e70b934486d1858fd53bcdff317b271e6b1e84a152793b571af6",
+      "after_sha256": "7504eb027020fedda4e3da135799cd8ba89f8b4c49763fe5e41354b716f934ce"
+    }
+  ]
+}

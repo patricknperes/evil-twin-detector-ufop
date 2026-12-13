@@ -1,0 +1,172 @@
+/* Application-only composition of the approved DS. Pages retain their own scoped styles. */
+.etd-app-shell.etd-shell{grid-template-columns:auto minmax(0,1fr);border:0;border-radius:0;min-height:100vh;min-height:100dvh;background:var(--etd-background);align-items:start}
+.etd-app-shell.etd-app-shell-narrow{grid-template-columns:minmax(0,1fr)}
+.etd-app-shell .etd-shell-main{min-width:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;--etd-page-padding-top:var(--etd-spacing-xl,32px);--etd-page-padding-inline:var(--etd-spacing-page,40px);--etd-page-padding-bottom:var(--etd-spacing-bottom,64px)}
+.etd-app-shell .etd-shell-body{padding:0;min-width:0;display:flex;flex-direction:column;flex:1}
+.etd-app-sidebar.etd-nav{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;width:240px;max-width:100%;border-radius:0;padding:16px 12px 12px;gap:12px;min-height:0;overflow:hidden}
+.etd-app-sidebar.etd-nav-compact{width:72px;padding-inline:8px}
+.etd-app-sidebar .etd-nav-logo{width:120px;flex-shrink:0;margin:10px 8px 14px}
+.etd-app-sidebar.etd-nav-compact .etd-nav-logo{width:36px;margin:10px auto 14px}
+.etd-app-sidebar nav{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;gap:4px;overflow:auto;padding:3px;scrollbar-width:auto}
+.etd-app-sidebar .etd-nav-item{flex-shrink:0;overflow-wrap:anywhere}
+.etd-app-sidebar .etd-nav-item span{min-width:0}
+.etd-app-account{flex-shrink:0;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--etd-border);padding-top:8px;min-width:0}
+.etd-app-account-text{display:grid;gap:2px;font-size:.75rem;line-height:1.5;overflow-wrap:anywhere;color:var(--etd-text-secondary);padding:4px 6px}
+.etd-app-account-text strong{color:var(--etd-text);font-weight:600}
+button.etd-app-signout{justify-content:flex-start;width:100%;padding-inline:8px;text-align:left}
+.etd-nav-compact button.etd-app-signout{justify-content:center}
+button.etd-app-collapse{width:100%}
+.etd-app-topbar.etd-navbar{position:sticky;top:0;z-index:10;display:flex;gap:8px 16px;min-height:64px;padding:10px 24px;background:var(--etd-surface)}
+.etd-app-topbar .etd-navbar-heading,.etd-app-topbar .etd-navbar-actions{min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.etd-app-topbar .etd-navbar-heading{flex:1 1 160px}.etd-app-topbar .etd-navbar-heading strong{min-width:0;font-size:1rem;font-weight:600}
+.etd-app-breadcrumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}
+.etd-app-breadcrumb-root{font-size:.875rem;font-weight:400;color:var(--etd-text-secondary)}.etd-app-breadcrumb-divider{color:var(--etd-text-secondary);flex-shrink:0}
+.etd-app-session-tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;line-height:1.5;padding:5px 8px;border:1px solid var(--etd-border);border-radius:6px;overflow-wrap:anywhere}
+.etd-app-session-tag{color:var(--etd-warning);background:var(--etd-warning-bg)}
+.etd-app-theme{min-width:112px}.etd-app-theme .etd-field{display:flex;align-items:center;gap:6px}.etd-app-theme .etd-field label{font-size:.75rem}.etd-app-theme select.etd-control{font-size:.875rem;width:auto;min-height:44px;padding:6px 8px}
+.etd-app-main{width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:16px;padding:var(--etd-page-padding-top,32px) var(--etd-page-padding-inline,40px) var(--etd-page-padding-bottom,64px);overflow-wrap:anywhere;scroll-margin-top:110px}
+.etd-app-main:focus-visible{outline-offset:-2px}.etd-app-footer{padding:12px 24px;border-top:1px solid var(--etd-border);color:var(--etd-text-secondary);font-size:.75rem;line-height:1.5;overflow-wrap:anywhere}
+.etd-app-skip{position:fixed;inset-inline-start:8px;top:8px;z-index:1600;padding:12px;background:var(--etd-primary);color:var(--etd-primary-text);border-radius:8px;transform:translateY(-200%);max-width:calc(100% - 16px)}.etd-app-skip:focus{transform:none}
+.etd-app-drawer:not([open]){display:none}.etd-app-drawer{position:fixed;inset:0 auto 0 0;margin:0;padding:0;width:min(320px,calc(100vw - 24px));height:100vh;height:100dvh;max-height:none;max-width:100%;border:0;border-inline-end:1px solid var(--etd-border);background:var(--etd-surface);color:var(--etd-text);overflow:hidden}
+.etd-app-drawer::backdrop{background:rgba(0,0,0,.5)}.etd-app-drawer-inner{height:100%;display:flex;flex-direction:column;min-height:0}.etd-app-drawer-inner>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--etd-border)}.etd-app-drawer-inner>header h2{font-size:1rem;margin:0}.etd-app-drawer .etd-app-sidebar.etd-nav{position:static;flex:1;width:100%;height:auto;min-height:0;border:0;padding:10px 12px}.etd-app-drawer .etd-nav-logo{width:120px;margin:4px 8px 8px}
+@media(max-width:1100px){.etd-app-topbar.etd-navbar{padding-inline:16px}.etd-app-breadcrumb-root,.etd-app-breadcrumb-divider{display:none}.etd-app-footer{padding-inline:20px}}
+@media(max-width:800px){.etd-app-topbar.etd-navbar{position:static;padding:8px 16px}.etd-app-topbar .etd-navbar-heading{flex:1 1 100%}.etd-app-topbar .etd-navbar-actions{width:100%}.etd-app-main{scroll-margin-top:0}.etd-app-footer{padding-inline:16px}}
+@media(max-height:520px){.etd-app-sidebar.etd-nav{gap:4px;padding-block:8px}.etd-app-sidebar .etd-nav-logo{margin-block:4px 8px}.etd-app-account{gap:0}.etd-app-account-text{max-height:64px;overflow:auto}.etd-app-topbar.etd-navbar{position:static}}
+
+/* Original sidebar, grouped navigation, animated logo crossfade. */
+.etd-app-sidebar.etd-nav{transition:width 220ms cubic-bezier(.2,.7,.2,1),background-color 180ms ease,border-color 180ms ease}
+.etd-app-topbar .etd-navbar-heading>button{flex-shrink:0}
+.etd-app-drawer[open]{animation:etd-drawer-enter 200ms ease-out both}
+@keyframes etd-drawer-enter{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.etd-app-sidebar.etd-nav,.etd-nav-brand>img,.etd-nav-group-label,.etd-nav-label{transition:none}.etd-app-drawer[open]{animation:none}}
+
+.etd-app-sidebar .etd-nav-brand{height:52px}
+.etd-app-drawer .etd-nav-brand{height:42px}
+
+/* Header across both columns; breadcrumb starts below it. */
+.etd-app-shell.etd-shell{grid-template-rows:auto minmax(0,1fr);align-items:start;--etd-app-header-height:64px}
+.etd-app-shell>.etd-app-topbar{grid-column:1/-1;grid-row:1;position:sticky;top:0;z-index:50;width:100%;height:var(--etd-app-header-height);padding:8px 20px;flex-wrap:nowrap;box-shadow:0 1px 4px #0001}
+.etd-app-shell .etd-shell-main{min-height:calc(100dvh - var(--etd-app-header-height));grid-column:2;grid-row:2}
+.etd-app-shell-narrow .etd-shell-main{grid-column:1}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav{top:var(--etd-app-header-height);height:calc(100dvh - var(--etd-app-header-height));padding:10px 10px 12px;background:var(--etd-surface)}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav-compact{width:64px;padding-inline:7px}
+.etd-app-topbar .etd-navbar-heading{flex:1 1 auto;flex-wrap:nowrap;gap:12px}.etd-app-topbar .etd-navbar-actions{flex:0 0 auto;flex-wrap:nowrap;gap:6px;width:auto}
+.etd-header-logo{width:150px;max-height:42px;object-fit:contain}.etd-account-avatar{display:inline-grid;place-items:center;border-radius:50%;background:var(--etd-selected);color:var(--etd-text);font-size:.75rem;font-weight:600;width:32px;height:32px;flex-shrink:0}
+.etd-app-topbar .etd-navbar-actions>.etd-menu:last-child>button{width:auto;padding-inline:6px;gap:5px}.etd-account-menu .etd-app-account-text{padding:10px;min-width:210px;border-bottom:1px solid var(--etd-border);overflow-wrap:anywhere}
+.etd-app-sidebar button.etd-nav-item{min-height:42px;padding-inline:10px;position:relative}.etd-app-sidebar button.etd-nav-item[aria-current=page]::before{content:'';position:absolute;inset-block:5px;inset-inline-start:0;width:3px;border-radius:3px;background:var(--etd-primary)}
+.etd-app-sidebar.etd-nav-compact button.etd-nav-item{padding-inline:0}
+button.etd-nav-group-toggle{background:transparent;border:0;min-height:32px;padding:3px 8px;color:var(--etd-text-secondary);font-size:.75rem;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:4px}button.etd-nav-group-toggle[aria-expanded=false] svg{transform:rotate(-90deg)}
+.etd-app-main{gap:var(--etd-spacing-xl,32px)}.etd-app-footer{padding:5px 16px;min-height:28px;text-align:center;font-size:.6875rem}
+.etd-breadcrumb{height:34px;min-height:34px;padding:0 20px;background:var(--etd-surface);border-bottom:1px solid var(--etd-border);color:var(--etd-text-secondary);font-size:.75rem;overflow:hidden}.etd-breadcrumb ol{list-style:none;margin:0;padding:0;min-width:0}.etd-breadcrumb li{min-width:0}.etd-breadcrumb li svg{flex-shrink:0}.etd-breadcrumb li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.etd-breadcrumb [aria-current=page]{font-weight:600;color:var(--etd-text)}.etd-breadcrumb button.etd-btn,.etd-breadcrumb li>button{width:auto;min-width:30px;min-height:28px;padding:2px 5px;background:transparent;border:0;font-size:inherit;color:inherit}
+.etd-bottom-nav{position:sticky;bottom:0;grid-column:1;z-index:40;background:var(--etd-surface);display:flex;border-top:1px solid var(--etd-border);padding:4px 8px;gap:4px}.etd-bottom-nav button.etd-btn{flex:1;min-width:0;flex-direction:column;gap:2px;font-size:.6875rem;padding:5px;min-height:50px}.etd-bottom-nav button[aria-current=page]{background:var(--etd-selected);font-weight:600}
+@media(max-width:800px){.etd-app-shell>.etd-app-topbar{padding:6px 8px}.etd-app-topbar .etd-navbar-heading{flex:1 1 auto;gap:4px}.etd-app-topbar .etd-navbar-actions{width:auto;gap:2px}.etd-app-session-tag{font-size:.625rem;max-width:95px;white-space:normal}.etd-header-logo{width:100px}.etd-breadcrumb{padding-inline:14px}}
+@media(max-width:460px){.etd-app-topbar .etd-app-session-tag{display:none}.etd-app-topbar .etd-navbar-actions button.etd-btn-icon{min-width:36px;width:36px}.etd-app-topbar .etd-navbar-actions>.etd-menu:last-child>button{width:auto}.etd-header-logo{width:82px}.etd-app-topbar .etd-navbar-heading>button{min-width:38px;width:38px}}
+
+.etd-app-topbar .etd-app-session-tag{max-width:185px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.etd-app-topbar .etd-navbar-heading strong{min-width:0}.etd-app-topbar .etd-navbar-heading strong img{max-width:100%}.etd-bottom-nav{grid-row:3}.etd-app-shell-narrow .etd-shell-main{min-height:calc(100dvh - var(--etd-app-header-height) - 59px)}
+@media(max-width:800px){.etd-app-topbar .etd-app-session-tag{max-width:94px}}@media(max-width:460px){.etd-app-topbar .etd-app-session-tag{display:none}}
+
+.etd-session-short{display:none}@media(max-width:460px){.etd-app-topbar .etd-app-session-tag{display:block;max-width:96px}.etd-session-full{display:none}.etd-session-short{display:inline}}
+
+
+/* Header toggle and compact rail share a 32px center line (64px rail). */
+.etd-app-shell.etd-shell{--etd-nav-rail-width:64px;--etd-nav-control-width:44px;--etd-nav-control-inset:calc((var(--etd-nav-rail-width) - var(--etd-nav-control-width))/2)}
+.etd-app-shell>.etd-app-topbar{padding-inline-start:var(--etd-nav-control-inset)}
+.etd-app-shell:not(.etd-app-shell-narrow) .etd-app-topbar .etd-navbar-heading>button{width:var(--etd-nav-control-width);min-width:var(--etd-nav-control-width);padding:0}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav{padding-inline:10px}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav nav{padding-inline:0;gap:4px}
+.etd-app-sidebar.etd-nav-submenus button.etd-nav-item{padding-inline:12px;min-height:44px}
+.etd-app-sidebar.etd-nav-submenus button.etd-nav-child{padding-inline-start:26px}
+.etd-app-sidebar.etd-nav-submenus button.etd-nav-parent[data-active=true]{position:relative}
+.etd-app-sidebar.etd-nav-compact button.etd-nav-parent[data-active=true]::before{content:'';position:absolute;inset-block:5px;inset-inline-start:0;width:3px;border-radius:3px;background:var(--etd-primary)}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav-compact{width:var(--etd-nav-rail-width);padding-inline:var(--etd-nav-control-inset) calc(var(--etd-nav-control-inset) - 1px)}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav-compact nav{padding-inline:0;scrollbar-width:auto;overflow-x:hidden}
+.etd-app-sidebar.etd-nav-compact button.etd-nav-item{width:var(--etd-nav-control-width);min-width:var(--etd-nav-control-width);padding-inline:0}
+.etd-app-sidebar.etd-nav-compact button.etd-nav-item:focus-visible{outline-offset:-2px}
+
+
+/* Breadcrumb belongs to the page canvas, not a separate header strip. */
+.etd-breadcrumb{background:transparent;border:0;padding-block:0;min-height:34px;height:34px}
+.etd-breadcrumb li>button.etd-btn{padding-inline:0;min-width:24px;min-height:28px;justify-content:flex-start}
+.etd-app-shell .etd-shell-main{background:var(--etd-background)}
+/* Shared content gutters; keep the breadcrumb in the page surface. */
+.etd-app-shell .etd-shell-main > .etd-breadcrumb{padding-inline:var(--etd-page-padding-inline)}
+/* The filled current item replaces the disconnected marker; keep the icon axis unchanged. */
+.etd-app-sidebar.etd-nav-submenus button.etd-nav-item[aria-current=page]::before,
+.etd-app-sidebar.etd-nav-submenus.etd-nav-compact button.etd-nav-parent[data-active=true]::before{content:none}
+/* No disconnected marker on a parent with a visible selected child. */
+.etd-app-sidebar.etd-nav-submenus button.etd-nav-parent[data-active=true]::before{content:none}
+/* Only width animates. Fixed left inset and 20px icon keep the 32px axis. */
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav{padding-inline-start:var(--etd-nav-control-inset)}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav-compact{padding-inline-start:var(--etd-nav-control-inset)}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav-submenus button.etd-nav-item:not(.etd-nav-child){min-width:var(--etd-nav-control-width);justify-content:flex-start;padding-inline-start:12px}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav-compact button.etd-nav-item{padding-inline-end:0}
+.etd-app-topbar .etd-navbar-heading>button.etd-btn{transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}
+.etd-app-topbar .etd-navbar-heading>button.etd-btn:active:not(:disabled){transform:none}
+.etd-app-topbar .etd-navbar-heading>button.etd-btn>svg{animation:none;transition:none}
+
+
+/* Compact identity in the account trigger; full values remain in its disclosure. */
+button.etd-btn.etd-account-trigger{width:auto;min-width:44px;max-width:100%;padding:4px 8px;gap:8px;text-align:start;justify-content:flex-start}
+.etd-account-summary{display:grid;gap:1px;min-width:0;max-width:180px;flex:0 1 auto;text-align:start;line-height:1.25}
+.etd-account-summary>strong,.etd-account-summary>span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.etd-account-name{font-size:.8125rem;font-weight:600;color:var(--etd-text)}
+.etd-account-role{font-size:.75rem;font-weight:400;color:var(--etd-text-secondary)}
+.etd-account-menu.etd-disclosure-panel{min-width:min(240px,calc(100vw - 16px));max-width:min(360px,calc(100vw - 16px))}
+.etd-account-menu .etd-app-account-text{min-width:0;max-height:none;overflow-wrap:anywhere;padding:var(--etd-spacing-md,16px);gap:var(--etd-spacing-xxs,4px)}
+.etd-account-menu-identity{display:flex;align-items:flex-start;gap:var(--etd-spacing-annotation,3px);min-width:0}
+.etd-account-menu-identity strong{font-size:var(--etd-type-label-size,.875rem);font-weight:500;overflow-wrap:anywhere}
+.etd-account-profile-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--etd-text-secondary);cursor:default;margin-top:1px}
+.etd-account-profile-admin{color:var(--etd-text-secondary)}
+.etd-app-topbar .etd-navbar-actions>.etd-menu:last-child>button.etd-account-trigger{padding:4px 8px;gap:8px}
+@media(max-width:800px){.etd-app-topbar .etd-account-summary{max-width:120px}}
+@media(max-width:460px){.etd-app-topbar .etd-account-summary{max-width:72px}.etd-app-topbar .etd-navbar-actions>.etd-menu:last-child>button.etd-account-trigger{gap:4px;padding-inline:4px}}
+
+/* Full-width institutional footer, independent of the sidebar. */
+.etd-app-shell.etd-shell{grid-template-rows:auto minmax(0,1fr) auto;--etd-app-footer-height:40px}
+.etd-app-shell .etd-shell-main,.etd-app-shell-narrow .etd-shell-main{min-height:0;align-self:stretch}
+/* Constrain the sticky rail to the content row, not the entire shell.
+   The footer remains a full-width grid item beneath both columns. */
+.etd-app-shell>.etd-app-sidebar-slot{grid-column:1;grid-row:2;align-self:stretch;min-width:0;min-height:0;background:var(--etd-surface)}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav{height:max(0px,calc(100dvh - var(--etd-app-header-height) - var(--etd-app-footer-height)));max-height:100%;contain:size}
+.etd-app-footer{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:0;background:var(--etd-primary);color:var(--etd-primary-text);font-size:.75rem;line-height:1.5;font-weight:500;text-align:center;overflow-wrap:anywhere}
+.etd-app-shell>.etd-app-footer{grid-column:1/-1;grid-row:3;align-self:end;min-width:0;width:100%;position:relative;z-index:1}
+.etd-app-shell.etd-app-shell-narrow{grid-template-rows:auto minmax(0,1fr) auto auto}
+.etd-app-shell>.etd-bottom-nav{grid-row:4}
+
+/* One initial from the authenticated display name. */
+.etd-account-avatar{background:var(--etd-primary);color:var(--etd-primary-text);font-size:1rem;font-weight:600}
+
+/* The creation action has clearance even at the document end. */
+.etd-app-main:has(.etd-fab-slot .etd-fab){padding-bottom:var(--etd-page-padding-bottom,64px)}
+.etd-app-main button.etd-fab{bottom:calc(var(--etd-app-footer-height,40px) + 24px);right:var(--etd-page-padding-inline,40px)}
+.etd-app-shell-narrow .etd-app-main button.etd-fab{bottom:calc(var(--etd-app-footer-height,40px) + 59px + 24px);right:16px}
+@media(max-width:800px){.etd-app-main button.etd-fab{right:16px}}
+
+/* Contextual headers extend only through the main content gutters. Hidden workspaces do not affect the current page. */
+.etd-app-main:has(.etd-featured-card:not([hidden] *)){padding-block-start:0}
+.etd-app-main .etd-featured-card{margin-inline:calc(-1 * var(--etd-page-padding-inline));width:auto;align-self:stretch;border-radius:0}
+.etd-app-main .etd-featured-card[data-sticky=true]{top:var(--etd-app-header-height,64px)}
+@media(max-width:800px){.etd-app-shell .etd-shell-main{--etd-page-padding-inline:var(--etd-spacing-md,16px)}}
+@media(max-height:440px){.etd-app-main .etd-featured-card[data-sticky=true]{top:auto}}
+
+/* Institutional footer belongs to main content, not the sidebar. */
+.etd-app-shell.etd-shell{grid-template-rows:auto minmax(0,1fr)}
+.etd-app-shell.etd-app-shell-narrow{grid-template-rows:auto minmax(0,1fr) auto}
+.etd-app-shell>.etd-bottom-nav{grid-row:3}
+.etd-app-shell>.etd-app-sidebar-slot>.etd-app-sidebar.etd-nav{height:max(0px,calc(100dvh - var(--etd-app-header-height)));max-height:100%}
+.etd-shell-main>.etd-app-footer{flex:0 0 auto;width:100%;min-width:0}
+
+
+/* Sticky-footer layout in normal flow, not position:fixed.
+   Grow only the body wrapper on short pages, never the cards or tables.
+   Preserve the 64px minimum clearance on long pages and keep the footer
+   inside the responsive main column, above the narrow bottom navigation. */
+.etd-app-shell .etd-shell-main{--etd-page-padding-bottom:64px}
+.etd-app-shell .etd-shell-body{flex:1 0 auto}
+.etd-app-main,.etd-app-main:has(.etd-fab-slot .etd-fab){flex:0 0 auto;padding-block-end:var(--etd-page-padding-bottom);position:relative}
+.etd-app-main :is(.etd-flat-section,.etd-workspace,.etd-workspace-list,.etd-workspace-detail,.etd-workspace-tabs,.etd-workspace-stack,.etd-monitor,.etd-r2210-list){margin-block-end:0;padding-block-end:0;min-height:0;align-content:start}
+.etd-app-main .etd-fab-slot{position:absolute;inline-size:0;block-size:0;inset:auto;min-height:0;margin:0;padding:0}
+.etd-app-main :is(.etd-monitor,.etd-flat-section,.etd-workspace-list,.etd-workspace-stack,.etd-workspace-detail,.etd-lab23-stack)>:last-child:not(.etd-card):not(.etd-fab-slot):not(.etd-table-section){margin-block-end:0}
+/* A fixed action is positioned just above the footer band when it is in view. */
+.etd-app-main button.etd-fab{bottom:var(--etd-fab-bottom,50px)}
+.etd-app-shell-narrow .etd-app-main button.etd-fab{bottom:var(--etd-fab-bottom,109px)}

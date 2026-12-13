@@ -1,0 +1,7 @@
+# Scientific-only environment; reproduce the exact installed versions used by a real run.
+# This is the known compatible version set in the authoring environment; not proof of platform builds.
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3
+jsonschema==4.26.0

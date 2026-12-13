@@ -1,0 +1,28 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, act } from '@testing-library/react';
+import type { AuthStatus } from '@etd/contracts';
+import { AppProviders } from '../app/AppProviders';
+import { visibleRoutes, type Route } from '../app/routes';
+import { DefaultTemplate } from '../ui/templates/DefaultTemplate/DefaultTemplate';
+const auth: AuthStatus = { mode:'OFFLINE_LIMITED',account:null,role:'USER',reason_code:null,verified_at_utc:null,offline_trust_until_utc:null };
+const originalBridge=Object.getOwnPropertyDescriptor(window,'etd');
+const originalMatch=Object.getOwnPropertyDescriptor(window,'matchMedia');
+const originalShow=Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype,'showModal');
+const originalClose=Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype,'close');
+function restore(target:object,key:string,descriptor?:PropertyDescriptor){if(descriptor)Object.defineProperty(target,key,descriptor);else Reflect.deleteProperty(target,key);}
+afterEach(()=>{cleanup();localStorage.clear();restore(window,'matchMedia',originalMatch);restore(window,'etd',originalBridge);restore(HTMLDialogElement.prototype,'showModal',originalShow);restore(HTMLDialogElement.prototype,'close',originalClose);});
+function viewport(initial:boolean){let narrow=initial;const listeners=new Set<()=>void>();Object.defineProperty(window,'matchMedia',{configurable:true,value:(query:string)=>({media:query,get matches(){return query==='(max-width: 800px)'&&narrow;},addEventListener:(_event:string,fn:()=>void)=>{if(query==='(max-width: 800px)')listeners.add(fn);},removeEventListener:(_event:string,fn:()=>void)=>listeners.delete(fn)})});
+  // jsdom does not implement the native dialog top layer; actual modal behavior is checked in Chromium.
+  Object.defineProperty(HTMLDialogElement.prototype,'showModal',{configurable:true,value:function(this:HTMLDialogElement){this.setAttribute('open','');}});
+  Object.defineProperty(HTMLDialogElement.prototype,'close',{configurable:true,value:function(this:HTMLDialogElement){this.removeAttribute('open');}});
+  return (next:boolean)=>act(()=>{narrow=next;listeners.forEach(fn=>fn());});
+}
+function mount(route:Route='dashboard',admin=false){const navigate=vi.fn(),signOut=vi.fn();const items=admin?visibleRoutes('AUTHENTICATED',{role:'MASTER_ADMIN',aal:'aal2',mfa_required:false}):visibleRoutes('OFFLINE_LIMITED',null);
+  const view=render(<AppProviders><DefaultTemplate items={items} route={route} auth={auth} onNavigate={navigate} onSignOut={signOut} serviceState="online" serviceError={null}><h1>Conteúdo</h1></DefaultTemplate></AppProviders>);return {...view,navigate,signOut};}
+describe('ETD redesign shell',()=>{
+  it('opens a narrow drawer, restores focus on Escape and does not overwrite wide preference',()=>{viewport(true);localStorage.setItem('etd.appearance.sidebarCollapsed','true');mount();const trigger=screen.getByRole('button',{name:'Abrir menu principal'});trigger.focus();fireEvent.click(trigger);const dialog=screen.getByRole('dialog',{name:'Menu principal'});expect(dialog.hasAttribute('open')).toBe(true);expect(document.activeElement).toBe(screen.getByRole('button',{name:'Fechar menu principal'}));fireEvent(dialog,new Event('cancel',{cancelable:true}));expect(dialog.hasAttribute('open')).toBe(false);expect(document.activeElement).toBe(trigger);expect(localStorage.getItem('etd.appearance.sidebarCollapsed')).toBe('true');});
+  it('closes the drawer and focuses content when selecting a route',()=>{viewport(true);const {navigate}=mount();fireEvent.click(screen.getByRole('button',{name:'Abrir menu principal'}));fireEvent.click(screen.getByRole('button',{name:'Monitoramento'}));fireEvent.click(screen.getByRole('button',{name:'Varreduras'}));expect(navigate).toHaveBeenCalledWith('scan');expect(document.querySelector('dialog[open]')).toBeNull();expect(document.activeElement).toBe(screen.getByRole('main'));});
+  it('closes a drawer when widening and restores the persisted compact sidebar',()=>{const resize=viewport(true);localStorage.setItem('etd.appearance.sidebarCollapsed','true');mount();fireEvent.click(screen.getByRole('button',{name:'Abrir menu principal'}));resize(false);expect(document.querySelector('dialog[open]')).toBeNull();expect(screen.getByRole('button',{name:'Expandir menu lateral'})).toBeTruthy();expect(screen.queryByRole('button',{name:'Abrir menu principal'})).toBeNull();});
+  it('renders only supplied routes and retains the sign-out action in a narrow drawer',()=>{viewport(true);const {signOut,navigate}=mount('dashboard',true);fireEvent.click(screen.getByRole('button',{name:'Abrir menu principal'}));fireEvent.click(screen.getByRole('button',{name:'Administração'}));expect(navigate).toHaveBeenCalledWith('admin');fireEvent.click(screen.getByRole('button',{name:'Abrir menu principal'}));fireEvent.click(screen.getByRole('button',{name:'Laboratório'}));expect(screen.getByRole('button',{name:'Importações'})).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'Sair'}));expect(signOut).toHaveBeenCalledOnce();});
+  it('exposes the server count and links to existing reports',async()=>{viewport(false);Object.defineProperty(window,'etd',{configurable:true,value:{observabilityAlerts:vi.fn().mockResolvedValue({items:[],total:0,unread:0,limit:5,offset:0})}});const {navigate}=mount();fireEvent.click(await screen.findByRole('button',{name:'Notificações, 0 não lidas'}));expect(screen.getByText('Nenhum alerta novo')).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'Ver todas as notificações'}));expect(navigate).toHaveBeenCalledWith('observability');expect(screen.queryByRole('region',{name:'Central de notificações'})).toBeNull();});
+});

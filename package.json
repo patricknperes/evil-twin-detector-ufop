@@ -1,0 +1,50 @@
+{
+  "name": "evil-twin-detector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Defensive Wi-Fi monitoring and anomaly detection - academic project",
+  "workspaces": [
+    "apps/desktop",
+    "apps/android",
+    "packages/contracts"
+  ],
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "typecheck:contracts": "tsc --project packages/contracts/tsconfig.json --noEmit",
+    "check:environment": "python3 scripts/check_environment.py",
+    "check:structure": "python3 scripts/check_structure.py",
+    "check:schemas": "python3 scripts/export_contract_schemas.py --check",
+    "typecheck:desktop": "npm --workspace @etd/desktop run typecheck",
+    "build:desktop": "npm --workspace @etd/desktop run build",
+    "dev:desktop": "npm --workspace @etd/desktop run dev",
+    "typecheck:android": "npm --workspace @etd/android run typecheck",
+    "build:android:web": "npm --workspace @etd/android run build:web",
+    "sync:android": "npm --workspace @etd/android run sync:android",
+    "check:phase07": "python3 scripts/check_phase07_static.py",
+    "check:phase08": "python3 scripts/check_phase08_static.py",
+    "check:phase13": "python3 scripts/check_phase13_static.py",
+    "release:windows": "python3 scripts/build_release.py --target windows",
+    "release:linux": "python3 scripts/build_release.py --target linux",
+    "release:android:debug": "python3 scripts/build_release.py --target android --variant debug",
+    "release:android:signed": "python3 scripts/build_release.py --target android --variant signed",
+    "check:phase14": "python3 scripts/check_phase14_static.py"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "esbuild": "^0.25.12"
+  },
+  "allowScripts": {
+    "@tailwindcss/oxide@4.1.10": true,
+    "electron@45.5.0": true,
+    "electron-winstaller@5.4.0": true,
+    "esbuild@0.25.12": true
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "11.0.10"
+  },
+  "author": "Patrick Peres Nicolini"
+}

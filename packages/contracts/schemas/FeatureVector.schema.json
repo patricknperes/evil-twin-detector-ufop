@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "EligibilityStatus": {
+      "enum": [
+        "ELIGIBLE",
+        "INSUFFICIENT_CONTEXT",
+        "INCOMPATIBLE_SCHEMA",
+        "MISSING_REQUIRED_FEATURE",
+        "COLLECTION_ERROR"
+      ],
+      "title": "EligibilityStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "observation_id": {
+      "format": "uuid",
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "reference_id": {
+      "format": "uuid",
+      "title": "Reference Id",
+      "type": "string"
+    },
+    "feature_schema_version": {
+      "minLength": 1,
+      "title": "Feature Schema Version",
+      "type": "string"
+    },
+    "eligibility": {
+      "$ref": "#/$defs/EligibilityStatus"
+    },
+    "values": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Values",
+      "type": "object"
+    },
+    "missing_reasons": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Missing Reasons",
+      "type": "object"
+    }
+  },
+  "required": [
+    "observation_id",
+    "reference_id",
+    "feature_schema_version",
+    "eligibility",
+    "values"
+  ],
+  "title": "FeatureVector",
+  "type": "object"
+}

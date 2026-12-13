@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "PeriodicSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "interface_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interface Id"
+        },
+        "interval_seconds": {
+          "default": 180,
+          "maximum": 86400,
+          "minimum": 120,
+          "title": "Interval Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "PeriodicSettings",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "platform": {
+      "enum": [
+        "WINDOWS",
+        "LINUX"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "service_available": {
+      "title": "Service Available",
+      "type": "boolean"
+    },
+    "active_scan_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Active Scan Id"
+    },
+    "active_interface_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Active Interface Id"
+    },
+    "collector_status": {
+      "title": "Collector Status",
+      "type": "string"
+    },
+    "collector_reason_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Collector Reason Code"
+    },
+    "permissions_status": {
+      "title": "Permissions Status",
+      "type": "string"
+    },
+    "permissions_reason_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Permissions Reason Code"
+    },
+    "last_scan_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Last Scan Id"
+    },
+    "periodic": {
+      "$ref": "#/$defs/PeriodicSettings"
+    }
+  },
+  "required": [
+    "platform",
+    "service_available",
+    "active_scan_id",
+    "active_interface_id",
+    "collector_status",
+    "collector_reason_code",
+    "permissions_status",
+    "permissions_reason_code",
+    "last_scan_id",
+    "periodic"
+  ],
+  "title": "ScannerState",
+  "type": "object"
+}

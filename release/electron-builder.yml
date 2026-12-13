@@ -1,0 +1,48 @@
+appId: br.ufop.eviltd.desktop
+electronVersion: 45.5.0
+productName: Evil Twin Detector
+artifactName: "${productName}-${version}-${os}-${arch}.${ext}"
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+files:
+  - dist-electron/**
+  - dist-renderer/**
+  - package.json
+  - academic-evaluation.json
+extraResources:
+  - from: resources-runtime/backend
+    to: backend
+    filter:
+      - "**/*"
+protocols:
+  - name: Evil Twin Detector Authentication
+    schemes:
+      - eviltd
+win:
+  icon: dist-renderer/brand/app-icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  perMachine: false
+  include: ../../release/installer.nsh
+linux:
+  icon: dist-renderer/brand/app-icon.png
+  category: Network
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+deb:
+  depends:
+    - libgtk-3-0
+    - libnss3
+    - libasound2
+    - libxss1
+publish: null

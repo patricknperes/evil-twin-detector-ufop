@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "deleted_scans": {
+      "title": "Deleted Scans",
+      "type": "integer"
+    },
+    "deleted_observations": {
+      "title": "Deleted Observations",
+      "type": "integer"
+    },
+    "deleted_analyses": {
+      "title": "Deleted Analyses",
+      "type": "integer"
+    },
+    "cutoff_utc": {
+      "format": "date-time",
+      "title": "Cutoff Utc",
+      "type": "string"
+    }
+  },
+  "required": [
+    "deleted_scans",
+    "deleted_observations",
+    "deleted_analyses",
+    "cutoff_utc"
+  ],
+  "title": "PurgeResult",
+  "type": "object"
+}

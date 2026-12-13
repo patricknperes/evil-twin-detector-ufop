@@ -1,0 +1,23 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { App } from './App';
+import { AppProviders } from './app/AppProviders';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import './ui/tailwind.css';
+import './styles.css';
+import './ui/design-system/design-system.css';
+import './ui/layoutComponents/application-shell.css';
+import './ui/templates/AuthTemplate/auth-shell.css';
+import './modules/dashboard/dashboard.css';
+import './ui/design-system/monitoring.css';
+import './modules/observability/alerts/alerts.css';
+import './modules/scientificCollection/scientific-collection.css';
+import './modules/historicalImports/historical-imports.css';
+import './modules/model/model.css';
+import './ui/design-system/remaining-pages.css';
+import './modules/laboratory/laboratory.css';
+
+const element = document.getElementById('root');
+if (!element) throw new Error('Renderer root element is missing');
+createRoot(element).render(<React.StrictMode><AppProviders><App /></AppProviders></React.StrictMode>);

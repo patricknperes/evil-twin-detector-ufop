@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "reference_id": {
+      "format": "uuid",
+      "title": "Reference Id",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "context_id": {
+      "minLength": 1,
+      "title": "Context Id",
+      "type": "string"
+    },
+    "ssid": {
+      "title": "Ssid",
+      "type": "string"
+    },
+    "allowed_bssids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Bssids",
+      "type": "array"
+    },
+    "expected_security": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expected Security",
+      "type": "array"
+    },
+    "approved_by": {
+      "minLength": 1,
+      "title": "Approved By",
+      "type": "string"
+    },
+    "approved_at_utc": {
+      "format": "date-time",
+      "title": "Approved At Utc",
+      "type": "string"
+    },
+    "frozen": {
+      "title": "Frozen",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reference_id",
+    "version",
+    "context_id",
+    "ssid",
+    "allowed_bssids",
+    "expected_security",
+    "approved_by",
+    "approved_at_utc",
+    "frozen"
+  ],
+  "title": "TrustedReference",
+  "type": "object"
+}
