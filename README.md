@@ -211,4 +211,8 @@ Projeto de Trabalho de Conclusão de Curso II, associado à monografia *Desenvol
 
 ## Licença e disponibilidade
 
-A licença do código próprio ainda está em definição. As dependências e materiais de terceiros permanecem sujeitos aos seus respectivos termos. A publicação do código e a disponibilização do instalador estão condicionadas à conclusão da revisão de direitos, dados científicos, privacidade e configuração de distribuição.
+O código-fonte próprio e a documentação de software de titularidade de Patrick Peres Nicolini são licenciados sob a [MIT License](LICENSE), inclusive os trechos próprios da versão 1.0.0 identificada pelo commit `8754f13`.
+
+As licenças e os avisos de terceiros permanecem aplicáveis aos respectivos componentes. A licença MIT do código próprio não concede direitos sobre marcas institucionais, logotipos, ilustrações, dados de pesquisa, modelos ou outros materiais de terceiros. Consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) para informações sobre o escopo e as pendências da distribuição binária.
+
+A disponibilização pública do instalador permanece condicionada à conclusão da revisão de direitos, licenças de terceiros, privacidade e configuração de distribuição.
