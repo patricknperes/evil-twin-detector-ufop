@@ -1,10 +1,11 @@
+import { ResearchUnavailable } from './ResearchUnavailable';
 import { useState, useRef, useEffect } from 'react';
 import type { WifiObservation } from '@etd/contracts';
 import type { NetworkDetails } from '../../../../electron/preload';
 import type { ExperimentalEvidenceRow } from '../../../../electron/experimental-ipc';
 import { Button } from '../../ui/design-system/actions';
 import { MonitoringNotice, MonitoringSection } from '../../ui/design-system/monitoring';
-import { replayLocal, R19_SCOPE, hasResearchBundle, RESEARCH_BUNDLE_UNAVAILABLE } from '../../shared/utils/r19Research';
+import { replayLocal, R19_SCOPE, hasResearchBundle } from '../../shared/utils/r19Research';
 import { dateTime } from '../../shared/utils/formatters';
 
 // This is a bounded replay of records already stored in the active profile.
@@ -47,7 +48,7 @@ export function R19HistoryPanel({details}:{details:NetworkDetails}){
     }catch(e){if(live.current)setError(e instanceof Error?e.message:'Consulta não confirmada.');}
     finally{if(live.current)setBusy(false);}
   }
-  if(!hasResearchBundle())return <MonitoringSection title="Avaliação experimental do histórico local"><MonitoringNotice kind="info">{RESEARCH_BUNDLE_UNAVAILABLE}</MonitoringNotice><p>{R19_SCOPE}</p></MonitoringSection>;
+  if(!hasResearchBundle())return <MonitoringSection title="Avaliação experimental do histórico local"><ResearchUnavailable/></MonitoringSection>;
   const tail=result?.report.results.at(-1);
   return <MonitoringSection title="Avaliação experimental do histórico local">
     <p><strong>Random Forest · avaliação experimental de rádio</strong></p>

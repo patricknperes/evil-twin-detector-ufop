@@ -9,9 +9,10 @@ import { useWorkspaceVisible, useWorkspaceEnabled } from '../../ui/design-system
 import type { ExperimentalEvidenceRow } from '../../../../electron/experimental-ipc';
 import { DataTable, type Column } from '../../ui/design-system/tables';
 import { Button } from '../../ui/design-system/actions';
-import { StatusBadge, type Tone } from '../../ui/design-system/feedback';
+import { ContextualAlerts, StatusBadge, type Tone } from '../../ui/design-system/feedback';
 import { MonitoringNotice } from '../../ui/design-system/monitoring';
 import { InfoDisclosure } from '../../ui/design-system/overlays';
+import { SectionHeader } from '../../ui/design-system/SectionHeader';
 import { dateTime } from '../../shared/utils/formatters';
 import { errorMessage } from '../../shared/utils/errorMessage';
 
@@ -137,29 +138,29 @@ function EvidenceQuery<Row extends {id:string}>({observations,rows,columns,label
   const indications=evidenceRows.filter(r=>r.candidate?.analysis.eligibility==='ELIGIBLE'&&r.candidate.analysis.results.one_class_svm?.state==='ANOMALY_INDICATION').length;
   const singleSummary=renderSummary&&observations.length===1;
   const item=singleSummary?result?.get(observations[0].observation_id):undefined;
-  const researchControls=<>
-    {canAuto&&session&&<div className="etd-r2301-research-section"><h3>Análise automática</h3>
-      <ConsentControl label="Analisar automaticamente os APs autorizados nesta sessão administrativa" checked={session.enabled} disabled={busy} onChange={e=>session.setEnabled(e.target.checked)}/>
-      <details className="etd-r2209-technical"><summary>Sobre a análise automática</summary><p className="etd-monitor-hint">O modelo experimental verificado é carregado ao iniciar o serviço autorizado. Marque para analisar os APs autorizados nas páginas e nos detalhes, sem repetir resultados. A opção vale até sair da conta ou perder o acesso administrativo; não roda em segundo plano. Uma solicitação já iniciada pode terminar.</p></details>
-    </div>}
+  const researchCaution="A ausência de indícios não garante segurança. Uma divergência não confirma ataque. Os resultados experimentais não alteram o histórico nem os alertas oficiais.";
+  const researchModal=workspace&&!singleSummary&&!allowInference;
+  const automaticHelp="O modelo experimental verificado é carregado ao iniciar o serviço autorizado. Marque para analisar os APs autorizados nas páginas e nos detalhes, sem repetir resultados. A opção vale até sair da conta ou perder o acesso administrativo; não roda em segundo plano. Uma solicitação já iniciada pode terminar.";
+  const evidenceHelp=<>{automatic&&<p className="etd-monitor-hint">Consulta ao abrir a seleção. Com a opção ativa, pode calcular resultados experimentais ausentes. A exportação é sempre uma nova consulta somente leitura.</p>}{canAnalyze&&<p className="etd-monitor-hint">O botão de execução individual registra ou atualiza o resultado experimental apenas para AP autorizado em varredura concluída.</p>}</>;
+  const researchInformation=<><p>Ferramentas experimentais restritas à sessão administrativa.</p><p>{researchCaution}</p>{canAuto&&<p>{automaticHelp}</p>}{evidenceHelp}</>;
+  const researchControls=<div className={`etd-research-controls${researchModal?' etd-research-controls-modal':''}`}>
+    {canAuto&&session&&<SectionHeader className="etd-research-auto" headingLevel={3} title="Análise automática" subtitle="Analisar automaticamente os APs autorizados nesta sessão administrativa." actions={<>{!researchModal&&<InfoDisclosure label="Como as evidências são consultadas">{evidenceHelp}</InfoDisclosure>}<div className="etd-research-toggle"><span className="etd-caption">{session.enabled?"Ativada":"Desativada"}</span><ConsentControl className="etd-research-consent" label="Analisar automaticamente os APs autorizados nesta sessão administrativa" checked={session.enabled} disabled={busy} onChange={e=>session.setEnabled(e.target.checked)}/></div></>}/> }
+    <div className="etd-research-action-group"><div className="etd-research-action-row"><Button variant="secondary" disabled={busy||!observations.length||observations.length>20} onClick={()=>void query(false,autoRun)}><ScanSearch size={18} aria-hidden="true"/>{busy?'Processando evidências…':'Consultar evidências desta página'}</Button>
+    {automatic&&typeof window.etd.experimental?.exportCorrelation==='function'&&<Button variant="secondary" disabled={busy||exporting||!observations.length||observations.length>20} onClick={()=>void exportPage()}><Download size={18} aria-hidden="true"/> Exportar evidências (JSON)</Button>}
+    {canAnalyze && <Button disabled={busy} onClick={()=>void query(true)}>Executar SVM experimental nesta observação</Button>}</div>{!researchModal&&!canAuto&&(automatic||canAnalyze)&&<InfoDisclosure label="Como as evidências são consultadas">{evidenceHelp}</InfoDisclosure>}</div>
     {automatic&&result&&!singleSummary&&<section className="etd-r2301-research-section"><h3>Resumo desta consulta</h3><p role="status"> {evidenceRows.length} observação(ões) · {comparable} com contexto comparável · {matched} correspondentes e {divergent} divergentes do cadastro · {scored} com score SVM · {indications} com indício experimental · {inconclusive} sem score por contexto insuficiente · {evidenceRows.length-scored-inconclusive} sem avaliação experimental registrada. Não é uma probabilidade de segurança.</p></section>}
     {automatic&&!result&&!singleSummary&&<section className="etd-r2301-research-section"><h3>Resumo desta consulta</h3><p className="etd-caption">Nenhuma evidência consultada neste recorte.</p></section>}
-    <div className="etd-monitor-actions etd-r2209-evidence-actions etd-r2301-research-actions"><Button variant="secondary" disabled={busy||!observations.length||observations.length>20} onClick={()=>void query(false,autoRun)}><ScanSearch size={18} aria-hidden="true"/>{busy?'Processando evidências…':'Consultar evidências desta página'}</Button>
-    {automatic&&typeof window.etd.experimental?.exportCorrelation==='function'&&<Button variant="secondary" disabled={busy||exporting||!observations.length||observations.length>20} onClick={()=>void exportPage()}><Download size={18} aria-hidden="true"/> Exportar evidências (JSON)</Button>}
-    {canAnalyze && <Button disabled={busy} onClick={()=>void query(true)}>Executar SVM experimental nesta observação</Button>}</div>
     {exportMessage&&<p role="status">{exportMessage}</p>}
-    {(automatic||canAnalyze)&&<div className="etd-r2209-help"><InfoDisclosure label="Como as evidências são consultadas">{automatic&&<p className="etd-monitor-hint">Consulta ao abrir a seleção. Com a opção ativa, pode calcular resultados experimentais ausentes. A exportação é sempre uma nova consulta somente leitura.</p>}
-    {canAnalyze && <p className="etd-monitor-hint">O botão de execução individual registra ou atualiza o resultado experimental apenas para AP autorizado em varredura concluída.</p>}</InfoDisclosure></div>}
-    {(!automatic||singleSummary)&&<p className="etd-monitor-hint">A ausência de indícios não garante segurança. Uma divergência não confirma ataque. Os resultados experimentais não alteram o histórico nem os alertas oficiais.</p>}
-  </>;
-  const researchModal=workspace&&!singleSummary&&!allowInference;
-  const researchTrigger=<ToolbarCriterion><Button variant="secondary" icon={<FlaskConical size={18} aria-hidden="true"/>} onClick={()=>setResearchOpen(true)}>Pesquisa científica</Button></ToolbarCriterion>;
+    {!researchModal&&(!automatic||singleSummary)&&<p className="etd-monitor-hint">{researchCaution}</p>}
+    {!researchModal&&canAuto&&!singleSummary&&<details className="etd-r2209-technical"><summary>Sobre a análise automática</summary><p className="etd-monitor-hint">{automaticHelp}</p></details>}
+  </div>;
+  const researchTrigger=<ToolbarCriterion><div className="etd-research-toolbar-group"><Button variant="secondary" icon={<FlaskConical size={18} aria-hidden="true"/>} onClick={()=>setResearchOpen(true)}>Pesquisa científica</Button><ContextualAlerts items={[{id:"observation-experimental",title:"Aviso experimental",message:researchCaution,tone:"warning"}]}/></div></ToolbarCriterion>;
   return <>
     {singleSummary&&renderSummary?.(item,busy,Boolean(error))}
-    {researchModal?<Dialog open={researchOpen} onOpenChange={setResearchOpen} title="Pesquisa científica" information="Ferramentas experimentais restritas à sessão administrativa." size="md" className="etd-r2301-research-modal" footer={<><InfoDisclosure label="Aviso experimental">A ausência de indícios não garante segurança. Uma divergência não confirma ataque. Os resultados experimentais não alteram o histórico nem os alertas oficiais.</InfoDisclosure><Button variant="secondary" onClick={()=>setResearchOpen(false)}>Fechar</Button></>}>
+    {researchModal?<Dialog open={researchOpen} onOpenChange={setResearchOpen} title="Pesquisa científica" size="md" className="etd-r2301-research-modal" footer={<><InfoDisclosure label="Informações da pesquisa científica">{researchInformation}</InfoDisclosure><Button variant="secondary" onClick={()=>setResearchOpen(false)}>Fechar</Button></>}>
       <div className="etd-r2301-research">{researchControls}{error&&<MonitoringNotice kind="error">Não foi possível consultar as evidências. {error}</MonitoringNotice>}</div>
     </Dialog>:researchControls}
     {!researchModal&&error&&<MonitoringNotice kind="error">Não foi possível consultar as evidências. {error}</MonitoringNotice>}
-    {singleSummary?<details className="etd-r20-disclosure"><summary>Detalhes técnicos da referência e do SVM</summary>{item?<EvidenceCell row={item} detailed/>:<p className="etd-monitor-hint">{busy?"Consultando evidências…":"Nenhum resultado consultado."}</p>}</details>:<DataTable toolbar serverPage={serverPage} total={total} toolbarContent={<>{toolbarContent}{researchModal&&researchTrigger}</>} pagination={pagination} rowKey={row=>row.id} label={label} rows={rows} columns={combined}/>}
+    {singleSummary?<details className="etd-r20-disclosure"><summary>Detalhes técnicos da referência e do SVM</summary>{canAuto&&<><h3>Sobre a análise automática</h3><p className="etd-monitor-hint">{automaticHelp}</p></>}{item?<EvidenceCell row={item} detailed/>:<p className="etd-monitor-hint">{busy?"Consultando evidências…":"Nenhum resultado consultado."}</p>}</details>:<DataTable toolbar serverPage={serverPage} total={total} toolbarContent={<>{toolbarContent}{researchModal&&researchTrigger}</>} pagination={pagination} rowKey={row=>row.id} label={label} rows={rows} columns={combined}/>}
   </>;
 }

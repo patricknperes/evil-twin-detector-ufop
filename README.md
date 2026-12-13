@@ -1,104 +1,154 @@
 <div align="center">
+  <img src="apps/desktop/renderer/public/brand/app-icon.png" alt="Símbolo do Evil Twin Detector" width="92" />
   <h1>Evil Twin Detector</h1>
   <p><strong>Observação de redes Wi-Fi e investigação de indícios de ataques Evil Twin</strong></p>
   <p>Trabalho de Conclusão de Curso · Engenharia de Computação · UFOP · 2026</p>
-  <p><code>v1.0.0</code> &nbsp;·&nbsp; Windows x64 &nbsp;·&nbsp; Projeto acadêmico</p>
+  <p>Windows x64 · Pesquisa acadêmica · Licença MIT (código próprio)</p>
+  <p>
+    <a href="https://github.com/patricknperes/evil-twin-detector-ufop/releases">Releases</a> ·
+    <a href="#sobre-o-projeto">Projeto</a> ·
+    <a href="#interface">Interface</a> ·
+    <a href="#funcionalidades">Funcionalidades</a> ·
+    <a href="#arquitetura">Arquitetura</a> ·
+    <a href="#instalação">Instalação</a> ·
+    <a href="#desenvolvimento-local">Desenvolvimento</a>
+  </p>
 </div>
 
 <p align="center">
-  <a href="#sobre-o-projeto">Projeto</a> ·
-  <a href="#funcionalidades">Funcionalidades</a> ·
-  <a href="#arquitetura">Arquitetura</a> ·
-  <a href="#instalação">Instalação</a> ·
-  <a href="#desenvolvimento-local">Desenvolvimento</a> ·
-  <a href="#autoria">Autoria</a>
+  <img src="docs/images/dashboard-light.png" alt="Painel inicial em modo claro, com indicadores operacionais e atividades recentes" width="100%" />
 </p>
+<p align="center"><sub>Figura 1 — Painel geral do Evil Twin Detector. Fonte: elaborado pelo autor (2026).</sub></p>
 
 ## Sobre o projeto
 
-> **Edição pública de avaliação acadêmica.** O pacote de dados e o modelo Random Forest da reprodução acadêmica não acompanham esta cópia. As duas reproduções offline permanecem indisponíveis sem o pacote autorizado. A versão acadêmica original é preservada separadamente.
+O **Evil Twin Detector (ETD)** é uma aplicação desktop desenvolvida como parte do Trabalho de Conclusão de Curso de Engenharia de Computação da Universidade Federal de Ouro Preto (UFOP). A proposta investiga como técnicas de detecção de anomalias e análise contextual podem auxiliar na identificação de indícios de ataques Evil Twin em redes Wi-Fi.
 
-O **Evil Twin Detector (ETD)** é uma aplicação desktop defensiva desenvolvida no contexto do Trabalho de Conclusão de Curso II de Engenharia de Computação da Universidade Federal de Ouro Preto (UFOP).
+Um ataque Evil Twin ocorre quando um ponto de acesso fraudulento imita uma rede legítima para induzir usuários a se conectarem a uma infraestrutura não autorizada. Como diferentes pontos de acesso legítimos também podem compartilhar o mesmo nome e apresentar mudanças naturais na intensidade do sinal, a análise não pode depender de uma única característica.
 
-Um ataque Evil Twin consiste na criação de um ponto de acesso que imita uma rede Wi-Fi legítima, buscando induzir dispositivos a se conectarem à infraestrutura controlada por terceiros. Como redes legítimas também podem compartilhar um mesmo SSID e apresentar variações naturais de sinal, a presença de uma diferença isolada não permite concluir que existe um ataque.
+O ETD reúne informações observáveis de identidade, configuração de proteção, histórico e radiofrequência. A aplicação permite examinar divergências e apresentar pareceres acompanhados de evidências, inclusive quando não há informações suficientes para uma avaliação conclusiva.
 
-O ETD reúne observações de rádio, informações de proteção, referências cadastradas, histórico e resultados experimentais de aprendizado de máquina para apoiar a investigação de divergências. O objetivo é apresentar evidências compreensíveis, sem confundir anomalias estatísticas com a confirmação da identidade de um ponto de acesso.
+> **Escopo acadêmico:** o ETD não autentica a identidade física de pontos de acesso, não garante a segurança de redes e não comprova a ocorrência de ataques. Os modelos experimentais não estão aprovados para operação em produção.
 
-> **Escopo acadêmico.** A aplicação não autentica fisicamente pontos de acesso nem garante a segurança de uma rede. Ausência de indícios não equivale a ausência de ataques. Os modelos experimentais não estão aprovados para uso operacional em produção.
+## Interface
+
+A interface desktop dispõe de temas claro e escuro, navegação responsiva, componentes compartilhados e apresentação de estados de disponibilidade e análise.
+
+<details>
+  <summary><strong>Dashboard em modo escuro (tema Obsidiana)</strong></summary>
+  <br />
+  <img src="docs/images/dashboard-dark.png" alt="Painel inicial em modo escuro Obsidiana" width="100%" />
+  <p><sub>Figura 2 — Painel geral em modo escuro.</sub></p>
+</details>
+
+| Varreduras de redes | Análise de uma observação |
+| :---: | :---: |
+| ![Módulo de varreduras manuais e periódicas](docs/images/scans.png) | ![Parecer da observação com identificadores ocultados](docs/images/network-analysis.png) |
+| *Figura 3 — Aquisição e registros de varreduras.* | *Figura 4 — Parecer, proteção Wi-Fi e correspondência cadastral.* |
+| **Histórico** | **Laboratório científico** |
+| ![Histórico de análises e elegibilidade](docs/images/history.png) | ![Fluxo de coleta, datasets, treinamento, avaliação e modelos](docs/images/laboratory.png) |
+| *Figura 5 — Consulta de análises e resultados.* | *Figura 6 — Fluxo científico em cinco etapas.* |
+| **Conta e segurança** | **Diagnósticos** |
+| ![Sessão e autenticação multifator](docs/images/account-security.png) | ![Serviço local, banco SQLite, coletor e permissões](docs/images/settings.png) |
+| *Figura 7 — Gerenciamento da conta e MFA.* | *Figura 8 — Estado operacional e diagnóstico.* |
+
+Fonte das figuras 2 a 8: elaborado pelo autor (2026). As imagens são capturas reais da interface; identificadores de rede e um identificador interno foram ocultados para publicação. Os contadores do painel representam os registros do ambiente demonstrado, não o tamanho da campanha científica nem métricas de eficácia de detecção.
 
 ## Funcionalidades
 
-| Área | Recursos |
+| Módulo | Descrição |
 | --- | --- |
-| Painel inicial | Indicadores de atividade, estado do coletor e informações operacionais. |
-| Varreduras | Observação manual ou periódica de redes Wi-Fi, com seleção de interface e histórico. |
-| Redes | Consulta de SSID, BSSID, intensidade do sinal, canal, frequência e proteção, conforme disponibilidade do adaptador. |
-| Evidências | Apresentação de divergências, comparação com referências autorizadas e contexto histórico; possibilidade de análise inconclusiva. |
-| Histórico e alertas | Consulta de registros, filtragem, acompanhamento de avisos e exportação autorizada de relatórios. |
-| Laboratório científico | Coleta, organização de datasets, treinamento, avaliação e gerenciamento de modelos, condicionados às verificações de integridade e autorização. |
-| Autenticação | Identidade por Supabase, controle de acesso e MFA para operações administrativas elegíveis. |
-| Interface | Temas claro e escuro, componentes reutilizáveis e navegação responsiva. |
+| Dashboard | Visão geral da atividade, indicadores de operação e estado do coletor. |
+| Varreduras | Coleta manual ou periódica das redes Wi-Fi observáveis pelo adaptador selecionado. |
+| Análise de redes | Consulta a SSID, BSSID, RSSI, canal, frequência, proteção anunciada e evidências disponíveis. |
+| Referências | Cadastro, aprovação, consulta, comparação e revogação de referências de infraestrutura autorizada. |
+| Histórico e alertas | Consulta de observações e registros, filtros e exportação autorizada de relatórios. |
+| Laboratório científico | Recursos de coleta científica, preparação de dados e avaliação experimental, condicionados à edição, às permissões e à disponibilidade dos artefatos. |
+| Conta e segurança | Autenticação, controle de acesso e autenticação multifator para operações administrativas elegíveis. |
+| Configurações | Preferências locais, aparência e diagnóstico de componentes. |
 
-A aplicação observa redes sem iniciar ataques ou conectar-se automaticamente a pontos de acesso suspeitos. Realize experimentos ativos somente em ambientes próprios ou expressamente autorizados.
+O usuário comum pode realizar varreduras e consultar informações observacionais. As operações científicas e administrativas exigem as autorizações correspondentes. A aquisição não exige associação prévia a cada rede observada; não equivale à captura integralmente passiva em modo monitor.
 
 ## Arquitetura
 
+A aplicação separa a interface gráfica, a integração desktop, o serviço local, a aquisição de dados e a persistência. O processo principal do Electron coordena o serviço Python e expõe operações delimitadas ao renderer por meio de IPC. A análise e o armazenamento de observações ocorrem localmente; a autenticação utiliza o Supabase.
+
 ```mermaid
 flowchart LR
-    U[Usuário] --> UI[Interface React / TypeScript]
-    UI -->|IPC restrito| E[Processo principal Electron]
-    E -->|HTTP local autenticado| API[FastAPI]
-    E -->|Autenticação| ID[Supabase]
-    API --> C[Coletor Wi-Fi nativo]
-    API --> DB[(SQLite local)]
-    API --> M[Análise e modelos autorizados]
-    API --> L[Laboratório científico]
+    U[Usuário] --> UI[React e TypeScript]
+    UI --> P[Preload / IPC restrito]
+    P --> E[Processo principal Electron]
+    E -->|API local autenticada| A[FastAPI]
+    E -->|Identidade| S[Supabase Auth]
+    A --> C[Coletor Native Wi-Fi API]
+    A --> D[(SQLite)]
+    A --> H[Análise contextual e evidências]
+    H -. recursos autorizados .-> M[Modelos experimentais]
 ```
 
-O processo principal do Electron coordena o ciclo de vida do backend e a comunicação autenticada com a API local. O renderer apresenta os dados por meio das interfaces de comunicação permitidas. O laboratório é separado das operações comuns, e a disponibilidade de modelos depende dos controles de autorização e proveniência.
+### Tecnologias
 
 | Camada | Tecnologias |
 | --- | --- |
-| Desktop | Electron, React, TypeScript, Vite, Tailwind CSS, Lucide, ECharts |
+| Interface | React, TypeScript, Vite, Tailwind CSS, Lucide, ECharts |
+| Desktop | Electron e IPC |
 | Backend | Python, FastAPI, Uvicorn, Pydantic |
 | Persistência | SQLite, SQLAlchemy, Alembic |
-| Coleta Windows | Native Wi-Fi API (`wlanapi.dll`) |
+| Coleta | Windows Native Wi-Fi API, `ctypes` |
 | Aprendizado de máquina | NumPy, SciPy, scikit-learn, joblib |
-| Identidade | Supabase Auth, OAuth, MFA |
-| Testes e empacotamento | Vitest, Testing Library, Pytest, PyInstaller, Electron Builder, NSIS |
+| Identidade | Supabase Auth, OAuth/PKCE, MFA |
+| Testes | Vitest, Testing Library, Pytest |
+| Distribuição | PyInstaller, Electron Builder, NSIS |
 
-## Estratégia de análise
+## Metodologia e estratégia de análise
 
-O sistema distingue observações de rádio, evidências cadastrais e resultados estatísticos. A interpretação considera a disponibilidade e a qualidade dos atributos, a compatibilidade das referências e as condições de coleta.
+A proposta combina quatro dimensões de evidências: identidade e referências autorizadas; mecanismos de proteção anunciados; comportamento histórico; e características de radiofrequência. A qualidade e a atualidade das observações condicionam sua elegibilidade. Uma correspondência cadastral indica compatibilidade com uma referência, não comprovação criptográfica da identidade do transmissor.
 
-O trabalho investiga One-Class SVM (OCSVM), Isolation Forest e Random Forest. O OCSVM foi utilizado na pesquisa como candidato experimental congelado, não incluído no instalador público; a Random Forest possui uma avaliação retrospectiva separada, que não modifica o parecer operacional. A abordagem híbrida combina indicadores observacionais e contextuais de forma conservadora.
+A pesquisa investigou One-Class SVM, Isolation Forest e Random Forest, além de uma regra estatística robusta. Foram coletadas 566 observações em nove cenários lógicos distribuídos em cinco grupos físicos. O trabalho examinou a preparação e o particionamento dos dados, o aumento artificial do treinamento, a representação contextual e a capacidade de transferência dos modelos.
 
-### Resultados e limitações
+### Resultados experimentais
 
-Na avaliação externa do candidato OCSVM, foram analisadas 5.758 medições: 4.266 verdadeiros negativos, 1.492 falsos negativos, nenhum verdadeiro positivo e nenhum falso positivo. A acurácia foi de aproximadamente 74,1%, mas a sensibilidade foi nula. Esse resultado não comprova capacidade de generalização para detecção de ataques reais.
+Os valores abaixo são resultados da monografia, não métricas de eficácia do instalador público.
 
-A avaliação retrospectiva da Random Forest sobre dados de um experimento conhecido também não equivale a um teste independente em outros ambientes. As coletas correlacionadas e as diferenças de sensores, posição, cadência e referência limitam a interpretação dos resultados. A interface deve poder abster-se de emitir um parecer quando as evidências não forem suficientes.
+| Método e protocolo | Leituras | Acurácia | Sensibilidade | Especificidade |
+| --- | ---: | ---: | ---: | ---: |
+| One-Class SVM absoluto — primeira avaliação externa | 5.758 | 74,09% | 0,00% | 100,00% |
+| Regra robusta — avaliação contextual cronológica | 2.900 | 88,62% | 88,80% | 88,56% |
+| One-Class SVM contextual — avaliação cronológica | 2.900 | 86,03% | 100,00% | 81,08% |
+| Isolation Forest contextual — avaliação cronológica | 2.900 | 85,62% | 100,00% | 80,52% |
+| Random Forest contextual — avaliação cronológica | 2.900 | 98,41% | 99,34% | 98,09% |
 
-Referência externa do estudo: [Banakh (2026), DOI 10.3390/fi18100539](https://doi.org/10.3390/fi18100539). Os direitos de redistribuição dos dados e derivados incorporados precisam ser confirmados antes da publicação pública.
+O candidato One-Class SVM absoluto foi treinado com 262 observações reais de normalidade declarada. Na primeira avaliação externa, não sinalizou nenhuma leitura associada a períodos de ataque. A Random Forest contextual obteve resultados favoráveis em uma avaliação retrospectiva cronológica de uma base previamente explorada, mas o desempenho não se manteve nas avaliações de transferência. A comparação entre protocolos distintos não constitui um ranking de eficácia geral.
+
+**Consequentemente, a Random Forest permanece restrita à investigação experimental e não integra o parecer operacional.** A edição pública não inclui o pacote privado de dados e modelos necessário à reprodução acadêmica, nem o candidato One-Class SVM privado. Os recursos offline que dependem desses artefatos permanecem indisponíveis. Não se deve interpretar um escore experimental como probabilidade calibrada de ataque.
+
+Fonte: NICOLINI (2026), capítulos 4, 5 e 6 da monografia, especialmente as seções 6.4, 6.6 e 6.7.
 
 ## Instalação
 
-A edição pública de avaliação **1.0.0** foi empacotada para Windows x64 em 13 de dezembro de 2026. O autor relatou sucesso no teste local do instalador `Evil Twin Detector-1.0.0-win-x64.exe` (209.169.177 bytes). O artefato não possui assinatura digital e não incorpora o candidato privado nem o pacote de reprodução Random Forest. A edição acadêmica original permanece separada.
+A plataforma principal demonstrada é **Windows 11 x64**, com adaptador Wi-Fi compatível. As implementações existentes para outras plataformas não constituem declaração de suporte equivalente.
 
-A distribuição pública do instalador ainda não está autorizada. Quando houver um artefato público revisado, a instalação deverá seguir a documentação da release correspondente, com verificação do SHA-256 e da assinatura, quando disponível. Não desative mecanismos de segurança do sistema para executar um instalador.
+Consulte as [releases do projeto](https://github.com/patricknperes/evil-twin-detector-ufop/releases) para verificar os artefatos disponíveis. A versão 1.0.1 incorpora os refinamentos de interface apresentados nesta documentação. O instalador Windows x64 foi compilado e testado localmente, não possui assinatura digital e permanece condicionado à conclusão da revisão de distribuição e licenças de terceiros.
+
+Quando houver um instalador autorizado, confira seu SHA-256 e a assinatura, quando disponível, conforme as informações da release correspondente. Não desative as proteções de segurança do sistema para executá-lo. A autenticação depende de uma configuração válida do serviço de identidade.
 
 ## Desenvolvimento local
 
 ### Pré-requisitos
 
-- Windows 11 x64 com adaptador Wi-Fi compatível e serviço de rede sem fio ativo.
-- Node.js 22 ou superior e npm 10 ou superior; ambiente utilizado na validação: Node.js 24 e npm 11.
-- Python 3.12 (versão utilizada nos testes Windows), Git e PowerShell.
-- Projeto Supabase autorizado, com autenticação e políticas configuradas, para uso das funções que dependem de identidade.
+- Windows 11 x64, adaptador Wi-Fi e serviço de rede sem fio ativo;
+- Git, PowerShell, Node.js 22+ e npm 10+ (ambiente de validação documentado: Node.js 24 e npm 11);
+- Python 3.12, conforme o ambiente Windows utilizado na validação;
+- projeto Supabase autorizado, configurado com as políticas de acesso e redirecionamentos adequados.
 
-### Dependências
+### 1. Obter o código
 
-Na raiz do repositório, em PowerShell, com nenhum outro ambiente virtual ativo:
+```powershell
+git clone https://github.com/patricknperes/evil-twin-detector-ufop.git
+cd evil-twin-detector-ufop
+```
+
+### 2. Instalar as dependências
 
 ```powershell
 python -m venv .venv
@@ -107,28 +157,29 @@ python -m pip install -e ".[science]" pytest pytest-asyncio httpx
 npm ci --no-audit --no-fund
 ```
 
-### Configuração de identidade
+### 3. Configurar a autenticação
 
-Configure uma instância própria de Supabase e revise as migrações, políticas de acesso e funções em `infra/supabase/` antes de utilizá-la. A aplicação desktop aceita a URL pública do projeto e a chave publicável de cliente através de configuração local ou das variáveis `ETD_SUPABASE_URL` e `ETD_SUPABASE_PUBLISHABLE_KEY`. Para a aplicação instalada, consulte:
+Revise as migrações, políticas e funções de [`infra/supabase/`](infra/supabase/) em uma instância Supabase autorizada. Consulte [`.env.example`](.env.example) e [`release/public-config.example.json`](release/public-config.example.json).
+
+O desktop aceita a URL pública do projeto e a chave publicável de cliente pelas variáveis `ETD_SUPABASE_URL` e `ETD_SUPABASE_PUBLISHABLE_KEY`, ou pela configuração local prevista. Configure os redirecionamentos de autenticação conforme o ambiente, incluindo o protocolo `eviltd://auth/callback` quando aplicável.
+
+Para configurar uma instalação local, consulte:
 
 ```powershell
 python scripts/configure_desktop_public.py --help
 ```
 
-Informe o diretório `userData` real da aplicação e apenas os valores públicos de cliente. `release/public-config.example.json` documenta o formato de configuração. Configure os redirecionamentos OAuth conforme o ambiente; a aplicação utiliza o protocolo `eviltd://auth/callback` e o fluxo de navegador previsto no código.
+Nunca inclua senhas, tokens de sessão, chaves privilegiadas ou segredos de assinatura no repositório. O acesso administrativo depende das permissões e da verificação MFA efetivas.
 
-Chaves privilegiadas, senhas, tokens e segredos de assinatura devem permanecer fora do repositório e do instalador. O perfil administrativo depende de autorização real no provedor e de MFA; não substitua essas verificações por credenciais embutidas.
-
-### Executar a aplicação
+### 4. Executar o sistema
 
 ```powershell
-npm run typecheck -w @etd/desktop
 npm run dev:desktop
 ```
 
-Com a identidade configurada, autentique-se, selecione um adaptador e inicie uma varredura explicitamente. O backend é iniciado pelo desktop e não deve ser exposto à rede externa.
+Com a identidade configurada, autentique-se, selecione o adaptador Wi-Fi e solicite uma varredura. O backend é iniciado pelo desktop e utiliza comunicação local; não o exponha à rede externa.
 
-### Testes
+### 5. Testes e compilação
 
 ```powershell
 npm run typecheck -w @etd/desktop
@@ -137,82 +188,86 @@ python -m pytest tests -q
 npm run build -w @etd/desktop
 ```
 
-Interrompa a validação se um comando apresentar erro. Em 13 de dezembro de 2026, após as correções de privacidade e as atualizações compatíveis das dependências, a edição pública 1.0.0 apresentou:
+As verificações de software não equivalem à validação científica dos modelos. Consulte a release correspondente para conhecer as contagens e condições efetivamente verificadas. Os resultados de uma versão anterior não devem ser atribuídos automaticamente a uma nova versão.
 
-| Verificação | Resultado |
-| --- | --- |
-| TypeScript desktop | Sem erros |
-| Vitest | 437 testes aprovados, 3 ignorados, 72 arquivos |
-| Pytest | 406 testes aprovados, 6 ignorados, 6 subtestes aprovados |
-| Reprodução acadêmica Random Forest | Ausência do pacote confirmada; 4 verificações de proteção e matemática aprovadas |
-| Build desktop | Electron e renderer compilados |
-| Instalador Windows | Gerado; teste local relatado pelo autor |
+### 6. Gerar um instalador de avaliação no Windows
 
-Total: 843 testes automatizados aprovados e 9 ignorados, além de 6 subtestes Python. Os três testes de reprodução que exigem dados privados foram ignorados na edição pública; as verificações de indisponibilidade segura foram executadas. Os testes verificam contratos e comportamentos do software, não eficácia científica. A validação integrada e de instalação prevista na Fase 15 possui escopo mais amplo que o teste local relatado; não se declara homologação integral em outros computadores ou para produção.
-
-
-### Empacotamento Windows
-
-O build completo requer Windows x64, dependências instaladas e PyInstaller. Consulte as opções e as condições do empacotador:
+Em uma estação Windows x64 com as dependências revisadas e instaladas:
 
 ```powershell
 python -m pip install pyinstaller==6.22.3
 python scripts/build_release.py --help
 ```
 
-O empacotamento usa `scripts/build_release.py` e `release/electron-builder.yml`. A edição acadêmica aceita exclusivamente o candidato privado verificado com `scripts/stage_academic_candidate.py`; a edição padrão não promove modelos experimentais a produção. Os arquivos gerados e inventários SHA-256 ficam em `release-out/`. A compilação de uma release distribuível deve utilizar artefatos e configurações autorizados, respeitar as verificações existentes e passar por validação de instalação.
+O empacotamento é coordenado por `scripts/build_release.py` e `release/electron-builder.yml`. Para uma compilação local **não assinada e exclusivamente de avaliação**, o empacotador aceita:
 
-O repositório também contém implementações para Linux e Android. Não há, nesta versão, declaração de equivalência de funcionalidades, suporte integral ou validação de instaladores dessas plataformas.
+```powershell
+$env:ETD_ALLOW_UNSIGNED_WINDOWS = '1'
+python scripts/build_release.py --target windows
+Remove-Item Env:ETD_ALLOW_UNSIGNED_WINDOWS
+```
+
+O resultado e seu inventário SHA-256 são gravados em `release-out/windows/`. Esse comando gera uma compilação local de avaliação; não publica automaticamente uma release nem instala atualizações em outros computadores. Uma compilação bem-sucedida não substitui testes de instalação, revisão de dependências e licenças, nem autorização de distribuição. Para a compilação assinada, utilize o fluxo de assinatura previsto no empacotador, com credenciais externas ao código.
 
 ## Estrutura do repositório
 
 ```text
-evil-twin-detector/
-├── apps/           # Desktop e implementação Android
-├── config/         # Contratos de configuração e políticas
+evil-twin-detector-ufop/
+├── apps/           # Aplicações desktop e Android
+├── config/         # Configurações, contratos e políticas
 ├── docs/           # Documentação técnica e científica
-├── infra/          # Infraestrutura de identidade e controle de acesso
+├── infra/          # Infraestrutura de identidade e acesso
 ├── packages/       # Contratos compartilhados
-├── release/        # Configuração de empacotamento
-├── research/       # Código do pipeline de pesquisa
+├── release/        # Configuração do empacotamento
+├── research/       # Pipeline de pesquisa
 ├── scripts/        # Ferramentas de validação e build
-├── services/       # Backend local
+├── services/       # Serviço local
 ├── tests/          # Testes automatizados
+├── LICENSE
 └── README.md
 ```
 
-A versão pública deverá conter somente materiais revisados. Os registros históricos de desenvolvimento e validação são mantidos para rastreabilidade, sem serem tratados como comprovação de aprovação científica ou de prontidão para produção.
+## Segurança, privacidade e limitações
 
-## Segurança, privacidade e uso responsável
+O projeto destina-se à observação e à pesquisa defensiva. Não estabelece conexões automáticas com redes suspeitas, não inspeciona o conteúdo das comunicações e não executa bloqueio ou interrupção ativa de conexões. Utilize os recursos de pesquisa somente em ambientes próprios ou expressamente autorizados.
 
-O projeto utiliza armazenamento local e controle de permissões. Identificadores de redes são tratados com mascaramento na apresentação e mecanismos de pseudonimização nas exportações científicas elegíveis. O mascaramento visual não equivale a anonimização integral do banco; proteja os dados locais e não divulgue capturas, BSSIDs, chaves de pseudonimização ou informações pessoais.
+Os dados de observação são mantidos localmente. Mascaramento de identificadores e pseudonimização de exportações não equivalem à anonimização irreversível nem à criptografia integral do banco. Não publique informações pessoais, credenciais, bancos privados, identificadores de redes ou artefatos de pesquisa sem autorização.
 
-Os datasets, modelos, relatórios privados, credenciais e evidências de implantação não devem ser publicados sem revisão de proveniência, direitos e privacidade. Os resultados devem ser interpretados como apoio à investigação, não como garantia de segurança. Eventuais falhas devem ser comunicadas ao responsável pelo projeto sem incluir segredos em issues públicas.
-
-### Auditoria de dependências e riscos residuais
-
-Na preparação de 13 de dezembro de 2026, a auditoria `npm audit --package-lock-only --omit=dev` retornou zero vulnerabilidades conhecidas nas dependências de produção. A auditoria Python com `pip-audit` sobre 47 dependências fixadas também não identificou vulnerabilidades conhecidas. A auditoria NPM completa ainda sinalizou 11 pacotes na árvore de desenvolvimento: 1 de gravidade alta e 10 moderada, associados a `tar`, `glob` e dependências transitivas do empacotador. As atualizações compatíveis de `cross-spawn` e `minimatch` foram aplicadas e os testes foram repetidos.
-
-Esses resultados são específicos do inventário e da data auditados, não uma garantia de segurança do executável, de componentes nativos ou da cadeia de compilação. Não foi aplicado `npm audit fix --force`, para evitar alterações incompatíveis. Até a resolução ou avaliação formal desses riscos, utilize um ambiente de compilação isolado, com dependências verificadas e sem credenciais desnecessárias; não processe arquivos compactados não confiáveis durante o empacotamento. Revise os avisos de segurança e as dependências novamente antes de cada release. O instalador é de avaliação acadêmica, sem assinatura e sem aprovação para produção.
+As auditorias de dependências de 13/12/2026 da versão anterior registraram riscos residuais na cadeia de desenvolvimento, apesar de não identificarem vulnerabilidades conhecidas na árvore NPM de produção e na lista Python auditada. Esses resultados não são certificação do executável. Revise novamente as dependências, os avisos e os componentes nativos antes de cada distribuição. Consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Trabalhos futuros
 
-- Ampliar e diversificar as coletas em ambientes reais e controlados.
-- Investigar referências temporais por meio de monitoramento contínuo em condições conhecidas.
-- Avaliar a generalização dos modelos com conjuntos externos independentes.
-- Aprofundar a explicabilidade e a combinação de indicadores.
-- Validar empacotamento, compatibilidade e desempenho em outros dispositivos.
+- Ampliar as coletas em ambientes reais e controlados, com condições e equipamentos diversificados.
+- Investigar referências históricas por monitoramento contínuo e sensores distribuídos.
+- Avaliar a generalização em conjuntos independentes e aprimorar os critérios de elegibilidade.
+- Aperfeiçoar a combinação de evidências, a explicabilidade e a confiabilidade da distribuição.
 
-## Autoria
+## Contexto acadêmico e autoria
 
-**Patrick Peres Nicolini** — Engenharia de Computação, Universidade Federal de Ouro Preto (UFOP), 2026.
+| | |
+| --- | --- |
+| **Autor** | Patrick Peres Nicolini |
+| **Orientador** | Prof. Dr. Theo Silva Lins |
+| **Curso** | Engenharia de Computação |
+| **Instituição** | Universidade Federal de Ouro Preto (UFOP) |
+| **Unidade** | Instituto de Ciências Exatas e Aplicadas (ICEA) |
+| **Trabalho** | Trabalho de Conclusão de Curso II |
+| **Ano** | 2026 |
 
-Projeto de Trabalho de Conclusão de Curso II, associado à monografia *Desenvolvimento do Evil Twin Detector*.
+### Como citar
 
-## Licença e disponibilidade
+NICOLINI, Patrick Peres. **Detecção de Ataques Evil Twin em Redes Wi-Fi por Meio de Técnicas de Detecção de Anomalias**. Trabalho de Conclusão de Curso (Engenharia de Computação) — Universidade Federal de Ouro Preto, João Monlevade, 2026.
 
-O código-fonte próprio e a documentação de software de titularidade de Patrick Peres Nicolini são licenciados sob a [MIT License](LICENSE), inclusive os trechos próprios da versão 1.0.0 identificada pelo commit `8754f13`.
+A referência à monografia não implica que o documento já esteja depositado em um repositório institucional.
 
-As licenças e os avisos de terceiros permanecem aplicáveis aos respectivos componentes. A licença MIT do código próprio não concede direitos sobre marcas institucionais, logotipos, ilustrações, dados de pesquisa, modelos ou outros materiais de terceiros. Consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) para informações sobre o escopo e as pendências da distribuição binária.
+### Referências selecionadas
 
-A disponibilização pública do instalador permanece condicionada à conclusão da revisão de direitos, licenças de terceiros, privacidade e configuração de distribuição.
+- JAIN, V. et al. ETGuard: Detecting D2D attacks using wireless Evil Twins. *Computers & Security*, 2019. [DOI](https://doi.org/10.1016/j.cose.2019.02.014).
+- CERQUEIRA JÚNIOR, R. L. et al. Um sistema de detecção de ataques Evil Twin com aprendizado de máquina não-supervisionado. *SBRC*, 2024. [DOI](https://doi.org/10.5753/sbrc.2024.1511).
+- BANAKH, R. et al. Data mining approach for Evil Twin attack identification in Wi-Fi networks. *Data*, 2024. [DOI](https://doi.org/10.3390/data9100119).
+- BANAKH, R. Machine learning-based Evil Twin attack detection and attacker position classification using an IoT sensor network in non-urban terrain. *Future Internet*, 2026. [DOI](https://doi.org/10.3390/fi18100539).
+- ARP, D. et al. Dos and don’ts of machine learning in computer security. *USENIX Security*, 2022. [Publicação](https://www.usenix.org/conference/usenixsecurity22/presentation/arp).
+
+## Licença
+
+O código-fonte próprio e a documentação de software de titularidade do autor são disponibilizados sob a [licença MIT](LICENSE). Os componentes de terceiros permanecem sujeitos às respectivas licenças; a MIT não concede direitos de redistribuição sobre marcas, ilustrações, dados ou modelos de terceiros. Consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) para os avisos e as condições de distribuição.

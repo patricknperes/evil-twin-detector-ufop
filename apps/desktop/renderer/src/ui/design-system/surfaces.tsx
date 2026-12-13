@@ -17,8 +17,8 @@ const empties: Record<EmptyKind,{icon:LucideIcon;title:string;description:string
   error:{icon:CircleAlert,title:'Não foi possível concluir a varredura',description:'Verifique o diagnóstico e tente novamente.'},
   permission:{icon:ShieldAlert,title:'Permissão necessária',description:'Esta operação requer uma permissão disponível para sua conta.'},
 };
-export function EmptyState({kind='initial',title,description,action,icon,children,illustration}: {kind?:EmptyKind;illustration?:EmptyIllustrationId;title?:ReactNode;description?:ReactNode;action?:{label:string;onClick:()=>void};icon?:LucideIcon;children?:ReactNode}) {
+export function EmptyState({kind='initial',title,description,action,icon,children,illustration}: {kind?:EmptyKind;illustration?:EmptyIllustrationId;title?:ReactNode;description?:ReactNode;action?:{label:string;onClick:()=>void;variant?:'primary'|'secondary';disabled?:boolean};icon?:LucideIcon;children?:ReactNode}) {
   const preset=empties[kind]; const Icon=icon??preset.icon;
-  const art=kind==='error'||kind==='permission'?undefined:illustration;
-  return <div role={kind==='error'?'alert':undefined} className={`etd-empty grid justify-items-center gap-2${art?' etd-empty-illustrated':''}`}>{art?<EmptyIllustration id={art}/>:<Icon size={48} strokeWidth={2} aria-hidden="true"/>}<h3>{title??preset.title}</h3><div className="etd-empty-copy">{description??preset.description}</div>{children}{action&&<Button variant="secondary" onClick={action.onClick}>{action.label}</Button>}</div>;
+  const art=kind==='error'||(kind==='permission'&&illustration!=='security')?undefined:illustration;
+  return <div role={kind==='error'?'alert':undefined} className={`etd-empty grid justify-items-center gap-2${art?' etd-empty-illustrated':''}`}>{art?<EmptyIllustration id={art}/>:<Icon size={48} strokeWidth={2} aria-hidden="true"/>}<h3>{title??preset.title}</h3><div className="etd-empty-copy">{description??preset.description}</div>{children}{action&&<Button variant={action.variant??"secondary"} disabled={action.disabled} onClick={action.onClick}>{action.label}</Button>}</div>;
 }

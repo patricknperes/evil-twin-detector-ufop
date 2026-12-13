@@ -48,7 +48,7 @@ describe('Redesign phase 06',()=>{
   expect(await screen.findByText('Em andamento')).toBeTruthy();
   const periodicCard = screen.getByRole('heading', {name:'Varredura periódica'}).closest('article')!;
   expect(within(periodicCard).getByText('Ativa', {exact:true})).toBeTruthy();
-  expect(within(periodicCard).getByText('Intervalo configurado: 60 s', {exact:true})).toBeTruthy();
+  expect(within(periodicCard).getByText('Intervalo: 60 s', {exact:true})).toBeTruthy();
   const modelCard = screen.getByRole('heading', {name:'Modelo científico oficial'}).closest('article')!;
   expect(within(modelCard).getByText('Disponível', {exact:true})).toBeTruthy();
   expect(within(modelCard).queryByText('Indisponível', {exact:true})).toBeNull();
@@ -59,6 +59,19 @@ describe('Redesign phase 06',()=>{
   expect(info.getAttribute('aria-expanded')).toBe('true');
   fireEvent.click(screen.getByRole('button', {name:'Fechar informações'}));
   expect(screen.queryByText('ocsvm — v1', {exact:true})).toBeNull();
+ });
+ it('displays four compact status cards with text and accessible technical information',async()=>{
+  setup();const ready=await screen.findByText('Pronto',{exact:true});
+  const grid=ready.closest('.etd-operation-status-grid')!;
+  const cards=Array.from(grid.querySelectorAll('article'));
+  expect(cards).toHaveLength(4);
+  expect(cards.map(card=>card.querySelector('.etd-operation-state strong')?.textContent)).toEqual(['Pronto','Inativa','Desativada','Indisponível']);
+  expect(cards.map(card=>card.querySelector('.etd-operation-state-dot')?.getAttribute('aria-hidden'))).toEqual(['true','true','true','true']);
+  expect(grid.querySelector('.etd-badge')).toBeNull();
+  expect(grid.querySelector('.etd-operation-icon')).toBeNull();
+  expect(ready.closest('.etd-tone-success')).toBeTruthy();
+  expect(within(cards[3]).getByText('Indisponível').closest('.etd-tone-warning')).toBeTruthy();
+  expect(within(cards[0]).getByRole('button',{name:'Informações: Coletor'})).toBeTruthy();
  });
  it('withholds invalid counts instead of converting them to zero',async()=>{
   setup({dashboard:vi.fn().mockResolvedValue({...summary,observations_total:-1,scans_total:2.5})});const metrics=await screen.findByLabelText('Indicadores registrados');

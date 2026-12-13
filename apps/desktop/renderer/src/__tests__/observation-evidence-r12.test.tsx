@@ -1,4 +1,7 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { WorkspaceContext } from '../ui/design-system/workspace';
+import { CandidatePageSession } from '../modules/model/CandidatePageSession';
+import { installDialogTestShim } from './r21-dialog-setup';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ExperimentalEvidencePage, ExperimentalEvidenceRequest, type ExperimentalEvidenceRow } from '../../../electron/experimental-ipc';
 import { localAdminCapability } from '../../../electron/permissions';
@@ -22,6 +25,7 @@ const props={observations:[base],rows:[{id:observation_id}],columns:[],label:'Te
 const original=Object.getOwnPropertyDescriptor(window,'etd');
 function bridge(evidence:unknown){Object.defineProperty(window,'etd',{configurable:true,value:{experimental:{evidence}}});}
 afterEach(()=>{cleanup();if(original)Object.defineProperty(window,'etd',original);else Reflect.deleteProperty(window,'etd');});
+installDialogTestShim();
 describe('R12 evidence projection',()=>{
   it('preserves divergent reference and no-indication SVM as separate outcomes',()=>{
     render(<EvidenceCell row={row}/>);
@@ -51,6 +55,41 @@ describe('R12 evidence projection',()=>{
     expect(screen.queryByText('Evidências locais')).toBeNull();
     expect(screen.queryByRole('button',{name:'Consultar evidências desta página'})).toBeNull();
     expect(evidence).toHaveBeenCalledTimes(1);
+  });
+  it('keeps the experimental warning beside the scientific research action without starting a query',()=>{
+    const evidence=vi.fn();bridge(evidence);
+    const {rerender}=render(<WorkspaceContext.Provider value={{route:'networks',setDetail:vi.fn()}}><ObservationEvidenceTable {...props} administrative/></WorkspaceContext.Provider>);
+    const research=screen.getByRole('button',{name:'Pesquisa científica'});
+    const warning=screen.getByRole('button',{name:'Aviso experimental'});
+    expect(research.nextElementSibling?.contains(warning)).toBe(true);
+    fireEvent.click(warning);
+    const notice=screen.getByLabelText('Mensagens recentes');
+    expect(within(notice).getByText('A ausência de indícios não garante segurança. Uma divergência não confirma ataque. Os resultados experimentais não alteram o histórico nem os alertas oficiais.')).toBeTruthy();
+    expect(screen.queryByRole('dialog',{name:'Avisos e informações'})).toBeNull();
+    fireEvent.click(research);
+    const dialog=screen.getByRole('dialog',{name:'Pesquisa científica'});
+    expect(within(dialog).getByRole('button',{name:'Consultar evidências desta página'})).toBeTruthy();
+    expect(within(dialog).queryByRole('button',{name:'Aviso experimental'})).toBeNull();
+    const information=within(dialog).getByRole('button',{name:'Informações da pesquisa científica'});
+    expect(information.closest('.etd-dialog-footer')).toBeTruthy();
+    fireEvent.click(information);
+    expect(within(dialog).getByText('Ferramentas experimentais restritas à sessão administrativa.')).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button',{name:'Fechar informações'}));
+    expect(evidence).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole('button',{name:/^Fechar$/}));
+    rerender(<WorkspaceContext.Provider value={{route:'networks',setDetail:vi.fn()}}><ObservationEvidenceTable {...props} administrative={false}/></WorkspaceContext.Provider>);
+    expect(screen.queryByRole('button',{name:'Pesquisa científica'})).toBeNull();
+    expect(screen.queryByRole('button',{name:'Aviso experimental'})).toBeNull();
+  });
+  it('places help and subtitle in the automatic analysis heading',async()=>{
+    const evidence=vi.fn().mockResolvedValue(result);
+    Object.defineProperty(window,'etd',{configurable:true,value:{experimental:{evidence,evaluatePage:vi.fn(),status:vi.fn(),analyze:vi.fn()}}});
+    render(<CandidatePageSession><ObservationEvidenceTable {...props} administrative automatic allowInference renderSummary={()=>null}/></CandidatePageSession>);
+    const header=screen.getByRole('heading',{name:'Análise automática'}).closest('header')!;
+    expect(within(header).getByRole('button',{name:'Como as evidências são consultadas'})).toBeTruthy();
+    expect(header.querySelector('.etd-section-subtitle')?.textContent).toBe('Analisar automaticamente os APs autorizados nesta sessão administrativa.');
+    expect(screen.getAllByRole('button',{name:'Como as evidências são consultadas'})).toHaveLength(1);
+    await act(async()=>{});
   });
   it('rejects a mismatched scan and does not display an old result after an error',async()=>{
     const evidence=vi.fn().mockResolvedValueOnce(result).mockResolvedValueOnce({items:[{...row,scan_id:other_id}]});bridge(evidence);

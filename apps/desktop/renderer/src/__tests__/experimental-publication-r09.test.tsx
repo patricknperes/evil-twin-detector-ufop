@@ -22,7 +22,9 @@ it('requires explicit authorization before publishing to other local accounts',a
   await waitFor(()=>expect((confirm as HTMLInputElement).disabled).toBe(false));
   fireEvent.click(confirm);
   fireEvent.click(button);
-  await screen.findByText('Publicado neste computador · 9 APs autorizados');
+  await screen.findByText('Publicado neste computador',{exact:true});
+  expect(screen.getByText('9 APs autorizados',{exact:true})).toBeTruthy();
+  expect(screen.getByRole('button',{name:'Como funciona a publicação'})).toBeTruthy();
   expect(setPublication).toHaveBeenCalledWith({enabled:true});
 });
 

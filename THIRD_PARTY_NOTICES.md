@@ -1,4 +1,4 @@
-# Avisos de terceiros — Evil Twin Detector 1.0.0
+# Avisos de terceiros — Evil Twin Detector
 
 ## Escopo
 
@@ -32,3 +32,15 @@ Referências: https://opensource.org/license/mit ; https://www.mozilla.org/en-US
 ## Estado da distribuição
 
 A escolha da MIT para o código próprio não conclui a conformidade do instalador. Antes da distribuição pública, confirmar os direitos sobre os recursos e o conjunto efetivamente empacotado; completar os avisos ausentes e disponibilizar o código-fonte correspondente onde exigido pelas licenças. A documentação de revisão local não equivale ao conjunto final de avisos a entregar aos destinatários. Os dados e modelos privados não estão licenciados por este documento.
+
+## Registro do instalador 1.0.1
+
+- Artefato: Evil Twin Detector-1.0.1-win-x64.exe
+- Tamanho: 209170875 bytes
+- SHA-256: 287850e42c66884b7b85746fc88f4729683f440fc202bf7d3dbad294b34dac83
+- Assinatura digital: ausente.
+- Integridade: verificada localmente.
+- Teste de instalação: confirmado pelo autor.
+
+O inventário anterior permanece como referência histórica.
+A revisão das licenças da nova distribuição permanece pendente.

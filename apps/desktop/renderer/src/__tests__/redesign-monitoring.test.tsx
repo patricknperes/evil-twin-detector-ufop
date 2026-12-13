@@ -74,6 +74,11 @@ describe('ETD monitoring redesign',()=>{
     fireEvent.click(await screen.findByRole('button',{name:'Mais ações: Ver observações'}));fireEvent.click(screen.getByRole('button',{name:'Visualizar'}));
     const table=await screen.findByRole('table',{name:'Observações da varredura selecionada'});
     expect(uiNetworks).toHaveBeenCalledWith({limit:10,offset:0,scan_id:'s1'});
+    expect(screen.queryByRole('button',{name:'Identificador da varredura'})).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Sobre a avaliação'}));
+    const identifier=screen.getByText('Identificador da varredura').closest('.etd-scan-info-id')!;
+    expect(within(identifier as HTMLElement).getByText('s1')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Fechar informações'}));
     fireEvent.click(within(table).getByRole('button',{name:'Mais ações: Detalhes'}));fireEvent.click(screen.getByRole('button',{name:'Visualizar'}));expect(open).toHaveBeenCalledWith('o1');
     await act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Fechar'}));});expect(screen.queryByRole('table',{name:'Observações da varredura selecionada'})).toBeNull();
   });

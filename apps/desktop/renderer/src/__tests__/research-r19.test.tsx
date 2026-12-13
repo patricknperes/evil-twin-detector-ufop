@@ -23,12 +23,14 @@ describe.skipIf(hasResearchBundle())('Research bundle absent',()=>{
   });
   it('displays unavailability instead of retrospective results',()=>{
     render(<R19ResearchPanel/>);
-    expect(screen.getByText(/Pacote de pesquisa não incluído/)).toBeTruthy();
+    expect(screen.getByText(/Pacote de pesquisa Random Forest não incluído.*não altera o parecer da rede/)).toBeTruthy();
+    expect(screen.getByRole('heading',{name:'Avaliação indisponível'}).closest('.etd-empty-illustrated')).toBeTruthy();
     expect(screen.queryByRole('button',{name:'Reproduzir avaliação offline'})).toBeNull();
   });
   it('does not query historical evidence without the research bundle',()=>{
     const {evidence,analyze}=setWindow('MATCH');render(<R19HistoryPanel details={details}/>);
-    expect(screen.getByText(/Pacote de pesquisa não incluído/)).toBeTruthy();
+    expect(screen.getByText(/Pacote de pesquisa Random Forest não incluído.*não altera o parecer da rede/)).toBeTruthy();
+    expect(screen.getByRole('heading',{name:'Avaliação indisponível'}).closest('.etd-empty-illustrated')).toBeTruthy();
     expect(screen.queryByRole('button',{name:'Reproduzir histórico autorizado'})).toBeNull();
     expect(evidence).not.toHaveBeenCalled();expect(analyze).not.toHaveBeenCalled();
   });

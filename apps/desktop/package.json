@@ -1,6 +1,6 @@
 {
   "name": "@etd/desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Evil Twin Detector - desktop Wi-Fi monitoring and anomaly analysis",
   "main": "dist-electron/main.js",

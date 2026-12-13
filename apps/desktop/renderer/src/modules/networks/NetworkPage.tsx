@@ -120,7 +120,6 @@ function NetworkDetailsPanel({ observationId, maskBssid, refreshSeconds, onClose
   const history=current?<>      <Section title="Histórico do mesmo SSID e BSSID">
         {current.matching_observations.length === 0 ? <Empty illustration="history">Nenhuma outra observação com o mesmo par SSID/BSSID.</Empty>
           : <DataTable toolbar rowKey={row => row.id} label="Histórico do mesmo SSID e BSSID" rows={historyRows(current.matching_observations)} columns={workspace?[...historyColumnsFor(administrative),{key:"action",label:"Ações",render:(row:ReturnType<typeof historyRows>[number])=><RowViewAction context={`Análises de ${row.captured}`} onSelect={()=>onOpenObservation(row.id)}/>}]:historyColumnsFor(administrative)}/>}
-        <p className="etd-monitor-hint">Até 20 outros registros do mesmo identificador; SSIDs iguais com BSSIDs distintos não são tratados automaticamente como uma mesma rede. Selecione uma observação para consultar as análises registradas para ela.</p>
       </Section></>:null;
   return <div className="etd-monitor">
     {(!workspace||!current)&&<PageHeader title="Detalhes da observação" actions={<BackIconButton onClick={onClose}/>}/>}

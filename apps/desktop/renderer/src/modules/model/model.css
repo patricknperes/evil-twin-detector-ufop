@@ -59,3 +59,16 @@
 
 .etd-r2302-local-stack .etd-model-stat>.etd-badge{background:transparent;border:0;padding:0;min-height:0;white-space:normal;color:var(--etd-tone);font-size:1.25rem}
 .etd-r2302-local-stack .etd-model-stat>strong[data-tone=success]{color:var(--etd-success)}
+
+.etd-app-main .etd-model .etd-monitor-card,.etd-model .etd-monitor-card{gap:16px}
+.etd-model .etd-r2303-model-subsection{gap:16px;padding-top:16px;border-top:1px solid var(--etd-border)}
+.etd-model .etd-r2303-model-subheading{padding-top:16px;border-top:1px solid var(--etd-border)}
+.etd-model .etd-r2303-model-row{padding:0;border-bottom:0}
+.etd-model .etd-r2303-model-row+.etd-r2303-model-row{padding-top:16px;border-top:1px solid var(--etd-border)}
+.etd-model .etd-model-details{gap:16px}
+.etd-model .etd-model-details>div{border-top:0;padding-top:0}
+.etd-publication-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0}
+.etd-publication-head .etd-card-title{margin:0}
+.etd-publication-status{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.etd-local-publication .etd-monitor-actions>.etd-btn{min-width:0;white-space:normal;height:auto;min-height:40px}
+@container(max-width:540px){.etd-model .etd-r2303-model-row>.etd-monitor-actions{flex:1 1 100%;justify-content:flex-start}.etd-model .etd-r2303-model-row>.etd-btn,.etd-local-publication .etd-monitor-actions>.etd-btn{flex:1 1 100%;width:100%;white-space:normal;min-width:0;height:auto;min-height:40px}}

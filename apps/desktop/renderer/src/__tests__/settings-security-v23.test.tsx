@@ -34,11 +34,15 @@ describe('Settings, security and historical imports v23',()=>{
   it('does not load administrative records for an aal1 administrator',async()=>{
     const users=vi.fn();
     const actions={me:vi.fn().mockResolvedValue({role:'MASTER_ADMIN',aal:'aal1',mfa_required:true}),mfaFactors:vi.fn().mockResolvedValue({factor_ids:['factor']}),users} as unknown as AdminActions;
-    render(<AdministrationPage actions={actions} onMe={vi.fn()}/>);
+    const onOpenSecurity=vi.fn();
+    render(<AdministrationPage actions={actions} onMe={vi.fn()} onOpenSecurity={onOpenSecurity}/>);
     expect(await screen.findByText('MFA não verificado')).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:'Detalhes da sessão'}));
     expect(screen.getByText('MASTER_ADMIN',{exact:true})).toBeTruthy();
     expect(screen.getByText('aal1',{exact:true})).toBeTruthy();
+    expect(screen.getByRole('heading',{name:'Verificação de segurança necessária'}).closest('.etd-empty-illustrated')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Verificar identidade'}));
+    expect(onOpenSecurity).toHaveBeenCalledTimes(1);
     expect(users).not.toHaveBeenCalled();
     expect(screen.queryByRole('tablist',{name:'Áreas administrativas'})).toBeNull();
   });

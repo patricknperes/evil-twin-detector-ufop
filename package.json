@@ -1,6 +1,6 @@
 {
   "name": "evil-twin-detector",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Defensive Wi-Fi monitoring and anomaly detection - academic project",
   "workspaces": [

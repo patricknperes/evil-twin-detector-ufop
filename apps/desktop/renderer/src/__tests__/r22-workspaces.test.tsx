@@ -1,5 +1,5 @@
 import {afterEach,describe,expect,it,vi} from 'vitest';
-import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react';
 import {useRef,useState,useEffect,type ReactNode} from 'react';
 import {DetailWorkspace,WorkspaceContext,WorkspaceTabs,useRememberedState,useWorkspaceVisible,type WorkspaceDetail} from '../ui/design-system/workspace';
 import {ScanPage} from '../modules/scans/ScanPage';
@@ -39,7 +39,7 @@ describe('R22 dedicated views',()=>{
   const scan={scan_id:'s1',platform:'WINDOWS',interface_id:'a1',requested_at_utc:'2026-11-24T01:00:00Z',finished_at_utc:'2026-11-24T01:01:00Z',status:'COMPLETED',source:'MANUAL',error_code:null,duration_ms:60000};const page=(items:unknown[])=>({items,total:items.length,limit:10,offset:0});const uiNetworks=vi.fn().mockResolvedValue(page([]));
   Object.defineProperty(window,'etd',{configurable:true,value:{scannerStatus:vi.fn().mockResolvedValue({platform:'WINDOWS',service_available:true,active_scan_id:null,collector_status:'READY',permissions_status:'GRANTED',periodic:{enabled:false,interface_id:null,interval_seconds:180}}),wifiInterfaces:vi.fn().mockResolvedValue([{interface_id:'a1',description:'Adaptador',state:'CONNECTED'}]),uiScans:vi.fn().mockResolvedValue(page([scan])),uiNetworks}});
   render(<Shell><ScanPage administrative refreshSeconds={120} initialScanId={null} onOpenNetwork={vi.fn()}/></Shell>);
-  fireEvent.click(await screen.findByRole('button',{name:'Mais ações: Ver observações'}));fireEvent.click(screen.getByRole('button',{name:'Visualizar'}));await waitFor(()=>expect(uiNetworks).toHaveBeenCalledWith({limit:10,offset:0,scan_id:'s1'}));expect(screen.getByRole('heading',{name:'Detalhes da varredura'})).toBeTruthy();expect(screen.queryByRole('table',{name:'Registro das varreduras'})).toBeNull();
+  fireEvent.click(await screen.findByRole('button',{name:'Mais ações: Ver observações'}));fireEvent.click(screen.getByRole('button',{name:'Visualizar'}));await waitFor(()=>expect(uiNetworks).toHaveBeenCalledWith({limit:10,offset:0,scan_id:'s1'}));const heading=screen.getByRole('heading',{name:'Detalhes da varredura'});expect(heading).toBeTruthy();const titleLine=heading.parentElement!;const about=within(titleLine).getByRole('button',{name:'Sobre a avaliação'});expect(about).toBeTruthy();expect(screen.getAllByRole('button',{name:'Sobre a avaliação'})).toHaveLength(1);expect(document.querySelector('.etd-monitor-actions .etd-info-trigger')).toBeNull();fireEvent.click(about);expect(screen.getByText('Identificador da varredura')).toBeTruthy();expect(screen.getByText('s1')).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'Fechar informações'}));expect(screen.queryByRole('table',{name:'Registro das varreduras'})).toBeNull();
   fireEvent.click(screen.getByRole('button',{name:'Voltar à lista'}));expect(screen.getByRole('table',{name:'Registro das varreduras'})).toBeTruthy();
  });
 });

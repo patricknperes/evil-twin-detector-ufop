@@ -45,8 +45,8 @@ function RecentActivityCards({items,interfaceName,onOpen}:{items:readonly ScanSe
 }
 function OperationStatus({icon:Icon,label,status,tone='neutral',hint,detail}:{icon:LucideIcon;label:string;status:string;tone?:Tone;hint:string;detail?:string}) {
   return <article className="etd-card etd-operation-status">
-    <div className="etd-operation-status-head"><span className="etd-operation-icon"><Icon size={20} aria-hidden="true"/></span><h3>{label}</h3>{detail&&<InfoDisclosure label={`Informações: ${label}`}>{detail}</InfoDisclosure>}</div>
-    <div><StatusBadge tone={tone}>{status}</StatusBadge></div>
+    <div className="etd-operation-status-head"><Icon size={18} aria-hidden="true"/><h3>{label}</h3>{detail&&<InfoDisclosure label={`Informações: ${label}`}>{detail}</InfoDisclosure>}</div>
+    <div className={`etd-operation-state etd-tone-${tone}`}><span className="etd-operation-state-dot" aria-hidden="true"/><strong>{status}</strong></div>
     <p className="etd-caption">{hint}</p>
   </article>;
 }
@@ -117,8 +117,8 @@ export function DashboardPage({ refreshSeconds, openScan, openHistory, openModel
       {scanner && model ? <>
         <div className="etd-operation-status-grid">
           <OperationStatus icon={RadioTower} label="Coletor" status={scanner.collector_status==='READY'?'Pronto':collectorLabel(scanner.collector_status)} tone={scanner.collector_status==='READY'?'success':'warning'} hint={scanner.collector_reason_code?'Consulte o motivo informado.':'Sem bloqueio informado'} detail={[scanner.collector_status,scanner.collector_reason_code].filter(Boolean).join(' · ')}/>
-          <OperationStatus icon={Radar} label="Varredura atual" status={scanner.active_scan_id?'Em andamento':'Sem varredura ativa'} tone={scanner.active_scan_id?'info':'neutral'} hint={scanner.active_scan_id?'Coleta em execução.':'Nenhuma execução em andamento.'}/>
-          <OperationStatus icon={Clock} label="Varredura periódica" status={scanner.periodic.enabled?'Ativa':'Desativada'} tone={scanner.periodic.enabled?'info':'neutral'} hint={`Intervalo configurado: ${scanner.periodic.interval_seconds} s`}/>
+          <OperationStatus icon={Radar} label="Varredura atual" status={scanner.active_scan_id?'Em andamento':'Inativa'} tone={scanner.active_scan_id?'info':'neutral'} hint={scanner.active_scan_id?'Coleta em execução.':'Nenhuma execução em andamento.'}/>
+          <OperationStatus icon={Clock} label="Varredura periódica" status={scanner.periodic.enabled?'Ativa':'Desativada'} tone={scanner.periodic.enabled?'info':'neutral'} hint={`Intervalo: ${scanner.periodic.interval_seconds} s`}/>
           <OperationStatus icon={ShieldCheck} label="Modelo científico oficial" status={model.available?'Disponível':'Indisponível'} tone={model.available?'neutral':'warning'} hint={model.available?'Análise disponível.':'Avaliação por regras disponível.'} detail={model.available?[model.model_id,model.model_version].filter(Boolean).join(' — '):model.reason_code??'Sem modelo aprovado'}/>
         </div>
       </> : <p className="etd-dashboard-muted">{result.loading?'Consultando estado operacional…':'Estado operacional indisponível.'}</p>}

@@ -1,3 +1,4 @@
+import { ResearchUnavailable } from './ResearchUnavailable';
 import { InfoDisclosure } from '../../ui/design-system/overlays';
 import { Brain, Database, Radio, AlertTriangle } from 'lucide-react';
 import { InfoModalButton } from '../../ui/design-system/InfoModalButton';
@@ -5,7 +6,7 @@ import { EmptyState, MetricCard } from '../../ui/design-system/surfaces';
 import { useState } from 'react';
 import { Button } from '../../ui/design-system/actions';
 import { MonitoringNotice, MonitoringSection } from '../../ui/design-system/monitoring';
-import { getBundle, replayR12, R19_SCOPE, hasResearchBundle, RESEARCH_BUNDLE_UNAVAILABLE, type Counts } from '../../shared/utils/r19Research';
+import { getBundle, replayR12, R19_SCOPE, hasResearchBundle, type Counts } from '../../shared/utils/r19Research';
 
 const percent=(a:number,b:number)=>b?`${(100*a/b).toFixed(2).replace('.',',')}%`:'Não estimável';
 function MetricSummary({c}:{c:Counts}){
@@ -21,7 +22,7 @@ export function R19ResearchPanel(){
   const [result,setResult]=useState<ReturnType<typeof replayR12>|null>(null);
   const [error,setError]=useState('');
   function run(){setError('');setResult(null);try{setResult(replayR12());}catch{setError('Reprodução não confirmada; confira a integridade do pacote. Nenhum resultado será apresentado.');}}
-  if(!hasResearchBundle())return <MonitoringSection title="Avaliação offline com dados reais"><MonitoringNotice kind="info">{RESEARCH_BUNDLE_UNAVAILABLE}</MonitoringNotice><p>{R19_SCOPE}</p></MonitoringSection>;
+  if(!hasResearchBundle())return <MonitoringSection title="Avaliação offline com dados reais"><ResearchUnavailable/></MonitoringSection>;
   return <div className="etd-r2302-local-stack"><MonitoringSection title="Avaliação offline com dados reais" actions={<><InfoDisclosure label="Limitações da pesquisa">{R19_SCOPE} Reprodução retrospectiva do conjunto de dados publicado, DOI 10.3390/fi18100539. Não há ataque, conexão ou nova captura durante esta demonstração.</InfoDisclosure><InfoModalButton title="Metodologia da pesquisa" label="Metodologia"><p>A Random Forest congelada calcula novamente os atributos relativos ao sinal e os escores a partir das medições originais. Os rótulos são usados apenas para comparar resultados.</p></InfoModalButton></>}>
     <div className="etd-r2303-experiment-scope"><AlertTriangle size={16} aria-hidden="true"/> Avaliação offline — modelo experimental, sem aprovação científica.</div>
     <div className="etd-model-summary"><div className="etd-model-stat"><Brain size={22}/><span>Algoritmo</span><strong>Random Forest</strong></div><div className="etd-model-stat"><Database size={22}/><span>Medições na partição final</span><strong>2.900</strong></div><div className="etd-model-stat"><Radio size={22}/><span>Sensores do mesmo experimento</span><strong>4</strong></div></div><div className="etd-r2302-research-actions">

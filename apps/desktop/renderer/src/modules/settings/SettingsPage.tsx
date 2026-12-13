@@ -1,7 +1,8 @@
 import { useAppearance } from '../../app/AppProviders';
+import { colorTokens } from '../../ui/tokens/colors';
 import { Dialog } from '../../ui/design-system/overlays';
 import { OperationNotice, useOptionalToast } from '../../ui/design-system/feedback';
-import { useEffect, useLayoutEffect, useState, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useState, type FormEvent, type CSSProperties } from 'react';
 import { RefreshButton, Button } from '../../ui/design-system/actions';
 import { Checkbox, Switch } from '../../ui/design-system/controls';
 import { Input } from '../../ui/design-system/fields';
@@ -67,7 +68,7 @@ export function SettingsPage({ refreshSeconds, onPreferencesSaved, administrativ
     <OperationNotice message={failure} tone="danger"/>
     <OperationNotice message={message}/>
     <div className="etd-r2209-settings etd-r2210-grid">
-    <Section title="Aparência"><div className="etd-r2209-theme-grid" role="group" aria-label="Tema da aplicação">{(['light','dark'] as const).map(theme=><button key={theme} type="button" className="etd-r2209-theme-choice" aria-pressed={mode===theme} onClick={()=>setPreference(theme)}><span className={`etd-r2209-theme-preview ${theme}`} aria-hidden="true"><span className="etd-r2209-preview-header">ETD</span><span className="etd-r2209-preview-body"><span className="etd-r2209-preview-side"/><span className="etd-r2209-preview-main"><span/><span/><span/></span></span></span><span className="etd-r2209-theme-label">{theme==='light'?<Sun size={18}/>:<Moon size={18}/>} {theme==='light'?'Tema claro':'Tema escuro'}{mode===theme&&<strong>Selecionado</strong>}</span></button>)}</div></Section>
+    <Section title="Aparência"><div className="etd-r2209-theme-grid" role="group" aria-label="Tema da aplicação">{(['light','dark'] as const).map(theme=><button key={theme} type="button" className="etd-r2209-theme-choice" aria-pressed={mode===theme} onClick={()=>setPreference(theme)}><span className={`etd-r2209-theme-preview ${theme}`} style={{'--preview-bg':colorTokens[theme].background,'--preview-card':colorTokens[theme].surface,'--preview-fg':colorTokens[theme].text,'--preview-muted':colorTokens[theme].selected,'--preview-border':theme==='light'?'#D4D4D4':colorTokens[theme].border} as CSSProperties} aria-hidden="true"><span className="etd-r2209-preview-header">ETD</span><span className="etd-r2209-preview-body"><span className="etd-r2209-preview-side"/><span className="etd-r2209-preview-main"><span/><span/><span/></span></span></span><span className="etd-r2209-theme-label">{theme==='light'?<Sun size={18}/>:<Moon size={18}/>} {theme==='light'?'Tema claro':'Tema escuro'}{mode===theme&&<strong>Selecionado</strong>}</span></button>)}</div></Section>
     <Section title="Preferências locais"><form className="etd-remaining-form etd-r2210-preferences" onSubmit={e => void save(e)}>
       <Input id="refresh-seconds" label="Atualização da interface (segundos)" type="number" required disabled={busy || !ready}
         value={form.refresh_seconds} min={5} max={120} step={1} onChange={e => update({refresh_seconds:Number(e.target.value)})}/>
