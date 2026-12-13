@@ -9,6 +9,7 @@ files:
   - dist-electron/**
   - dist-renderer/**
   - package.json
+  - public-config.v1.json
   - academic-evaluation.json
 extraResources:
   - from: resources-runtime/backend

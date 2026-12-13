@@ -128,7 +128,7 @@ Fonte: NICOLINI (2026), capítulos 4, 5 e 6 da monografia, especialmente as seç
 
 A plataforma principal demonstrada é **Windows 11 x64**, com adaptador Wi-Fi compatível. As implementações existentes para outras plataformas não constituem declaração de suporte equivalente.
 
-Consulte as [releases do projeto](https://github.com/patricknperes/evil-twin-detector-ufop/releases) para verificar os artefatos disponíveis. A versão 1.0.1 incorpora os refinamentos de interface apresentados nesta documentação. O instalador Windows x64 foi compilado e testado localmente, não possui assinatura digital e permanece condicionado à conclusão da revisão de distribuição e licenças de terceiros.
+Consulte as [releases do projeto](https://github.com/patricknperes/evil-twin-detector-ufop/releases) para verificar os artefatos disponíveis. A versão 1.0.2 preserva os refinamentos de interface e acrescenta suporte à configuração pública padrão do serviço de autenticação no instalador. A revisão de distribuição e licenças de terceiros permanece pendente. Consulte as notas da release para verificar os testes e a assinatura do instalador correspondente.
 
 Quando houver um instalador autorizado, confira seu SHA-256 e a assinatura, quando disponível, conforme as informações da release correspondente. Não desative as proteções de segurança do sistema para executá-lo. A autenticação depende de uma configuração válida do serviço de identidade.
 
@@ -161,7 +161,7 @@ npm ci --no-audit --no-fund
 
 Revise as migrações, políticas e funções de [`infra/supabase/`](infra/supabase/) em uma instância Supabase autorizada. Consulte [`.env.example`](.env.example) e [`release/public-config.example.json`](release/public-config.example.json).
 
-O desktop aceita a URL pública do projeto e a chave publicável de cliente pelas variáveis `ETD_SUPABASE_URL` e `ETD_SUPABASE_PUBLISHABLE_KEY`, ou pela configuração local prevista. Configure os redirecionamentos de autenticação conforme o ambiente, incluindo o protocolo `eviltd://auth/callback` quando aplicável.
+O desktop aceita a URL pública do projeto e a chave publicável de cliente pelas variáveis `ETD_SUPABASE_URL` e `ETD_SUPABASE_PUBLISHABLE_KEY`, ou pela configuração local prevista. A partir da versão 1.0.2, o instalador pode conter uma configuração pública padrão. A prioridade é: par completo de variáveis de ambiente, arquivo local `public-config.v1.json` e, na edição instalada, configuração empacotada. A configuração local não é sobrescrita. Somente a chave publicável ou `anon` é permitida; nunca utilize uma chave privilegiada. Configure os redirecionamentos de autenticação conforme o ambiente, incluindo o protocolo `eviltd://auth/callback` quando aplicável.
 
 Para configurar uma instalação local, consulte:
 
@@ -206,6 +206,17 @@ $env:ETD_ALLOW_UNSIGNED_WINDOWS = '1'
 python scripts/build_release.py --target windows
 Remove-Item Env:ETD_ALLOW_UNSIGNED_WINDOWS
 ```
+
+Para distribuir um instalador com autenticação disponível na primeira abertura, use `--public-config` com um arquivo `public-config.v1.json` válido, armazenado fora do repositório:
+
+```powershell
+$env:ETD_ALLOW_UNSIGNED_WINDOWS = "1"
+python scripts/build_release.py --target windows --public-config "$env:APPDATA\Evil Twin Detector\public-config.v1.json"
+Remove-Item Env:ETD_ALLOW_UNSIGNED_WINDOWS
+```
+
+Ajuste o caminho ao perfil real do aplicativo. Sem esse argumento, continua sendo necessária uma configuração local ou um par de variáveis de ambiente. O empacotador valida a chave e confere a configuração no ASAR final.
+
 
 O resultado e seu inventário SHA-256 são gravados em `release-out/windows/`. Esse comando gera uma compilação local de avaliação; não publica automaticamente uma release nem instala atualizações em outros computadores. Uma compilação bem-sucedida não substitui testes de instalação, revisão de dependências e licenças, nem autorização de distribuição. Para a compilação assinada, utilize o fluxo de assinatura previsto no empacotador, com credenciais externas ao código.
 

@@ -7,6 +7,9 @@ artifacts without explicit verified parity evidence.
 """
 from __future__ import annotations
 import argparse
+import base64
+import re
+from urllib.parse import urlsplit
 import hashlib
 import json
 import os
@@ -77,7 +80,58 @@ def builder_binary() -> Path:
     return candidate
 
 
-def desktop(target: str, desktop_release: Path | None = None, expected_digest: str | None = None, academic_candidate: Path | None = None) -> Path:
+def read_public_config(source: Path) -> dict:
+    """Accept only a versioned public URL/key pair outside the source tree."""
+    try:
+        if source.is_symlink(): raise ValueError()
+        source = source.expanduser().resolve(strict=True)
+        if ROOT == source or ROOT in source.parents or not source.is_file() or source.stat().st_size > 8192:
+            raise ValueError()
+        raw = json.loads(source.read_text(encoding='utf-8-sig'))
+        if not isinstance(raw, dict) or set(raw) != {'version','supabase_url','supabase_publishable_key'} or type(raw['version']) is not int or raw['version'] != 1:
+            raise ValueError()
+        url, key = raw['supabase_url'], raw['supabase_publishable_key']
+        if not isinstance(url, str) or not isinstance(key, str) or len(url) > 2048 or len(key) > 4096:
+            raise ValueError()
+        url, key = url.strip(), key.strip()
+        if re.search(r'[\s\x00-\x1f\x7f\\]', url) or '?' in url or '#' in url:
+            raise ValueError()
+        parsed = urlsplit(url)
+        if parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None or parsed.password is not None or parsed.path not in ('','/'):
+            raise ValueError()
+        _ = parsed.port
+        if re.search(r'service_role|sb_secret_', key, re.I): raise ValueError()
+        if not re.fullmatch(r'sb_publishable_[A-Za-z0-9_-]{10,}', key):
+            parts = key.split('.')
+            if len(parts) != 3 or any(not re.fullmatch(r'[A-Za-z0-9_-]+', p) for p in parts): raise ValueError()
+            claims = json.loads(base64.urlsafe_b64decode(parts[1] + '=' * (-len(parts[1]) % 4)))
+            if not isinstance(claims, dict) or claims.get('role') != 'anon': raise ValueError()
+        return {'version':1,'supabase_url':url.rstrip('/'),'supabase_publishable_key':key}
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError):
+        raise SystemExit('BLOCKED: invalid public Supabase configuration; only HTTPS and publishable/anon keys are accepted, from a file outside the repository.') from None
+
+
+def stage_public_config(staged: Path, config: dict | None) -> None:
+    target = staged / 'public-config.v1.json'
+    if config is None:
+        if target.exists(): raise SystemExit('Unexpected staged public configuration')
+        return
+    target.write_text(json.dumps(config, indent=2) + '\n', encoding='utf-8')
+
+
+def verify_public_bundle_absent() -> None:
+    source = ROOT / 'apps/desktop/renderer/src/shared/utils/r19Data.ts'
+    expected = '// The academic research bundle is intentionally not distributed in this edition.\nexport const r19Bundle: unknown = null;'
+    if source.read_text(encoding='utf-8').strip() != expected:
+        raise SystemExit('BLOCKED: private or unexpected R19 bundle in public build.')
+
+
+def desktop(target: str, desktop_release: Path | None = None, expected_digest: str | None = None, academic_candidate: Path | None = None, public_config: Path | None = None) -> Path:
+    config = read_public_config(public_config) if public_config is not None else None
+    if not academic_candidate and not desktop_release:
+        verify_public_bundle_absent()
+    if config is None:
+        print('No bundled identity configuration supplied; a local config or environment pair will be required.')
     if academic_candidate and (target != 'windows' or desktop_release or expected_digest):
         raise SystemExit('Academic candidate is an exclusive Windows evaluation build')
     if target == 'windows' and not (os.environ.get('CSC_LINK') and os.environ.get('CSC_KEY_PASSWORD')) and os.environ.get('ETD_ALLOW_UNSIGNED_WINDOWS') != '1':
@@ -130,6 +184,7 @@ def desktop(target: str, desktop_release: Path | None = None, expected_digest: s
                       'main':'dist-electron/main.js', 'description':desktop_metadata['description'],
                       'author':desktop_metadata['author']}
     (staged / 'package.json').write_text(json.dumps(staged_package,indent=2)+'\n')
+    stage_public_config(staged, config)
     if academic_candidate:
         proof = STAGE / 'academic-candidate-proof.json'
         shutil.copy2(proof, staged / 'academic-evaluation.json')
@@ -151,6 +206,16 @@ def desktop(target: str, desktop_release: Path | None = None, expected_digest: s
         builder_args.extend(['--config.artifactName=ETD-R20-Academico-${version}-${arch}.${ext}'])
     builder_args.extend(['--win','nsis','--x64'] if target=='windows' else ['--linux','AppImage','deb','--x64'])
     call(builder_args)
+    if config is not None:
+        unpacked = 'win-unpacked' if target == 'windows' else 'linux-unpacked'
+        # Check the actual ASAR, not just the staging directory. Never print the key.
+        call(['node', '-e',
+              "const fs=require('node:fs');const asar=require('@electron/asar');"
+              "const actual=asar.extractFile(process.argv[1],'public-config.v1.json');"
+              "if(!Buffer.from(actual).equals(fs.readFileSync(process.argv[2])))process.exit(2);"
+              "console.log('ETD_CONFIG_EMBUTIDA_VERIFICADA');",
+              str(destination / unpacked / 'resources' / 'app.asar'),
+              str(staged / 'public-config.v1.json')])
     return destination
 
 
@@ -223,7 +288,10 @@ def main() -> int:
     p.add_argument('--desktop-release', type=Path, help='Privately reviewed desktop release')
     p.add_argument('--expected-manifest-sha256', help='Independently verified release manifest digest')
     p.add_argument('--academic-candidate', type=Path, help='Private Windows academic evaluation build with pinned R10 model')
+    p.add_argument('--public-config', type=Path, help='Optional external public Supabase config for desktop first launch')
     args=p.parse_args()
+    if args.public_config and args.target == 'android':
+        p.error('--public-config is desktop-only')
     if args.academic_candidate and (args.target != 'windows' or args.desktop_release or args.expected_manifest_sha256 or args.mobile_release):
         p.error('Academic candidate is an exclusive Windows evaluation build')
     if bool(args.desktop_release) != bool(args.expected_manifest_sha256) or (args.target == 'android' and args.desktop_release):
@@ -232,7 +300,7 @@ def main() -> int:
     check_npm_dependencies()
     if args.target != 'android' and args.mobile_release is not None:
         p.error('--mobile-release is Android-only')
-    destination = android(args.variant,args.mobile_release.resolve() if args.mobile_release else None) if args.target=='android' else desktop(args.target,args.desktop_release,args.expected_manifest_sha256,args.academic_candidate)
+    destination = android(args.variant,args.mobile_release.resolve() if args.mobile_release else None) if args.target=='android' else desktop(args.target,args.desktop_release,args.expected_manifest_sha256,args.academic_candidate,args.public_config)
     call([sys.executable,str(ROOT/'scripts/release_inventory.py'),
           '--directory',str(destination),'--target',args.target,
           '--output',str(destination/'release-manifest.json')])
