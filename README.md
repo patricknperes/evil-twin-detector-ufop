@@ -269,8 +269,6 @@ As auditorias de dependências de 13/12/2026 da versão anterior registraram ris
 
 NICOLINI, Patrick Peres. **Detecção de Ataques Evil Twin em Redes Wi-Fi por Meio de Técnicas de Detecção de Anomalias**. Trabalho de Conclusão de Curso (Engenharia de Computação) — Universidade Federal de Ouro Preto, João Monlevade, 2026.
 
-A referência à monografia não implica que o documento já esteja depositado em um repositório institucional.
-
 ### Referências selecionadas
 
 - JAIN, V. et al. ETGuard: Detecting D2D attacks using wireless Evil Twins. *Computers & Security*, 2019. [DOI](https://doi.org/10.1016/j.cose.2019.02.014).
